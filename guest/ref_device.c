@@ -4,7 +4,7 @@
 #include <unistd.h>
 #include "model.h"
 
-static bool latest, armed;
+static bool latest, armed, stale_reset;
 static const char *pending;
 
 static void power_on(void)
@@ -23,7 +23,8 @@ static struct reply step(enum symbol op)
     struct reply r = {0};
     switch (op) {
     case RESET:
-        power_on();
+        if (!stale_reset || !pending)
+            power_on();
         break;
     case ARM:
         if (armed)
@@ -53,9 +54,11 @@ int main(int argc, char **argv)
 {
     bool mute = false;
     int opt;
-    while ((opt = getopt(argc, argv, "mr:")) != -1) {
+    while ((opt = getopt(argc, argv, "msr:")) != -1) {
         if (opt == 'm')
             mute = true;
+        else if (opt == 's')
+            stale_reset = true;  /* Fault injection: acknowledge RESET with a stale slot. */
         else if (opt == 'r' && (!strcmp(optarg, "A") || !strcmp(optarg, "B")))
             latest = !strcmp(optarg, "B");
         else
@@ -66,6 +69,6 @@ int main(int argc, char **argv)
     const struct model model = { step, power_on, ready };
     return serve(&model, mute);
 usage:
-    fprintf(stderr, "usage: ref_device [-m] [-r A|B]\n");
+    fprintf(stderr, "usage: ref_device [-m] [-s] [-r A|B]\n");
     return 2;
 }

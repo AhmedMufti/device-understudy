@@ -41,6 +41,7 @@ class Run:
     # Exact replay may use any observed prefix, including equivalence probes.
     evidence: dict[Word, Trace] = field(default_factory=dict)
     queried: list[Word] = field(default_factory=list)
+    candidate_ops: list[int] = field(default_factory=list)
     splits: list[Split] = field(default_factory=list)
     counterexamples: list[Word] = field(default_factory=list)
 
@@ -50,7 +51,8 @@ class _Stop(Exception):
 
 
 class _Table:
-    def __init__(self, probe: Probe, limits: Limits, run: Run, deadline: float):
+    def __init__(self, probe: Probe, limits: Limits, run: Run, deadline: float, on_event=None):
+        self.on_event = on_event
         self.probe = probe
         self.limits = limits
         self.run = run
@@ -134,6 +136,10 @@ class _Table:
                 left = next((p for p in representatives.values()
                              if rows[p][0] == rows[missing][0]), ())
                 self.record("closure", left, missing, self.distinction(left, missing, rows))
+                if self.on_event:
+                    suffix = " ".join(self.run.splits[-1].suffix) or "POLLIN snapshot"
+                    self.on_event(f"q={self.run.queries} states={len(representatives)+1}"
+                                  f"  after {' '.join(missing)}  suffix={suffix}")
                 self.prefixes.append(missing)
                 continue
             if self.refine_inconsistent(rows, representatives):
@@ -184,14 +190,25 @@ class _Table:
         return None
 
 
-def learn(probe: Probe, limits: Limits = Limits()) -> Run:
+def candidate_from_observations(probe: Probe) -> Machine | None:
+    """Fit the same initial closed table using a read-only prefix store."""
+    try:
+        return _Table(probe, Limits(), Run(), float("inf")).candidate()
+    except (KeyError, _Stop):
+        return None
+
+
+def learn(probe: Probe, limits: Limits = Limits(), *, on_event=None) -> Run:
     """Cold-learn one session. A timeout, contradiction or cap yields no model."""
     start = time.monotonic()
     run = Run()
-    table = _Table(probe, limits, run, start + limits.seconds)
+    table = _Table(probe, limits, run, start + limits.seconds, on_event)
     try:
         while True:
             machine = table.candidate()
+            run.candidate_ops.append(run.operations)
+            if on_event:
+                on_event(f"q={run.queries} candidate={len(machine.rows)} states  checking challenges")
             difference = table.challenge(machine)
             table.check_time()
             if difference is None:
@@ -199,6 +216,8 @@ def learn(probe: Probe, limits: Limits = Limits()) -> Run:
                 run.status = "learned"
                 break
             run.counterexamples.append(difference)
+            if on_event:
+                on_event(f"q={run.queries} counterexample={' '.join(difference)}")
             for end in range(1, len(difference) + 1):
                 if difference[:end] not in table.prefixes:
                     table.prefixes.append(difference[:end])

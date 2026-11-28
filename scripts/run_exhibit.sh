@@ -31,9 +31,12 @@ check_client() {
 train() {
     local rev=$1
     echo "Learn $rev   querying the live reference"
-    if ! python3 -u -m host.ssh_probe "$out/$rev.table" bash scripts/guest_ssh.sh \
+    if ! python3 -u -m host.ssh_probe --compare "$out/$rev.table" bash scripts/guest_ssh.sh \
             "$base learn ./ref_device -r $rev" 2> "$out/$rev.manager" |
-            tee "$out/$rev.training" | awk '/^(Revision|States=|Trace )/{print; fflush()}'; then
+            tee "$out/$rev.training" | python3 -u -c 'import sys
+for line in sys.stdin:
+    if line.startswith(("Trace ", "Budget ", "Revision ", "States=")):
+        print(line, end="")'; then
         cat "$out/$rev.manager" "$out/$rev.training" >&2
         return 1
     fi
@@ -64,6 +67,14 @@ printf 'REGRESSION     old table returned BLUE where revision B returned GOLD\n'
 train B
 cat "$out/B.manager"
 acquire replacement GOLD ./table_server -p "$(pin B)" B.table
+phase reset-good reset-check ./table_server -p "$(pin B)" B.table
+phase reset-fault reset-check ./ref_device -r B -s
+[[ $(cat "$out/reset-good.stdout") == $'0 - - 0\n0 - - 1\n0 - - 0\n-1 EAGAIN - 0' ]]
+[[ $(cat "$out/reset-fault.stdout") == $'0 - - 0\n0 - - 1\n0 - - 1\n4 - 424c5545 0' ]]
+phase stale-client stale-client ./ref_device -r B -s
+[[ $(cat "$out/stale-client.stdout") == "acquisition failed exit=1" ]]
+echo "RESET fault    acknowledged reset; stale BLUE still readable"
+echo "Client check   $(cat "$out/stale-client.stdout") (injected fault detected)"
 for label in ref-wake table-wake ref-mute; do
     case $label in
         ref-wake) phase "$label" wake ./ref_device ;;

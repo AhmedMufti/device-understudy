@@ -85,6 +85,12 @@ wake_trial() {
 case $action in
     learn) ./probe ;;
     acquire) ./client ;;
+    reset-check)
+        printf 'ARM\nEDGE_BLUE\nRESET\nREAD\n' | ./probe ;;
+    stale-client)
+        rc=0
+        ./client || rc=$?
+        [ "$rc" -eq 1 ] ;;
     wake|mute) mode=$action; wake_trial ;;
     matrix-before-*|matrix-after-*)
         case ${action##*-} in A) sample=BLUE ;; B) sample=GOLD ;; *) exit 2 ;; esac

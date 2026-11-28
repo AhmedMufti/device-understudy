@@ -121,6 +121,7 @@ class SSHProbe:
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Cold-learn a guest via a probe subprocess")
+    parser.add_argument("--compare", action="store_true", help="compare query orders on this reference")
     parser.add_argument("table", type=Path)
     parser.add_argument("command", nargs=argparse.REMAINDER, help="complete ssh/probe command")
     args = parser.parse_args(argv)
@@ -128,15 +129,20 @@ def main(argv=None):
         parser.error("supply a probe command after the table path")
     with SSHProbe(command=args.command) as probe:
         with args.table.with_suffix(".queries.jsonl").open("w", encoding="ascii") as stream:
-            run = learn(Journal(probe, stream))
-    print("\n".join(training_summary(args.table.stem, run)))
-    if run.machine is None:
-        return 1
-    if REACQUIRE.word in run.evidence:
-        print("The exhibit workflow was observed during training.")
-        return 1
-    digest = export.save(run.machine, args.table)
-    print(f"{args.table} SHA-256 {digest}")
+            def progress(message):
+                print(f"Trace {args.table.stem}  {message}", flush=True)
+            run = learn(Journal(probe, stream), on_event=progress)
+        print("\n".join(training_summary(args.table.stem, run)), flush=True)
+        if run.machine is None:
+            return 1
+        if REACQUIRE.word in run.evidence:
+            print("The exhibit workflow was observed during training.")
+            return 1
+        digest = export.save(run.machine, args.table)
+        print(f"{args.table} SHA-256 {digest}", flush=True)
+        if args.compare:
+            from .comparison import compare
+            compare(probe, run, args.table)
     return 0
 
 
