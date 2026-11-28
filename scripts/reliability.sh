@@ -18,7 +18,7 @@ for rev in A B; do
         esac
         for order in before after; do
             log="$out/$rev-$manager-$order.log"
-            timeout 240 bash scripts/guest_ssh.sh "cd '$dir' && sh guest_phase.sh matrix-$order-$rev $server" > "$log" 2>&1
+            timeout 240 bash scripts/guest_ssh.sh "cd '$dir' && sh guest_phase.sh matrix-$order-$rev $server 2>&1" > "$log" 2>&1
             passed=$(grep -c '^pass ' "$log")
             attempted=$(grep -c '^trial ' "$log")
             [[ $passed == 50 && $attempted == 50 ]]
