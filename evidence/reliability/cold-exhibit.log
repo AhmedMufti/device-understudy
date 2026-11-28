@@ -1,0 +1,72 @@
+evidence evidence/guest-Bdyx5ut1
+make: Entering directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
+make: Nothing to be done for 'all'.
+make: Leaving directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
+attached ./ref_device -r A pid=1024022 path=/dev/understudy0
+retired pid=1024022 path absent
+sample=BLUE exit=0
+attached ./ref_device -r A pid=1118230 path=/dev/understudy0
+retired pid=1118230 path absent
+Revision A  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.478s
+States=4  counterexamples=0
+  closure with suffix ARM
+    after (power-on) -> devctl=0 POLLIN=0
+    after ARM -> devctl=EBUSY POLLIN=0
+  closure with suffix (readiness snapshot)
+    after (power-on) -> POLLIN=0
+    after ARM EDGE_BLUE -> POLLIN=1
+  closure with suffix READ
+    after ARM EDGE_BLUE -> read=4 bytes=b'BLUE' POLLIN=0
+    after ARM EDGE_GOLD -> read=4 bytes=b'GOLD' POLLIN=0
+evidence/guest-Bdyx5ut1/A.table SHA-256 b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125
+attached ./table_server -p b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125 A.table pid=1269782 path=/dev/understudy0
+retired pid=1269782 path absent
+sample=BLUE exit=0
+attached ./ref_device -r B pid=1384470 path=/dev/understudy0
+retired pid=1384470 path absent
+sample=GOLD exit=0
+attached ./ref_device -r B pid=1462294 path=/dev/understudy0
+retired pid=1462294 path absent
+Revision B  learned  queries/rewinds=212  symbol operations=2014  elapsed=2.945s
+States=4  counterexamples=0
+  closure with suffix ARM
+    after (power-on) -> devctl=0 POLLIN=0
+    after ARM -> devctl=EBUSY POLLIN=0
+  closure with suffix (readiness snapshot)
+    after (power-on) -> POLLIN=0
+    after ARM EDGE_BLUE -> POLLIN=1
+  closure with suffix READ
+    after ARM EDGE_BLUE -> read=4 bytes=b'BLUE' POLLIN=0
+    after ARM EDGE_GOLD -> read=4 bytes=b'GOLD' POLLIN=0
+evidence/guest-Bdyx5ut1/B.table SHA-256 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a
+attached ./table_server -p 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a B.table pid=1613846 path=/dev/understudy0
+retired pid=1613846 path absent
+sample=GOLD exit=0
+attached ./ref_device pid=1728534 path=/dev/understudy0
+notify armed pid=1757207
+     pid tid name                         prio STATE          Blocked                     
+ 1757207   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+4 - 424c5545 0
+-1 EAGAIN - 0
+retired pid=1728534 path absent
+wake waiter=POLLIN post-edge-POLLIN=1
+attached ./table_server -p 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a B.table pid=1949718 path=/dev/understudy0
+notify armed pid=1978391
+     pid tid name                         prio STATE          Blocked                     
+ 1978391   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+4 - 424c5545 0
+-1 EAGAIN - 0
+retired pid=1949718 path absent
+wake waiter=POLLIN post-edge-POLLIN=1
+attached ./ref_device -m pid=2170902 path=/dev/understudy0
+notify armed pid=2199575
+     pid tid name                         prio STATE          Blocked                     
+ 2199575   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+4 - 424c5545 0
+-1 EAGAIN - 0
+retired pid=2170902 path absent
+mute waiter=TIMEOUT post-edge-POLLIN=1
+PASS  evidence evidence/guest-Bdyx5ut1

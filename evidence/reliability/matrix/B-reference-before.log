@@ -1,0 +1,152 @@
+attached ./ref_device -r B pid=15028246 path=/dev/understudy0
+trial 1 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 1
+trial 2 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 2
+trial 3 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 3
+trial 4 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 4
+trial 5 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 5
+trial 6 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 6
+trial 7 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 7
+trial 8 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 8
+trial 9 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 9
+trial 10 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 10
+trial 11 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 11
+trial 12 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 12
+trial 13 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 13
+trial 14 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 14
+trial 15 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 15
+trial 16 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 16
+trial 17 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 17
+trial 18 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 18
+trial 19 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 19
+trial 20 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 20
+trial 21 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 21
+trial 22 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 22
+trial 23 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 23
+trial 24 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 24
+trial 25 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 25
+trial 26 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 26
+trial 27 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 27
+trial 28 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 28
+trial 29 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 29
+trial 30 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 30
+trial 31 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 31
+trial 32 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 32
+trial 33 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 33
+trial 34 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 34
+trial 35 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 35
+trial 36 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 36
+trial 37 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 37
+trial 38 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 38
+trial 39 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 39
+trial 40 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 40
+trial 41 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 41
+trial 42 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 42
+trial 43 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 43
+trial 44 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 44
+trial 45 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 45
+trial 46 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 46
+trial 47 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 47
+trial 48 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 48
+trial 49 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 49
+trial 50 matrix-before-B manager=15028246
+sample=GOLD exit=0
+pass 50
+retired pid=15028246 path absent
