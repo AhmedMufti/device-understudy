@@ -9,7 +9,11 @@ UNDERSTUDY_RUN=$(mktemp -d "$parent/judge-XXXXXXXX")
 out=$UNDERSTUDY_RUN
 mark() { python3 -c 'import time; print(time.monotonic_ns())'; }
 start=$(mark)
-trap 'rc=$?; if ((rc)); then printf "FAIL  exit=%s  evidence %s\n" "$rc" "$out" >&2; fi' EXIT
+green= red= plain=
+if [[ -t 1 || -n ${FORCE_COLOR:-} ]] && [[ -z ${NO_COLOR:-} ]]; then
+    green=$'\033[32;1m'; red=$'\033[31;1m'; plain=$'\033[0m'
+fi
+trap 'rc=$?; if ((rc)); then printf "%sVerdict  FAIL%s  exit=%s  evidence %s\n" "$red" "$plain" "$rc" "$out" >&2; fi' EXIT
 echo "Evidence  $out"
 source "${SDP:-$HOME/qnx800}/qnxsdp-env.sh" > "$out/sdk.log"
 set -u
@@ -21,9 +25,5 @@ built=$(mark)
 echo "Built  ref_device  table_server  client  probe  (qcc, x86-64)"
 bash scripts/run_exhibit.sh | tee "$out/exhibit.log"
 python3 -m host.manifest "$out" "$start" "$booted" "$built"
-if [[ -t 1 || -n ${FORCE_COLOR:-} ]] && [[ -z ${NO_COLOR:-} ]]; then
-    printf '\033[32;1mVerdict  PASS\033[0m\n'
-else
-    echo 'Verdict  PASS'
-fi
+printf '%sVerdict  PASS%s\n' "$green" "$plain"
 echo 'Replay   python3 -m host.understudy judge --guest'
