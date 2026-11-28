@@ -1,0 +1,452 @@
+attached ./ref_device -r A pid=6885398 path=/dev/understudy0
+trial 1 matrix-after-A manager=6885398
+notify armed pid=6914071
+     pid tid name                         prio STATE          Blocked                     
+ 6914071   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 1
+trial 2 matrix-after-A manager=6885398
+notify armed pid=7028759
+     pid tid name                         prio STATE          Blocked                     
+ 7028759   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 2
+trial 3 matrix-after-A manager=6885398
+notify armed pid=7143447
+     pid tid name                         prio STATE          Blocked                     
+ 7143447   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 3
+trial 4 matrix-after-A manager=6885398
+notify armed pid=7258135
+     pid tid name                         prio STATE          Blocked                     
+ 7258135   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 4
+trial 5 matrix-after-A manager=6885398
+notify armed pid=7381015
+     pid tid name                         prio STATE          Blocked                     
+ 7381015   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 5
+trial 6 matrix-after-A manager=6885398
+notify armed pid=7495703
+     pid tid name                         prio STATE          Blocked                     
+ 7495703   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 6
+trial 7 matrix-after-A manager=6885398
+notify armed pid=7610391
+     pid tid name                         prio STATE          Blocked                     
+ 7610391   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 7
+trial 8 matrix-after-A manager=6885398
+notify armed pid=7725079
+     pid tid name                         prio STATE          Blocked                     
+ 7725079   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 8
+trial 9 matrix-after-A manager=6885398
+notify armed pid=7839767
+     pid tid name                         prio STATE          Blocked                     
+ 7839767   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 9
+trial 10 matrix-after-A manager=6885398
+notify armed pid=7954455
+     pid tid name                         prio STATE          Blocked                     
+ 7954455   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 10
+trial 11 matrix-after-A manager=6885398
+notify armed pid=8069143
+     pid tid name                         prio STATE          Blocked                     
+ 8069143   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 11
+trial 12 matrix-after-A manager=6885398
+notify armed pid=8183831
+     pid tid name                         prio STATE          Blocked                     
+ 8183831   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 12
+trial 13 matrix-after-A manager=6885398
+notify armed pid=8298519
+     pid tid name                         prio STATE          Blocked                     
+ 8298519   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 13
+trial 14 matrix-after-A manager=6885398
+notify armed pid=8413207
+     pid tid name                         prio STATE          Blocked                     
+ 8413207   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 14
+trial 15 matrix-after-A manager=6885398
+notify armed pid=8536087
+     pid tid name                         prio STATE          Blocked                     
+ 8536087   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 15
+trial 16 matrix-after-A manager=6885398
+notify armed pid=8650775
+     pid tid name                         prio STATE          Blocked                     
+ 8650775   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 16
+trial 17 matrix-after-A manager=6885398
+notify armed pid=8765463
+     pid tid name                         prio STATE          Blocked                     
+ 8765463   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 17
+trial 18 matrix-after-A manager=6885398
+notify armed pid=8880151
+     pid tid name                         prio STATE          Blocked                     
+ 8880151   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 18
+trial 19 matrix-after-A manager=6885398
+notify armed pid=8994839
+     pid tid name                         prio STATE          Blocked                     
+ 8994839   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 19
+trial 20 matrix-after-A manager=6885398
+notify armed pid=9109527
+     pid tid name                         prio STATE          Blocked                     
+ 9109527   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 20
+trial 21 matrix-after-A manager=6885398
+notify armed pid=9224215
+     pid tid name                         prio STATE          Blocked                     
+ 9224215   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 21
+trial 22 matrix-after-A manager=6885398
+notify armed pid=9338903
+     pid tid name                         prio STATE          Blocked                     
+ 9338903   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 22
+trial 23 matrix-after-A manager=6885398
+notify armed pid=9453591
+     pid tid name                         prio STATE          Blocked                     
+ 9453591   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 23
+trial 24 matrix-after-A manager=6885398
+notify armed pid=9568279
+     pid tid name                         prio STATE          Blocked                     
+ 9568279   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 24
+trial 25 matrix-after-A manager=6885398
+notify armed pid=9682967
+     pid tid name                         prio STATE          Blocked                     
+ 9682967   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 25
+trial 26 matrix-after-A manager=6885398
+notify armed pid=9805847
+     pid tid name                         prio STATE          Blocked                     
+ 9805847   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 26
+trial 27 matrix-after-A manager=6885398
+notify armed pid=9920535
+     pid tid name                         prio STATE          Blocked                     
+ 9920535   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 27
+trial 28 matrix-after-A manager=6885398
+notify armed pid=10035223
+     pid tid name                         prio STATE          Blocked                     
+10035223   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 28
+trial 29 matrix-after-A manager=6885398
+notify armed pid=10149911
+     pid tid name                         prio STATE          Blocked                     
+10149911   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 29
+trial 30 matrix-after-A manager=6885398
+notify armed pid=10264599
+     pid tid name                         prio STATE          Blocked                     
+10264599   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 30
+trial 31 matrix-after-A manager=6885398
+notify armed pid=10379287
+     pid tid name                         prio STATE          Blocked                     
+10379287   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 31
+trial 32 matrix-after-A manager=6885398
+notify armed pid=10493975
+     pid tid name                         prio STATE          Blocked                     
+10493975   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 32
+trial 33 matrix-after-A manager=6885398
+notify armed pid=10608663
+     pid tid name                         prio STATE          Blocked                     
+10608663   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 33
+trial 34 matrix-after-A manager=6885398
+notify armed pid=10723351
+     pid tid name                         prio STATE          Blocked                     
+10723351   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 34
+trial 35 matrix-after-A manager=6885398
+notify armed pid=10838039
+     pid tid name                         prio STATE          Blocked                     
+10838039   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 35
+trial 36 matrix-after-A manager=6885398
+notify armed pid=10952727
+     pid tid name                         prio STATE          Blocked                     
+10952727   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 36
+trial 37 matrix-after-A manager=6885398
+notify armed pid=11075607
+     pid tid name                         prio STATE          Blocked                     
+11075607   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 37
+trial 38 matrix-after-A manager=6885398
+notify armed pid=11190295
+     pid tid name                         prio STATE          Blocked                     
+11190295   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 38
+trial 39 matrix-after-A manager=6885398
+notify armed pid=11304983
+     pid tid name                         prio STATE          Blocked                     
+11304983   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 39
+trial 40 matrix-after-A manager=6885398
+notify armed pid=11419671
+     pid tid name                         prio STATE          Blocked                     
+11419671   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 40
+trial 41 matrix-after-A manager=6885398
+notify armed pid=11534359
+     pid tid name                         prio STATE          Blocked                     
+11534359   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 41
+trial 42 matrix-after-A manager=6885398
+notify armed pid=11649047
+     pid tid name                         prio STATE          Blocked                     
+11649047   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 42
+trial 43 matrix-after-A manager=6885398
+notify armed pid=11763735
+     pid tid name                         prio STATE          Blocked                     
+11763735   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 43
+trial 44 matrix-after-A manager=6885398
+notify armed pid=11878423
+     pid tid name                         prio STATE          Blocked                     
+11878423   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 44
+trial 45 matrix-after-A manager=6885398
+notify armed pid=11993111
+     pid tid name                         prio STATE          Blocked                     
+11993111   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 45
+trial 46 matrix-after-A manager=6885398
+notify armed pid=12107799
+     pid tid name                         prio STATE          Blocked                     
+12107799   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 46
+trial 47 matrix-after-A manager=6885398
+notify armed pid=12222487
+     pid tid name                         prio STATE          Blocked                     
+12222487   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 47
+trial 48 matrix-after-A manager=6885398
+notify armed pid=12337175
+     pid tid name                         prio STATE          Blocked                     
+12337175   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 48
+trial 49 matrix-after-A manager=6885398
+notify armed pid=12451863
+     pid tid name                         prio STATE          Blocked                     
+12451863   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 49
+trial 50 matrix-after-A manager=6885398
+notify armed pid=12566551
+     pid tid name                         prio STATE          Blocked                     
+12566551   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+pass 50
+retired pid=6885398 path absent

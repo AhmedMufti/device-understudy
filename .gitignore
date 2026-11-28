@@ -1,6 +1,10 @@
 __pycache__/
 *.py[cod]
-/evidence/
+# Generated run directories stay local. Curated captures are versioned.
+/evidence/*
+!/evidence/guest/
+!/evidence/judge/
+!/evidence/reliability/
 /guest/build/
 /private/
 *.vmdk

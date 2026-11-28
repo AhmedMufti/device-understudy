@@ -6,7 +6,7 @@ Gate 1 ran on QNX 8.0.0 x86-64. The saved run includes the toolchain versions, b
 | --- | --- |
 | Target OS | QNX OS 8.0, x86-64 |
 | Target machine | QEMU `pc`, two virtual CPUs, 1 GiB RAM, headless serial console, software acceleration (TCG) |
-| Build SDK | QNX SDP 8.0 for Linux hosts, activated non-commercial entitlement. `TODO(evidence)` Record the exact installed SDP build and package updates from QNX Software Center. |
+| Build SDK | QNX SDP 8.0 for Linux hosts, activated non-commercial entitlement. The package-by-package Software Center update list was not captured. |
 | C toolchain | QNX `qcc -Vgcc_ntox86_64`, GNU C11 via the guest Makefile. Gate 1 selected GCC 12.2.0. |
 | Host | Ubuntu 24.04 x86-64 with Bash, GNU Make, OpenSSH client, Python 3.10+, Git and QEMU. Ubuntu under WSL2 uses the same commands. Verified with Ubuntu 24.04.5 under WSL2 and QEMU 8.2.2. |
 
@@ -129,16 +129,34 @@ Check the shared library resolution with `"${QNX[@]}" 'ldd /tmp/understudy/table
 
 ## 6. Run the target exhibit
 
-Close any foreground codelab manager first. From the repository root, use the host alias from step 4 in the initialized SDK shell.
+Close the foreground codelab manager. Run as the owner of the prepared image in Ubuntu. The judge sources the SDK, boots or reuses the managed guest, forces a fresh serial qcc build, and verifies each uploaded ELF by reading it back. The default managed connection uses the generated host key and the image owner's dedicated identity. No SSH alias or agent setup is needed for this command.
 
 ```bash
-SSH_HOST=device-understudy SSH_PORT=2222 sh scripts/run_exhibit.sh
+python3 -m host.understudy judge --guest
+bash scripts/stop_guest.sh
 ```
 
-The script deploys a fresh copy to the guest and prints a fresh `evidence/guest-*` directory on the host. `SSH_HOST` is the OpenSSH destination and `SSH_PORT` is the host TCP port. The guest supervisor acquires the lab device lock and retires the manager it starts at the end of each phase. The script checks the deployed client digest and runs target phases under a host timeout.
+Set `SDP`, `UNDERSTUDY_VM` and `UNDERSTUDY_KEY` if your local installation paths differ. Leave `SSH_HOST` and `SSH_PORT` unset for the managed VM. For manual deployment to a separately configured target, the low-level `scripts/deploy.sh` and `scripts/run_exhibit.sh` accept those two SSH settings.
 
-The `old-table` client prints `sample=BLUE exit=0` and the B reference and B replacement print `sample=GOLD exit=0`. The BLUE result is a regression against B's expected bytes. The client exits zero because its acquisition completed. Compare manager PID and retirement messages, `guest.txt` for the client digests and guest identity, and `A.training` and `B.training` for learning output. The `ref-wake` and `table-wake` phases should observe `POLLIN` in the waiter. The `ref-mute` phase should report waiter `TIMEOUT` with post-edge readiness `1`. A full run should exit zero and print `PASS`.
+The archived run at `7c52f13` produced the following lines from a fresh temporary clone. [Full transcript](../evidence/judge/exhibit.log) · [Manifest](../evidence/judge/manifest.json)
 
-If a phase fails, open its `.stdout` and `.manager` files and the SSH smoke transcript. Check for a manager still running or another invocation holding the lab lock before retrying. For learning, compare the `.queries.jsonl` journal and `.training` file. For a wake failure, compare the registration and waiter checks with [the notification exercise](CODELAB.md#9-break-the-wakeup-without-breaking-readiness).
+```text
+old-table      sample=BLUE exit=0
+new-reference  sample=GOLD exit=0
+REGRESSION     old table returned BLUE where revision B returned GOLD
+replacement    sample=GOLD exit=0
+RESET fault    acknowledged reset; stale BLUE still readable
+ref-mute       mute waiter=TIMEOUT post-edge-POLLIN=1
+```
 
-`TODO(evidence)` For judging, pin the clean checkout commit, the exact SDP and QEMU versions, the `mkqnximage` options, the serial startup, the verbose `qcc` build, SSH guest identity and the complete target run directory. Record the manager PIDs, the reference retirement before replacement, the client digest on each run and the observed wake and timeout. Publish sanitized evidence and the original source.
+Each invocation writes a fresh `evidence/judge-*` directory. Use `--output DIR` to select its parent. Inspect the phase's `.manager` and `.stdout` files for process retirement, registration, blocked thread state, sender replies and client output. The manifest records the guest identity, executable and model hashes, PIDs and timings. The learner records training, fixed-schedule and scoring queries separately. A failed phase exits nonzero and leaves the run directory available for diagnosis.
+
+To repeat the reliability campaign, keep the guest running after the judge, set `RUN` to the directory it printed and choose a new matrix directory. The script uses the two learned exports already in that guest session. A separate host timeout bounds each 50-trial cell.
+
+```bash
+bash scripts/reliability.sh "$RUN" "$RUN/matrix"
+bash scripts/stop_guest.sh
+python3 -m host.understudy judge --guest
+```
+
+The two boots and all eight matrix cells are available under [reliability evidence](../evidence/reliability/). The [image settings](../evidence/guest/image.txt), [serial banner](../evidence/guest/serial.log), [toolchain versions](../evidence/guest/versions.txt) and [clean build log](../evidence/judge/build.log) identify the reproduction environment.
