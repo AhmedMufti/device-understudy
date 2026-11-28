@@ -44,7 +44,8 @@ int poll_input(int fd, int timeout_ms)
     int count = poll(&pfd, 1, timeout_ms);
     if (count <= 0)
         return count;
-    if (count == 1 && pfd.revents == POLLIN)
+    if (count == 1 && (pfd.revents & POLLIN) &&
+        !(pfd.revents & (POLLERR | POLLHUP | POLLNVAL)))
         return 1;
     errno = EIO;
     return -1;

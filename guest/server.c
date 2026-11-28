@@ -24,7 +24,11 @@ static int on_notify(resmgr_context_t *ctp, io_notify_t *msg, iofunc_ocb_t *ocb)
 {
     (void)ocb;
     int conditions = device->ready() ? _NOTIFY_COND_INPUT : 0;
-    return iofunc_notify(ctp, msg, watchers, conditions, NULL, NULL);
+    int armed = 0;
+    int status = iofunc_notify(ctp, msg, watchers, conditions, NULL, &armed);
+    if (armed)
+        fprintf(stderr, "notify armed pid=%ld\n", (long)ctp->info.pid);
+    return status;
 }
 
 static int on_close_dup(resmgr_context_t *ctp, io_close_t *msg, iofunc_ocb_t *ocb)
