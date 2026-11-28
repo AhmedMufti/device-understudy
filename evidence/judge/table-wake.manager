@@ -1,0 +1,8 @@
+attached ./table_server -p 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a B.table pid=5992470 path=/dev/understudy0
+notify armed pid=6021143
+     pid tid name                         prio STATE          Blocked                     
+ 6021143   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+4 - 424c5545 0
+-1 EAGAIN - 0
+retired pid=5992470 path absent

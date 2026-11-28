@@ -1,0 +1,13 @@
+make: Entering directory '/mnt/c/Users/HP/AppData/Local/Temp/understudy-trace-b7581dd7/guest'
+mkdir -p build
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 -c ref_device.c -o build/ref_device.o
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 -c server.c -o build/server.o
+qcc -Vgcc_ntox86_64  build/ref_device.o build/server.o -o build/ref_device
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 -c table_server.c -o build/table_server.o
+qcc -Vgcc_ntox86_64  build/table_server.o build/server.o -lcrypto -o build/table_server
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 -c client.c -o build/client.o
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 -c bench_io.c -o build/bench_io.o
+qcc -Vgcc_ntox86_64  build/client.o build/bench_io.o -o build/client
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 -c probe.c -o build/probe.o
+qcc -Vgcc_ntox86_64  build/probe.o build/bench_io.o -o build/probe
+make: Leaving directory '/mnt/c/Users/HP/AppData/Local/Temp/understudy-trace-b7581dd7/guest'

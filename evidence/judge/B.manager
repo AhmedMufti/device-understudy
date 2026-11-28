@@ -1,0 +1,2 @@
+attached ./ref_device -r B pid=5144598 path=/dev/understudy0
+retired pid=5144598 path absent

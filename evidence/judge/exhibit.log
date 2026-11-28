@@ -1,0 +1,32 @@
+evidence /mnt/c/Users/HP/AppData/Local/Temp/understudy-trace-b7581dd7/evidence/judge-hpAKNpMu
+reference-A    sample=BLUE exit=0
+Learn A   querying the live reference
+Trace A  q=32 states=2  after ARM  suffix=ARM
+Trace A  q=58 states=3  after ARM EDGE_BLUE  suffix=POLLIN snapshot
+Trace A  q=84 states=4  after ARM EDGE_GOLD  suffix=READ
+Trace A  q=110 candidate=4 states  checking challenges
+Revision A  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.926s
+States=4  counterexamples=0
+Budget A active 2014 ops  first final candidate=334  exact=262/262
+Budget A fixed  2014 ops  first final candidate=830  exact=262/262
+old-table      sample=BLUE exit=0
+new-reference  sample=GOLD exit=0
+REGRESSION     old table returned BLUE where revision B returned GOLD
+Learn B   querying the live reference
+Trace B  q=32 states=2  after ARM  suffix=ARM
+Trace B  q=58 states=3  after ARM EDGE_BLUE  suffix=POLLIN snapshot
+Trace B  q=84 states=4  after ARM EDGE_GOLD  suffix=READ
+Trace B  q=110 candidate=4 states  checking challenges
+Revision B  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.378s
+States=4  counterexamples=0
+Budget B active 2014 ops  first final candidate=334  exact=262/262
+Budget B fixed  2014 ops  first final candidate=830  exact=262/262
+attached ./ref_device -r B pid=5144598 path=/dev/understudy0
+retired pid=5144598 path absent
+replacement    sample=GOLD exit=0
+RESET fault    acknowledged reset; stale BLUE still readable
+Client check   acquisition failed exit=1 (injected fault detected)
+ref-wake       wake waiter=POLLIN post-edge-POLLIN=1
+table-wake     wake waiter=POLLIN post-edge-POLLIN=1
+ref-mute       mute waiter=TIMEOUT post-edge-POLLIN=1
+PASS  evidence /mnt/c/Users/HP/AppData/Local/Temp/understudy-trace-b7581dd7/evidence/judge-hpAKNpMu
