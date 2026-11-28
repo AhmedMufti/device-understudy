@@ -23,7 +23,7 @@ check_client() {
     actual=$(digest < "$out/client.copy")
     rm "$out/client.copy"
     [ "$actual" = "$client_hash" ]
-    echo "client SHA-256 $actual" >> "$out/guest.txt"
+    echo "$label client SHA-256 $actual" >> "$out/guest.txt"
 }
 train() {
     rev=$1
@@ -57,6 +57,7 @@ acquire() {
     [ "$(cat "$out/$label.stdout")" = "sample=$expected exit=0" ]
 }
 
+acquire reference-A BLUE ./ref_device -r A
 train A
 acquire old-table BLUE ./table_server -p "$(pin A)" A.table
 acquire new-reference GOLD ./ref_device -r B

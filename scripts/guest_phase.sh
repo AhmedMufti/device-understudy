@@ -48,7 +48,7 @@ until [ -e "$path" ]; do
     tries=$((tries + 1))
     sleep 1
 done
-echo "attached $* pid=$manager" >&2
+echo "attached $* pid=$manager path=$path" >&2
 
 case $action in
     learn) ./probe ;;
@@ -68,7 +68,10 @@ case $action in
             sleep 1
         done
         kill -0 "$waiter"
+        grep -x "notify armed pid=$waiter" "$log" >&2
+        pidin -p "$waiter" >&2
         snapshot=$(printf 'EDGE_BLUE\n' | ./probe)
+        echo "EDGE_BLUE reply=$snapshot" >&2
         [ "$snapshot" = '0 - - 1' ]
         wait "$waiter"
         waiter=
