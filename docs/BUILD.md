@@ -1,14 +1,14 @@
 # Build and run Device Understudy
 
-**Submission draft.** `TODO(evidence)` marks target checks awaiting a real QNX run. Expected outputs are acceptance checks.
+Gate 1 ran on QNX 8.0.0 x86-64. The saved run includes the toolchain versions, both SSH identities, live tables and native waiter results. [Gate 1 evidence](../evidence/guest/)
 
 | Component | Configuration |
 | --- | --- |
 | Target OS | QNX OS 8.0, x86-64 |
 | Target machine | QEMU `pc`, two virtual CPUs, 1 GiB RAM, headless serial console, software acceleration (TCG) |
 | Build SDK | QNX SDP 8.0 for Linux hosts, activated non-commercial entitlement. `TODO(evidence)` Record the exact installed SDP build and package updates from QNX Software Center. |
-| C toolchain | QNX `qcc -Vgcc_ntox86_64`, GNU C11 via the guest Makefile. `TODO(evidence)` Record `qcc --version` and the compiler selected in the verbose target build. |
-| Host | Ubuntu 24.04 x86-64 with Bash, GNU Make, OpenSSH client, Python 3.10+, Git and QEMU. Ubuntu under WSL2 uses the same commands. `TODO(evidence)` Record the working host and QEMU version. |
+| C toolchain | QNX `qcc -Vgcc_ntox86_64`, GNU C11 via the guest Makefile. Gate 1 selected GCC 12.2.0. |
+| Host | Ubuntu 24.04 x86-64 with Bash, GNU Make, OpenSSH client, Python 3.10+, Git and QEMU. Ubuntu under WSL2 uses the same commands. Verified with Ubuntu 24.04.5 under WSL2 and QEMU 8.2.2. |
 
 ## 1. Verify the host checkout
 
@@ -43,7 +43,7 @@ make -C guest 'QCC=qcc -Vgcc_ntox86_64 -v' 2>&1 | tee evidence/guest-build.txt
 file guest/build/{ref_device,table_server,client,probe}
 ```
 
-Expected · `TODO(evidence)` The compile and link commands use `gcc_ntox86_64`, `make` exits zero, and the executable targets under `guest/build/` are x86-64 ELF binaries. Keep the verbose link output alongside `file` so the captured toolchain identifies QNX.
+The compile and link commands use `gcc_ntox86_64`, `make` exits zero, and the executable targets under `guest/build/` are x86-64 ELF binaries. Keep the verbose link output alongside `file` so the captured toolchain identifies QNX.
 
 If `qcc` or `mkqnximage` is missing, re-source the SDP script in this terminal and check the installed packages. A missing `gcc_ntox86_64` configuration points to the x86-64 toolchain package or a mismatched SDK environment. If a guest program or rule is absent from the checkout, check the release revision and stop that target step until its sources are present.
 
@@ -51,49 +51,60 @@ If `qcc` or `mkqnximage` is missing, re-source the SDP script in this terminal a
 
 ## 3. Generate and boot the x86-64 QNX image
 
-Use a private directory outside the checkout. In the VM terminal, with the SDP environment sourced:
+For the existing Gate 1 image, go directly to the boot command below. To create an image on another Linux host, run this once in an initialized SDK shell at the repository root. Use a private directory outside the checkout.
 
 ```bash
-mkdir -p "$HOME/.ssh" "$HOME/understudy-vm"
-test -f "$HOME/.ssh/qnx_demo" || ssh-keygen -t ed25519 -N '' -f "$HOME/.ssh/qnx_demo"
-cd "$HOME/understudy-vm"
-mkqnximage --type=qemu --arch=x86_64 --ssh-ident="$HOME/.ssh/qnx_demo.pub" --build
-test -s output/ifs.bin && qemu-img info output/disk-qemu.vmdk
-set -o pipefail
-qemu-system-x86_64 -machine pc -accel tcg -cpu max -smp 2 -m 1024 \
-  -kernel output/ifs.bin -drive file=output/disk-qemu.vmdk,format=vmdk,if=ide \
-  -netdev user,id=n0,hostfwd=tcp:127.0.0.1:2222-:22 -device virtio-net-pci,netdev=n0 \
-  -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0 \
-  -display none -monitor none -serial stdio 2>&1 | tee serial.log
+export UNDERSTUDY_VM="$HOME/qimg/device-understudy"
+export UNDERSTUDY_KEY="$HOME/.ssh/understudy_gate1"
+install -d -m 700 "$HOME/.ssh" "$UNDERSTUDY_VM"
+test -f "$UNDERSTUDY_KEY" || ssh-keygen -t ed25519 -N '' -f "$UNDERSTUDY_KEY"
+(
+  cd "$UNDERSTUDY_VM" || exit 1
+  mkdir -p local/snippets
+  printf '[uid=1000 gid=1000 perms=0600] home/qnxuser/.ssh/authorized_keys=%s.pub\n' \
+    "$UNDERSTUDY_KEY" > local/snippets/data_files.understudy
+  mkqnximage --type=qemu --arch=x86_64 --users=root:qnxuser --ssh-ident="$UNDERSTUDY_KEY.pub" \
+    --graphics=no --cpu=2 --ram=1G --build
+)
 ```
 
-Expected · `TODO(evidence)` `mkqnximage` produces a boot IFS and VMDK, and QEMU displays the QNX startup banner and serial console. Leave the VM running. The SSH forward binds to the host loopback address. Keep the generated image, private key, SDK files and license state local. [QNX image builder](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/m/mkqnximage.html), [QNX headless QEMU example](https://qnx.software/en/blog/2026/setting-up-qnx-build-pipelines-in-open-source-repositories)
+From the repository root, start the guest. The defaults match the two paths above. To use different paths, export absolute values for `UNDERSTUDY_VM` and `UNDERSTUDY_KEY`.
 
-If the image layout differs, inspect the generated `output/` files and image settings with `mkqnximage --options`. If QEMU reports that the forward cannot bind, close the earlier lab VM that owns TCP 2222 or choose a free port and update every SSH command consistently. For a boot failure, start with `serial.log` and the reported disk format.
+```bash
+bash scripts/boot_guest.sh
+```
+
+The script waits for a key-authenticated root login on `127.0.0.1:2222` and checks the SSH host key against the image builder's public key. The serial transcript is in `$HOME/qimg/device-understudy/serial.log` by default. The TCG CPU settings come from the successful Gate 1 run. The VMDK uses snapshot mode, so stopping the guest discards its session writes. After saving the run evidence on the host, run `bash scripts/stop_guest.sh`. [Boot and stop transcript](../evidence/guest/boot-stop.txt)
 
 ## 4. Verify SSH and a target executable
 
-In a second Bash terminal at the repository root:
+For the default Gate 1 paths, add this host entry to your Linux `~/.ssh/config`. Adjust the two file paths if you used overrides. The exhibit and manual SSH commands use the same alias.
 
-```bash
-export SDP="$HOME/qnx800"
-source "$SDP/qnxsdp-env.sh"
-ssh -o IdentitiesOnly=yes -i "$HOME/.ssh/qnx_demo" -p 2222 root@127.0.0.1 'uname -a'
+```sshconfig
+Host device-understudy
+    HostName 127.0.0.1
+    Port 2222
+    User root
+    IdentityFile ~/.ssh/understudy_gate1
+    IdentitiesOnly yes
+    UserKnownHostsFile ~/qimg/device-understudy/known_hosts
+    StrictHostKeyChecking yes
 ```
 
-On first contact, compare the displayed SSH host key fingerprint against the guest's host public key via the serial console, then accept it. For an ED25519 host key, use `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the console if the guest image provides `ssh-keygen`.
+From the repository root in the initialized SDK shell, run the smoke check.
 
 ```bash
 mkdir -p evidence
 set -o pipefail
-QNX=(ssh -T -o BatchMode=yes -o IdentitiesOnly=yes -i "$HOME/.ssh/qnx_demo" -p 2222 root@127.0.0.1)
+QNX=(ssh -T -o BatchMode=yes device-understudy)
+"${QNX[@]}" 'uname -a'
 printf '%s\n' '#include <stdio.h>' 'int main(void) { puts("hello from QNX"); return 0; }' > evidence/hello.c
 qcc -Vgcc_ntox86_64 -Wall -o evidence/hello evidence/hello.c
 "${QNX[@]}" 'umask 077; mkdir -p /tmp/understudy && cat > /tmp/understudy/hello && chmod 700 /tmp/understudy/hello' < evidence/hello
 "${QNX[@]}" 'uname -a && /tmp/understudy/hello' | tee evidence/guest-smoke.txt
 ```
 
-Expected · `TODO(evidence)` The SSH transcript identifies QNX 8.0 on x86-64, prints `hello from QNX` and exits zero. Save the serial startup and smoke transcript from the same VM.
+The SSH transcript identifies QNX 8.0 on x86-64, prints `hello from QNX` and exits zero. Save the serial startup and smoke transcript from the same VM.
 
 For `Connection refused`, check that QEMU is still running, the forward is bound, and the guest is listening on port 22. For a reset after connect, inspect `sshd`, its log and its helper programs from the serial console. For `Permission denied (publickey)`, confirm that the generated image used the matching `.pub` file and that the SSH client offers its private key. The `cat` transfer above needs only SSH and avoids an SFTP dependency. [QNX OpenSSH image troubleshooting](https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.release_notes/topic/8.0.2_prod_release_notes/8.0.2_networking.html)
 
@@ -112,23 +123,21 @@ Keep the `QNX` Bash array from step 4. From the repository root:
 )
 ```
 
-Expected · `TODO(evidence)` The check exits zero. For a permissions or full-filesystem error, inspect the guest's `/tmp` and its mount policy. Use the [codelab](CODELAB.md#6-extend-the-manager-into-an-acquisition-device) to start and query a reference, export a live table, and replace the manager by hand.
+The check exits zero. For a permissions or full-filesystem error, inspect the guest's `/tmp` and its mount policy. Use the [codelab](CODELAB.md#6-extend-the-manager-into-an-acquisition-device) to start and query a reference, export a live table, and replace the manager by hand.
 
-Check the shared library resolution with `"${QNX[@]}" 'ldd /tmp/understudy/table_server'` on images that provide `ldd`. If `libcrypto.so.3` is missing, locate the matching x86-64 library with `find "$QNX_TARGET/x86_64" -name libcrypto.so.3`. With the VM stopped, add `libcrypto.so.3=<absolute SDK library path>` to `$HOME/understudy-vm/local/snippets/ifs_files.understudy`, rerun the build in step 3, boot, and repeat the deploy and loader checks. `TODO(evidence)` Record the resolved guest library path. [QNX shared libraries](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.building/topic/config/shared_libraries.html)
+Check the shared library resolution with `"${QNX[@]}" 'ldd /tmp/understudy/table_server'` on images that provide `ldd`. If `libcrypto.so.3` is missing, locate the matching x86-64 library with `find "$QNX_TARGET/x86_64" -name libcrypto.so.3`. With the VM stopped, add `libcrypto.so.3=<absolute SDK library path>` to `$HOME/qimg/device-understudy/local/snippets/ifs_files.understudy`, rerun the build in step 3, boot, and repeat the deploy and loader checks. The Gate 1 guest resolved `/proc/boot/libcrypto.so.3`. [QNX shared libraries](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.building/topic/config/shared_libraries.html)
 
 ## 6. Run the target exhibit
 
-Close any foreground codelab manager first. From the repository root, with the SDP environment sourced and the VM running, load the guest SSH identity. Use a new agent if you do not have one in this Bash session:
+Close any foreground codelab manager first. From the repository root, use the host alias from step 4 in the initialized SDK shell.
 
 ```bash
-test -n "${SSH_AUTH_SOCK:-}" || eval "$(ssh-agent -s)"
-ssh-add "$HOME/.ssh/qnx_demo"
-SSH_HOST=root@127.0.0.1 SSH_PORT=2222 sh scripts/run_exhibit.sh
+SSH_HOST=device-understudy SSH_PORT=2222 sh scripts/run_exhibit.sh
 ```
 
 The script deploys a fresh copy to the guest and prints a fresh `evidence/guest-*` directory on the host. `SSH_HOST` is the OpenSSH destination and `SSH_PORT` is the host TCP port. The guest supervisor acquires the lab device lock and retires the manager it starts at the end of each phase. The script checks the deployed client digest and runs target phases under a host timeout.
 
-Expected · `TODO(evidence)` The `old-table` client prints `sample=BLUE exit=0` and the B reference and B replacement print `sample=GOLD exit=0`. The BLUE result is a regression against B's expected bytes. The client exits zero because its acquisition completed. Compare manager PID and retirement messages, `guest.txt` for the client digests and guest identity, and `A.training` and `B.training` for learning output. The `ref-wake` and `table-wake` phases should observe `POLLIN` in the waiter. The `ref-mute` phase should report waiter `TIMEOUT` with post-edge readiness `1`. A full run should exit zero and print `PASS`.
+The `old-table` client prints `sample=BLUE exit=0` and the B reference and B replacement print `sample=GOLD exit=0`. The BLUE result is a regression against B's expected bytes. The client exits zero because its acquisition completed. Compare manager PID and retirement messages, `guest.txt` for the client digests and guest identity, and `A.training` and `B.training` for learning output. The `ref-wake` and `table-wake` phases should observe `POLLIN` in the waiter. The `ref-mute` phase should report waiter `TIMEOUT` with post-edge readiness `1`. A full run should exit zero and print `PASS`.
 
 If a phase fails, open its `.stdout` and `.manager` files and the SSH smoke transcript. Check for a manager still running or another invocation holding the lab lock before retrying. For learning, compare the `.queries.jsonl` journal and `.training` file. For a wake failure, compare the registration and waiter checks with [the notification exercise](CODELAB.md#9-break-the-wakeup-without-breaking-readiness).
 

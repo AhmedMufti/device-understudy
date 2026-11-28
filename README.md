@@ -38,24 +38,26 @@ Every reply includes the post-call POLLIN snapshot. Raw traces preserve the devc
 
 Use an SDP 8.0 build shell on Linux or WSL with GNU Make, OpenSSH, Python 3.10+ and GNU `timeout`. The table server uses the target OpenSSL EVP headers and links with `-lcrypto`. Include the matching `libcrypto.so.3` in the x86-64 guest image. The manager needs a public channel and permission to attach the device pathname. [QNX cryptography libraries](https://qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/crypto_integrators.html) · [QNX manager abilities](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.resmgr/topic/skeleton_InitDispatchInterface.html)
 
-Boot a guest with SSH and a writable, executable `/tmp`. Forward host TCP port 2222 to guest port 22 and configure key-based SSH login. From `understudy/`, run the following in the initialized SDK shell.
+Set up the image and the `device-understudy` SSH alias in the [build guide](docs/BUILD.md). From `understudy/`, run the following in the initialized SDK shell.
 
 ```sh
-export SSH_HOST=root@127.0.0.1 SSH_PORT=2222
-sh scripts/run_exhibit.sh
+bash scripts/boot_guest.sh
+SSH_HOST=device-understudy SSH_PORT=2222 sh scripts/run_exhibit.sh
+bash scripts/stop_guest.sh
 ```
 
 The script builds with `qcc -Vgcc_ntox86_64`, deploys to a fresh guest directory, and learns A and B from real device replies over one SSH session per revision. Each phase opens the device afresh and retires its own manager. The supervisor checks that the pathname disappears before the next phase. A stand-alone build is `make -C guest`. For deployment alone, `sh scripts/deploy.sh` prints the guest directory containing the four binaries.
 
 | Run of the same client ELF | Expected stdout | Process exit |
 | --- | --- | --- |
+| A reference | `sample=BLUE exit=0` | 0 |
 | Previously learned A table | `sample=BLUE exit=0` | 0 |
 | B reference | `sample=GOLD exit=0` | 0 |
 | Newly learned B table, reference stopped | `sample=GOLD exit=0` | 0 |
 
 The client exits 0 when reacquisition succeeds. The exhibit checks the bytes separately so it can show the old table's successful read of the wrong sample for B. The client sends both edges through a separate stimulus fd before its bounded poll. To exercise asynchronous notification, the script also starts a second process in `probe --wait`, waits for its PID in the manager's positive registration log, then delivers BLUE. The expected waiter outputs are `POLLIN` for both managers and `TIMEOUT` for `ref_device -m`. The edge sender should still see `POLLIN=1` in all three cases.
 
-The script prints the host evidence directory under `evidence/guest-*`. It contains both tables, payload digests in the training summaries, JSONL query journals, the guest identity, deployed client hashes, manager PIDs, and client/waiter output. Target compilation, SSH runs and native wake delivery await a QNX 8 SDK and guest.
+The script prints the host evidence directory under `evidence/guest-*`. It contains both tables, payload digests in the training summaries, JSONL query journals, the guest identity, deployed client hashes, manager PIDs, and client/waiter output. Gate 1 recorded both byte values, the client hash, positive waiter registrations and the muted timeout on QNX 8.0.0. [Guest transcript](evidence/guest/exhibit-resumed.txt)
 
 ### Drive a manager directly
 
@@ -88,7 +90,7 @@ print(save(run.machine, Path("learned.table")))
 
 The learner, interpreter, exporter, scoring cases and seeds were frozen at `31245c0` before the B fixture was added in `c5e0f50`. The learner uses seed 271828. The scoring harness uses 314159. Each revision receives 156 exhaustive words of length 0–3, 100 blind words of length 8–24, and six directed workflows. A word scores exact only if initial readiness and every complete reply match.
 
-Exact transcript replay uses the same training evidence, including observed prefixes of longer queries. It abstains on a missing continuation. The unseen row counts scoring words absent even as prefixes of training queries. These scores measure generalization on the published corpus. The host observes simulated readiness. Native QNX notification delivery and a sleeping client require a guest run.
+Exact transcript replay uses the same training evidence, including observed prefixes of longer queries. It abstains on a missing continuation. The unseen row counts scoring words absent even as prefixes of training queries. These scores measure generalization on the published corpus. The host observes simulated readiness. The guest transcripts record native notification delivery and the waiter thread state. [Native runs](evidence/guest/live/)
 
 | Location | Purpose |
 | --- | --- |
