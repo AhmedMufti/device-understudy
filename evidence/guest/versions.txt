@@ -1,0 +1,21 @@
+Sat Nov 28 14:01:21 UTC 2026
+Linux DESKTOP-PHIRET9 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+Ubuntu 24.04.5 LTS
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+cc: targets available in /root/qnx800/host/linux/x86_64/etc/qcc:
+	12.2.0,gcc_ntox86_64	(default)
+	12.2.0,gcc_ntox86_64_gpp
+	12.2.0,gcc_ntoaarch64le_cxx
+	12.2.0,gcc_ntox86_64_cxx
+	12.2.0,gcc_ntoaarch64le
+	12.2.0,gcc_ntoaarch64le_gpp
+Toolchain:  12.2.0	Version:  gcc_ntox86_64
+	
+
+OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024
+Python 3.12.3
+3.6G	/root/qnx800
+173M	/root/qimg/device-understudy
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             444G  433G   12G  98% /mnt/c

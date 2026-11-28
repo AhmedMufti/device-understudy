@@ -1,0 +1,6 @@
+attached ./ref_device -m pid=5201942 path=/dev/understudy0
+notify armed pid=5230615
+     pid tid name                         prio STATE          Blocked                     
+ 5230615   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+retired pid=5201942 path absent

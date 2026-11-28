@@ -1,0 +1,6 @@
+Guest loader and end-of-exhibit state
+	libcrypto.so.3 => /proc/boot/libcrypto.so.3 (0x482cb27000)
+	libc.so.6 => /proc/boot/libc.so.6 (0x482cf96000)
+	libgcc_s.so.1 => /proc/boot/libgcc_s.so.1 (0x482d049000)
+	libsocket.so.4 => /proc/boot/libsocket.so.4 (0x482d067000)
+device path and exhibit lock absent

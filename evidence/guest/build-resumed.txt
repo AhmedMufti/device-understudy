@@ -1,0 +1,13 @@
+make: Entering directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 -c server.c -o build/server.o
+qcc -Vgcc_ntox86_64  build/ref_device.o build/server.o -o build/ref_device
+qcc -Vgcc_ntox86_64  build/table_server.o build/server.o -lcrypto -o build/table_server
+make: Leaving directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
+guest/build/ref_device:   ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=5abc6937ef22dfa926063c9eb029e2c2, with debug_info, not stripped
+guest/build/table_server: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=10a73c62e80181c12a8bbb09b3f6cf92, with debug_info, not stripped
+guest/build/client:       ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=7fad16e1bc9b97643a7ca971a9d1bb30, with debug_info, not stripped
+guest/build/probe:        ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=fb04374c60ce0797f2d3527cbfc95623, with debug_info, not stripped
+dd78325b70c7095cd3a1ddc1df97556564e89a4d4f83c748f40d5ebc6638d893  guest/build/ref_device
+837698c3ecb15b448c7296f4fd66d70ce498881aa563ee52aff1cddf62cf1246  guest/build/table_server
+9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1  guest/build/client
+d5ca3e590afd1cef9dd6736a7591cb2028707bb9384738277b938a5bcfcde78e  guest/build/probe

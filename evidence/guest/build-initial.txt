@@ -1,0 +1,23 @@
+make: Entering directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
+mkdir -p build
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 -c ref_device.c -o build/ref_device.o
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 -c server.c -o build/server.o
+In file included from /root/qnx800/target/qnx/usr/include/fcntl.h:27,
+                 from /root/qnx800/target/qnx/usr/include/sys/dispatch.h:22,
+                 from server.c:2:
+server.c: In function 'on_read':
+server.c:64:30: warning: passing argument 2 of '__setiov' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   64 |     return _RESMGR_PTR(ctp, r.sample, sizeof(sample_t));
+      |                              ^
+/root/qnx800/target/qnx/usr/include/unistd.h:378:85: note: expected 'void * const' but argument is of type 'const char *'
+  378 | static __ALWAYS_INLINE __ARTIFICIAL void __setiov(iov_t * const __iov, void * const __addr, const size_t __len)
+      |                                                                        ~~~~~~~~~~~~~^~~~~~
+qcc -Vgcc_ntox86_64  build/ref_device.o build/server.o -o build/ref_device
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 -c table_server.c -o build/table_server.o
+qcc -Vgcc_ntox86_64  build/table_server.o build/server.o -lcrypto -o build/table_server
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 -c client.c -o build/client.o
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 -c bench_io.c -o build/bench_io.o
+qcc -Vgcc_ntox86_64  build/client.o build/bench_io.o -o build/client
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 -c probe.c -o build/probe.o
+qcc -Vgcc_ntox86_64  build/probe.o build/bench_io.o -o build/probe
+make: Leaving directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'

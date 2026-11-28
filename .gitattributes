@@ -1,1 +1,3 @@
 * text=auto eol=lf
+# Preserve serial control bytes and the original line endings in target captures.
+evidence/guest/** -text

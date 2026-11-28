@@ -1,0 +1,29 @@
++ bash -n scripts/boot_guest.sh
++ bash scripts/boot_guest.sh
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+Guest ready, PID 1078, serial log /root/qimg/device-understudy/serial.log
++ bash scripts/stop_guest.sh
+Stopped guest PID 1078
++ bash scripts/stop_guest.sh
+Guest already stopped
++ bash scripts/boot_guest.sh
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+Guest ready, PID 1479, serial log /root/qimg/device-understudy/serial.log
+
+real	0m13.830s
+user	0m0.147s
+sys	0m0.251s
++ bash scripts/boot_guest.sh
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+Guest ready, PID 1479, serial log /root/qimg/device-understudy/serial.log
++ ssh -T -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/root/qimg/device-understudy/known_hosts -i /root/.ssh/understudy_gate1 -p 2222 qnxuser@127.0.0.1 'id && uname -a'
+uid=1000(qnxuser) gid=1000(qnxuser) groups=1000(qnxuser)
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
++ cp /root/qimg/device-understudy/serial.log /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/guest/repeat-boot.serial
++ bash scripts/stop_guest.sh
+Stopped guest PID 1479
++ test '!' -e /root/qimg/device-understudy/qemu.pid
++ ss -H -ltn 'sport = :2222'
++ grep -q .
++ echo 'PID file gone and TCP port 2222 released'
+PID file gone and TCP port 2222 released

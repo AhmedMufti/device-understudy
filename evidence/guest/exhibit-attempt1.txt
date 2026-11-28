@@ -1,0 +1,4 @@
+evidence evidence/guest-aCgTK2ZN
+make: Entering directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
+make: Nothing to be done for 'all'.
+make: Leaving directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'

@@ -1,0 +1,2 @@
+attached ./table_server -p b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125 A.table pid=4382742 path=/dev/understudy0
+retired pid=4382742 path absent

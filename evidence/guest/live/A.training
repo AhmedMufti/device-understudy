@@ -1,0 +1,12 @@
+Revision A  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.396s
+States=4  counterexamples=0
+  closure with suffix ARM
+    after (power-on) -> devctl=0 POLLIN=0
+    after ARM -> devctl=EBUSY POLLIN=0
+  closure with suffix (readiness snapshot)
+    after (power-on) -> POLLIN=0
+    after ARM EDGE_BLUE -> POLLIN=1
+  closure with suffix READ
+    after ARM EDGE_BLUE -> read=4 bytes=b'BLUE' POLLIN=0
+    after ARM EDGE_GOLD -> read=4 bytes=b'GOLD' POLLIN=0
+evidence/guest-QSICxo80/A.table SHA-256 b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125

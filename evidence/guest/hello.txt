@@ -1,0 +1,15 @@
++ qcc -Vgcc_ntox86_64 -Wall -o /root/qimg/device-understudy/hello /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/guest/hello.c
++ file hello
+hello: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=a570c9bbf3ad51ac999938ce9809255d, with debug_info, not stripped
++ sha256sum hello
+edb6e51fe70a203b138097ea1901fd9be5cb8fe30b56d8a8d12324f67e0fdbb4  hello
++ qssh 'ls -l /system/bin/scp /system/bin/sftp-server; mkdir -p /tmp/understudy-smoke'
++ ssh -T -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=4 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/root/qimg/device-understudy/known_hosts -i /root/.ssh/understudy_gate1 -p 2222 root@127.0.0.1 'ls -l /system/bin/scp /system/bin/sftp-server; mkdir -p /tmp/understudy-smoke'
+-r-xr-xr-x  1 root root 249352 2026-11-28 13:47 /system/bin/scp
+-r-xr-xr-x  1 root root 177592 2026-11-28 13:47 /system/bin/sftp-server
++ scp -P 2222 -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=4 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/root/qimg/device-understudy/known_hosts -i /root/.ssh/understudy_gate1 hello root@127.0.0.1:/tmp/understudy-smoke/hello
++ qssh /tmp/understudy-smoke/hello
++ ssh -T -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=4 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/root/qimg/device-understudy/known_hosts -i /root/.ssh/understudy_gate1 -p 2222 root@127.0.0.1 /tmp/understudy-smoke/hello
+hello from QNX
++ echo 'hello exit=0'
+hello exit=0
