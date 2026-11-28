@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+/evidence/
+/guest/build/
+/private/
+*.vmdk
+*.qcow2
+*.ifs
+*.pem
+.env
