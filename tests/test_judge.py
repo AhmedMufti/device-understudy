@@ -1,5 +1,7 @@
 import json
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -9,6 +11,18 @@ from host.understudy import rehearse
 
 
 class JudgeTests(unittest.TestCase):
+    def test_offline_entry_point(self):
+        with TemporaryDirectory() as folder:
+            cmd = [sys.executable, "-m", "host.understudy", "judge", "--output", folder]
+            proc = subprocess.run(cmd, text=True, capture_output=True, timeout=15)
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            report, = Path(folder).glob("judge-*/report.txt")
+            text = report.read_text(encoding="utf-8")
+            self.assertIn(text.strip(), proc.stdout)
+            self.assertIn("A table      read=4 bytes=b'BLUE' POLLIN=0", text)
+            self.assertIn("B table      read=4 bytes=b'GOLD' POLLIN=0", text)
+            self.assertIn("Verdict  PASS", text)
+
     def test_missing_revision_change_fails_and_records_queries(self):
         with TemporaryDirectory() as folder, patch("host.understudy.Bench", side_effect=lambda _: Bench()):
             path = Path(folder)

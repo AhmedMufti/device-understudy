@@ -7,7 +7,7 @@ from .abi import Reply, Trace, Word
 
 class Bench:
     def __init__(self, revision: str = "A"):
-        if revision != "A":
+        if revision not in ("A", "B"):
             raise ValueError(f"unknown fixture revision {revision!r}")
         self.revision = revision
         self.rewind()
@@ -47,7 +47,7 @@ class Bench:
             else:
                 self.armed = True
         elif symbol in ("EDGE_BLUE", "EDGE_GOLD"):
-            if self.armed and self.pending is None:
+            if self.armed and (self.pending is None or self.revision == "B"):
                 self.pending = symbol[5:].encode("ascii")
         else:
             raise ValueError(f"unknown input {symbol!r}")

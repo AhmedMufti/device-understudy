@@ -5,6 +5,15 @@ from host.sim import Bench
 
 
 class BenchTests(unittest.TestCase):
+    def test_each_coalescing_order_in_both_revisions(self):
+        for first, last in [("BLUE", "GOLD"), ("GOLD", "BLUE")]:
+            word = ("ARM", "EDGE_" + first, "EDGE_" + last, "READ", "READ")
+            for rev, kept in [("A", first), ("B", last)]:
+                with self.subTest(rev=rev, first=first):
+                    trace = Bench(rev).query(word)
+                    self.assertEqual(trace.replies[-2], Reply(4, None, kept.encode(), False))
+                    self.assertEqual(trace.replies[-1], Reply(-1, "EAGAIN", b"", False))
+
     def test_capture_and_consume(self):
         trace = Bench().query(tuple("EDGE_GOLD READ ARM ARM EDGE_BLUE ARM EDGE_GOLD READ READ".split()))
         empty = Reply(-1, "EAGAIN", b"", False)
