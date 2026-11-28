@@ -1,0 +1,71 @@
+#include <errno.h>
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include "model.h"
+
+static bool latest, armed;
+static const char *pending;
+
+static void power_on(void)
+{
+    armed = false;
+    pending = NULL;
+}
+
+static bool ready(void)
+{
+    return pending != NULL;
+}
+
+static struct reply step(enum symbol op)
+{
+    struct reply r = {0};
+    switch (op) {
+    case RESET:
+        power_on();
+        break;
+    case ARM:
+        if (armed)
+            r.error = EBUSY;
+        armed = true;
+        break;
+    case EDGE_BLUE:
+    case EDGE_GOLD:
+        if (armed && (!pending || latest))
+            pending = op == EDGE_BLUE ? "BLUE" : "GOLD";
+        break;
+    case READ_SAMPLE:
+        if (pending) {
+            r.sample = pending;
+            power_on();
+        } else {
+            r.error = EAGAIN;
+        }
+        break;
+    default:
+        r.error = EINVAL;
+    }
+    return r;
+}
+
+int main(int argc, char **argv)
+{
+    bool mute = false;
+    int opt;
+    while ((opt = getopt(argc, argv, "mr:")) != -1) {
+        if (opt == 'm')
+            mute = true;
+        else if (opt == 'r' && (!strcmp(optarg, "A") || !strcmp(optarg, "B")))
+            latest = !strcmp(optarg, "B");
+        else
+            goto usage;
+    }
+    if (optind != argc)
+        goto usage;
+    const struct model model = { step, power_on, ready };
+    return serve(&model, mute);
+usage:
+    fprintf(stderr, "usage: ref_device [-m] [-r A|B]\n");
+    return 2;
+}
