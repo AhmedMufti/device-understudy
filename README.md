@@ -2,6 +2,8 @@
 
 **Run an unchanged QNX acquisition client after its instrument goes offline.** Device Understudy learns a small device from calls to its public bench interface, exports a transition table, and serves the same `/dev/understudy0` pathname from a QNX resource manager. On this simulated firmware change, the old table returns BLUE and exits successfully. Comparing the bytes with revision B exposes the regression. The newly learned replacement returns GOLD.
 
+Watch the [113.5-second captioned terminal demo](demo/device-understudy.mp4) or read its [transcript](demo/terminal.txt).
+
 ## 60-second quickstart
 
 From the checkout on Linux or WSL Ubuntu, with the licensed SDP and Gate 1 image prepared, run the judge as the image owner. The recorded clean-checkout run took 81.3 seconds on an already booted guest. The command also starts a stopped guest. [First-time SDK and image setup](docs/BUILD.md)
@@ -42,7 +44,7 @@ The client discards a pending capture with RESET, sends a late edge, rearms, sen
 
 The fixed schedule submits words breadth-first in ABI order and truncates its last word to spend exactly 2,014 symbols. Both fits use the same observation-table closure and consistency rules. The fixed candidate cost is the completed-query boundary at which all observations needed to reconstruct it were available. Rewinds are counted separately (212 active, 552 fixed). The active total includes repeat queries and challenge words. Both tables were frozen before scoring against fresh QNX reference replies on 156 short exhaustive, 100 seeded long and six directed workflows. Of these, 149 active and 106 fixed cases per revision were unseen even as training prefixes. The earlier candidate is a result for this fixture and order. [A comparison](evidence/judge/A.comparison.json) · [B comparison](evidence/judge/B.comparison.json)
 
-The unchanged client had SHA-256 `9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1`. The B training reference PID was 5144598 and the replacement PID was 5296150 in the archived clean-clone run. The first reliability campaign and the rerun on the scored build each recorded 400/400 successes. The first campaign also tested both sides of a cold boot. [Scored-build matrix](evidence/reliability/release-matrix/summary.md) [Manifest](evidence/judge/manifest.json) · [Raw judge evidence](evidence/judge/) · [Reliability matrix](evidence/reliability/matrix/summary.md) · [Cold repeat](evidence/reliability/cold-exhibit.log)
+The unchanged client had SHA-256 `9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1`. The B training reference PID was 5144598 and the replacement PID was 5296150 in the archived clean-clone run. The first reliability campaign and the rerun on the scored build each recorded 400/400 successes. The first campaign also tested both sides of a cold boot. [Scored-build matrix](evidence/reliability/release-matrix/summary.md) · [Manifest](evidence/judge/manifest.json) · [Raw judge evidence](evidence/judge/) · [Reliability matrix](evidence/reliability/matrix/summary.md) · [Cold repeat](evidence/reliability/cold-exhibit.log)
 
 ## QNX technologies and scope
 
