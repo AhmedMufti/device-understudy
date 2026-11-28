@@ -1,9 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-host=${SSH_HOST:-root@127.0.0.1}
-port=${SSH_PORT:-2222}
-remote() { ssh -T -o BatchMode=yes -o ConnectTimeout=10 -p "$port" -- "$host" "$@"; }
+remote() { bash scripts/guest_ssh.sh "$@"; }
 
 mkdir -p evidence
 out=$(mktemp -d evidence/guest-XXXXXXXX)
@@ -27,8 +25,7 @@ check_client() {
 }
 train() {
     rev=$1
-    python3 -m host.ssh_probe "$out/$rev.table" ssh -T -o BatchMode=yes -o ConnectTimeout=10 \
-        -p "$port" -- "$host" "$base learn ./ref_device -r $rev" \
+    python3 -m host.ssh_probe "$out/$rev.table" bash scripts/guest_ssh.sh "$base learn ./ref_device -r $rev" \
         > "$out/$rev.training" 2> "$out/$rev.manager" || {
             cat "$out/$rev.manager" "$out/$rev.training" >&2
             return 1
@@ -41,7 +38,7 @@ phase() {
     shift
     check_client
     # A host-side watchdog also covers a stalled open, devctl or read.
-    timeout 25 ssh -T -o BatchMode=yes -o ConnectTimeout=10 -p "$port" -- "$host" \
+    timeout 25 bash scripts/guest_ssh.sh \
         "$base $*" > "$out/$label.stdout" 2> "$out/$label.manager" || {
             cat "$out/$label.manager" "$out/$label.stdout" >&2
             return 1

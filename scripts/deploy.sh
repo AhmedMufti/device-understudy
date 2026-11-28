@@ -1,9 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-host=${SSH_HOST:-root@127.0.0.1}
-port=${SSH_PORT:-2222}
-remote() { ssh -T -o BatchMode=yes -o ConnectTimeout=10 -p "$port" -- "$host" "$@"; }
+remote() { bash scripts/guest_ssh.sh "$@"; }
 
 make -C guest all >&2
 # A fresh directory keeps every deployed client and server immutable across runs.
