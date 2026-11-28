@@ -1,66 +1,75 @@
-#!/bin/sh
-set -eu
+#!/usr/bin/env bash
+# Retain the original sh scripts/run_exhibit.sh entry point.
+if [ -z "${BASH_VERSION:-}" ]; then exec bash "$0" "$@"; fi
+set -euo pipefail
 cd "$(dirname "$0")/.."
 remote() { bash scripts/guest_ssh.sh "$@"; }
-
 mkdir -p evidence
-out=$(mktemp -d evidence/guest-XXXXXXXX)
+out=${UNDERSTUDY_RUN:-$(mktemp -d evidence/guest-XXXXXXXX)}
 echo "evidence $out"
 dir=$(sh scripts/deploy.sh)
-# deploy.sh emits exactly one generated absolute path.
-case $dir in /tmp/understudy-*) ;; *) exit 1 ;; esac
-case $dir in *[!a-zA-Z0-9/-]*) exit 1 ;; esac
+[[ $dir =~ ^/tmp/understudy-[0-9a-f]+$ ]]
 base="cd '$dir' && sh guest_phase.sh"
 remote "uname -a" > "$out/guest.txt"
 printf '%s\n' "$dir" >> "$out/guest.txt"
 
-digest() { python3 -c 'import hashlib, sys; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())'; }
-client_hash=$(digest < guest/build/client)
+# Read back every deployed executable before either fixture is queried.
+for exe in ref_device table_server client probe; do
+    actual=$(remote "cat '$dir/$exe'" | sha256sum | cut -d' ' -f1)
+    read -r local_hash _ < <(sha256sum "guest/build/$exe")
+    [[ $actual == "$local_hash" ]]
+    printf '%s  %s\n' "$actual" "$exe" >> "$out/deployed.sha256"
+done
+sha256sum host/*.py > "$out/host.sha256"
+client_hash=$(awk '$2=="client"{print $1}' "$out/deployed.sha256")
 check_client() {
-    remote "cat '$dir/client'" > "$out/client.copy"
-    actual=$(digest < "$out/client.copy")
-    rm "$out/client.copy"
-    [ "$actual" = "$client_hash" ]
-    echo "$label client SHA-256 $actual" >> "$out/guest.txt"
+    local actual
+    actual=$(remote "cat '$dir/client'" | sha256sum | cut -d' ' -f1)
+    [[ $actual == "$client_hash" ]]
+    echo "$1 client SHA-256 $actual" >> "$out/guest.txt"
 }
 train() {
-    rev=$1
-    python3 -m host.ssh_probe "$out/$rev.table" bash scripts/guest_ssh.sh "$base learn ./ref_device -r $rev" \
-        > "$out/$rev.training" 2> "$out/$rev.manager" || {
-            cat "$out/$rev.manager" "$out/$rev.training" >&2
-            return 1
-        }
-    cat "$out/$rev.manager" "$out/$rev.training"
+    local rev=$1
+    echo "Learn $rev   querying the live reference"
+    if ! python3 -u -m host.ssh_probe "$out/$rev.table" bash scripts/guest_ssh.sh \
+            "$base learn ./ref_device -r $rev" 2> "$out/$rev.manager" |
+            tee "$out/$rev.training" | awk '/^(Revision|States=|Trace )/{print; fflush()}'; then
+        cat "$out/$rev.manager" "$out/$rev.training" >&2
+        return 1
+    fi
     remote "cat > '$dir/$rev.table'" < "$out/$rev.table"
 }
 phase() {
-    label=$1
+    local label=$1
     shift
-    check_client
-    # A host-side watchdog also covers a stalled open, devctl or read.
-    timeout 25 bash scripts/guest_ssh.sh \
-        "$base $*" > "$out/$label.stdout" 2> "$out/$label.manager" || {
-            cat "$out/$label.manager" "$out/$label.stdout" >&2
-            return 1
-        }
-    cat "$out/$label.manager" "$out/$label.stdout"
+    check_client "$label"
+    timeout 25 bash scripts/guest_ssh.sh "$base $*" > "$out/$label.stdout" 2> "$out/$label.manager" || {
+        cat "$out/$label.manager" "$out/$label.stdout" >&2
+        return 1
+    }
 }
 pin() { awk 'END {print $2}' "$out/$1.table"; }
 acquire() {
-    label=$1
-    expected=$2
+    local label=$1 expected=$2
     shift 2
     phase "$label" acquire "$@"
-    [ "$(cat "$out/$label.stdout")" = "sample=$expected exit=0" ]
+    printf '%-14s %s\n' "$label" "$(cat "$out/$label.stdout")"
+    [[ $(cat "$out/$label.stdout") == "sample=$expected exit=0" ]]
 }
-
 acquire reference-A BLUE ./ref_device -r A
 train A
 acquire old-table BLUE ./table_server -p "$(pin A)" A.table
 acquire new-reference GOLD ./ref_device -r B
+printf 'REGRESSION     old table returned BLUE where revision B returned GOLD\n'
 train B
+cat "$out/B.manager"
 acquire replacement GOLD ./table_server -p "$(pin B)" B.table
-phase ref-wake wake ./ref_device
-phase table-wake wake ./table_server -p "$(pin B)" B.table
-phase ref-mute mute ./ref_device -m
+for label in ref-wake table-wake ref-mute; do
+    case $label in
+        ref-wake) phase "$label" wake ./ref_device ;;
+        table-wake) phase "$label" wake ./table_server -p "$(pin B)" B.table ;;
+        ref-mute) phase "$label" mute ./ref_device -m ;;
+    esac
+    printf '%-14s %s\n' "$label" "$(cat "$out/$label.stdout")"
+done
 echo "PASS  evidence $out"

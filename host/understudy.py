@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import subprocess
 from pathlib import Path
 from tempfile import mkdtemp
 
@@ -130,9 +131,13 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     judge = commands.add_parser("judge", help="learn and score both simulated revisions offline")
+    judge.add_argument("--guest", action="store_true", help="run the live QNX judge in Linux/WSL")
     judge.add_argument("--output", type=Path, default=Path("evidence"),
                        help="parent directory for fresh runs (default: evidence)")
     args = parser.parse_args(argv)
+    if args.guest:
+        script = Path(__file__).resolve().parents[1] / "scripts" / "judge.sh"
+        return subprocess.call(["bash", str(script), str(args.output.resolve())])
     args.output.mkdir(parents=True, exist_ok=True)
     directory = Path(mkdtemp(prefix="judge-", dir=args.output))
     passed, report = rehearse(directory)
