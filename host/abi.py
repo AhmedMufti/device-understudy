@@ -34,3 +34,18 @@ class Probe(Protocol):
     def query(self, word: Word, *, deadline: float) -> Trace:
         """Rewind out-of-band, run the word, and honor the monotonic deadline."""
         ...
+
+
+def validate_reply(symbol: str, reply: Reply) -> None:
+    """Validate one normalized fixed-width ABI reply, independent of firmware."""
+    if (not isinstance(reply, Reply) or type(reply.pollin) is not bool
+            or type(reply.data) is not bytes or type(reply.result) not in (str, int)):
+        raise ValueError("invalid reply fields")
+    if symbol == "READ":
+        valid = ((reply.result == 4 and reply.errno is None and reply.data in (b"BLUE", b"GOLD"))
+                 or (reply.result == -1 and reply.errno == "EAGAIN" and not reply.data))
+    else:
+        valid = (symbol in ALPHABET and reply.errno is None and not reply.data
+                 and (reply.result == 0 or (symbol == "ARM" and reply.result == "EBUSY")))
+    if not valid:
+        raise ValueError(f"invalid {symbol} reply {reply!r}")
