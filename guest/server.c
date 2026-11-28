@@ -61,7 +61,8 @@ static int on_read(resmgr_context_t *ctp, io_read_t *msg, iofunc_ocb_t *ocb)
     if (r.error)
         return r.error;
     _IO_SET_READ_NBYTES(ctp, sizeof(sample_t));
-    return _RESMGR_PTR(ctp, r.sample, sizeof(sample_t));
+    memcpy(msg, r.sample, sizeof(sample_t));
+    return _RESMGR_PTR(ctp, msg, sizeof(sample_t));
 }
 
 static int on_devctl(resmgr_context_t *ctp, io_devctl_t *msg, iofunc_ocb_t *ocb)
