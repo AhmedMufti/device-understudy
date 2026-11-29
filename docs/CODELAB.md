@@ -277,3 +277,13 @@ Run `python3 -m host.understudy judge --guest`. Watch for the READ suffix at que
 Open `B.comparison.json` from the printed run directory. Each schedule spent 2,014 symbol operations. The active candidate was available after 334, while the fixed breadth-first schedule needed observations through operation 830 to reconstruct the same table. Both scored 262/262 on fresh reference transcripts. Compare the rewind counts and the unseen subsets before interpreting the operation figures. [B results](../evidence/judge/B.comparison.json)
 
 Inspect `reset-good.stdout` and `reset-fault.stdout` side by side. After ARM and EDGE_BLUE, both managers acknowledge RESET. The learned B table clears POLLIN and READ returns EAGAIN. The injected stale-reset fault leaves POLLIN set and READ returns four old bytes. The unchanged acquisition client reports `acquisition failed exit=1` against that fault. [Healthy reset](../evidence/judge/reset-good.stdout) · [Fault](../evidence/judge/reset-fault.stdout) · [Client](../evidence/judge/stale-client.stdout)
+
+## 11. Find a state you cannot see with a single poll
+
+In revision C the first edge qualifies the input and the second makes a sample readable. Predict the read after each edge in `ARM EDGE_BLUE READ EDGE_GOLD READ`. Compare all three runs side by side. The columns show the old B table, C firmware and the replacement learned from C.
+
+```bash
+paste "$RUN/one-edge.stdout" "$RUN/two-edge.stdout" "$RUN/qualified-table.stdout"
+```
+
+Read row two's last field in each column. The B table already has POLLIN=1. Both C runs still have POLLIN=0, yet the next edge will make them readable. Row three therefore returns BLUE on B and EAGAIN on C. The last C read returns four bytes, hex `474f4c44` (GOLD). Find the fifth state and its READ witness in the training log, then check the fixed schedule's abstention count. [C trace](../evidence/phase4/C.training) · [Scores](../evidence/phase4/C.comparison.json)

@@ -1,12 +1,24 @@
 # Device Understudy
 
-**Run an unchanged QNX acquisition client after its instrument goes offline.** Device Understudy learns a small device from calls to its public bench interface, exports a transition table, and serves the same `/dev/understudy0` pathname from a QNX resource manager. On this simulated firmware change, the old table returns BLUE and exits successfully. Comparing the bytes with revision B exposes the regression. The newly learned replacement returns GOLD.
+**The shared bench is booked. The firmware changed. Your QNX client still exits zero.** Device Understudy learns an instrument while it is available, then serves its observed behavior at the same device path so the original client can run offline.
 
-Watch the [113.5-second captioned terminal demo](demo/device-understudy.mp4) or read its [transcript](demo/terminal.txt).
+Send two samples, BLUE then GOLD. The new firmware keeps the latest. Here is what the unchanged QNX client actually printed on fresh opens of `/dev/understudy0`.
 
-## 60-second quickstart
+```text
+old-table      sample=BLUE exit=0
+new-reference  sample=GOLD exit=0
+replacement    sample=GOLD exit=0
+```
 
-From the checkout on Linux or WSL Ubuntu, with the licensed SDP and Gate 1 image prepared, run the judge as the image owner. The recorded clean-checkout run took 81.3 seconds on an already booted guest. The command also starts a stopped guest. [First-time SDK and image setup](docs/BUILD.md)
+The last read came from the learned replacement after the reference had exited. All instruments in this experiment are team-authored simulations running on QNX 8.0.
+
+**Watch the [2:05 captioned demo](https://raw.githubusercontent.com/AhmedMufti/device-understudy/main/demo/device-understudy.mp4)** · [Recorded terminal](demo/terminal.txt) · [Eight judge questions](docs/FAQ.md) · [Hands-on codelab](docs/CODELAB.md)
+
+Hackathon category · **Developer Tooling & Host Tools**
+
+## Run the exhibit
+
+From a Linux or WSL Ubuntu checkout with the licensed SDP and image prepared, run the judge as the image owner. The filmed three-revision run took 107.6 seconds from a stopped guest. [First-time SDK and image setup](docs/BUILD.md)
 
 ```bash
 python3 -m host.understudy judge --guest
@@ -46,11 +58,26 @@ The fixed schedule submits words breadth-first in ABI order and truncates its la
 
 The unchanged client had SHA-256 `9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1`. The B training reference PID was 5144598 and the replacement PID was 5296150 in the archived clean-clone run. The first reliability campaign and the rerun on the scored build each recorded 400/400 successes. The first campaign also tested both sides of a cold boot. [Scored-build matrix](evidence/reliability/release-matrix/summary.md) · [Manifest](evidence/judge/manifest.json) · [Raw judge evidence](evidence/judge/) · [Reliability matrix](evidence/reliability/matrix/summary.md) · [Cold repeat](evidence/reliability/cold-exhibit.log)
 
-## QNX technologies and scope
+### When a read arrives one edge too early
+
+Revision C uses the same interface but requires two edges after ARM before a sample is available. After one BLUE edge, the old B table returns BLUE immediately. Both the C reference and its learned replacement return `EAGAIN`, stay armed, then deliver GOLD after the next edge. The probe checks both reads and readiness after each operation. [B replies](evidence/phase4/one-edge.stdout) · [C reference](evidence/phase4/two-edge.stdout) · [C replacement](evidence/phase4/qualified-table.stdout)
+
+| Filmed QNX run | A | B | C |
+|---|---:|---:|---:|
+| Learned states | 4 | 4 | 5 |
+| Training queries / operations | 212 / 2,014 | 212 / 2,014 | 238 / 2,166 |
+| Active training time | 3.997 s | 3.977 s | 4.102 s |
+| Active / fixed exact on 262 workflows | 262 / 262 | 262 / 262 | 262 / 0 |
+
+At 2,166 operations, C's fixed-order data did not support a complete table. It abstained on all 262 cases. The active candidate appeared at operation 485. These are three measured fixtures, not a general scaling law. [C scoring counts](evidence/phase4/C.comparison.json) · [Training trace](evidence/phase4/C.training) · [Filmed run manifest](evidence/phase4/manifest.json)
+
+## QNX technologies
 
 - `mkqnximage` produces the QEMU image. `qcc -Vgcc_ntox86_64` cross-compiles both managers, the probe and the acquisition client. [Build guide](docs/BUILD.md)
 - Both single-threaded resource managers use `resmgr_attach`, native read/devctl handlers and `iofunc_notify`. A transition to readable calls `iofunc_notify_trigger`. The waiter test observes positive registration and a sleeping thread with `pidin` before another process sends the edge. Muting the trigger leaves the sender's readiness snapshot at 1 while the five-second poll expires. [QNX handlers](guest/server.c) · [Muted waiter log](evidence/judge/ref-mute.manager)
-- This is a team-authored blind simulated firmware change. Each revision starts with empty learner state. The probe supplies the observations, and host-source and deployed-binary hashes are recorded before querying A or B. The fixture has one slot, one reader, five input symbols, two four-byte tokens and deterministic rewind. Training caps are eight states, 1,000 queries, 32 symbols per word and 120 seconds.
+## Limitations
+
+- The learner starts empty for each revision. It learns transitions, replies and readiness within a supplied ABI. The experiment supplies the two possible four-byte tokens, one slot, one reader, five inputs, deterministic rewind and QNX wakeup implementation. The fixed suite checks finite behavior. A rare, unobserved state can escape it. Training caps are eight states, 1,000 queries, 32 symbols per word and 120 seconds.
 - The evidence covers bounded functional behavior and two native wake orderings on QEMU. Physical hardware, real-time deadlines, multiple readers and continuity of existing descriptors across a swap remain outside the experiment. The reset fault is deliberately injected. Its detection illustrates an offline CI use case for a shared bench.
 
 Follow the [hands-on QNX codelab](docs/CODELAB.md) to publish a device path, inspect the actual replies, and swap managers manually. Original project source is available under the [MIT License](LICENSE).

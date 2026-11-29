@@ -1,5 +1,5 @@
 {
-  "commit": "20ed2ca1fcc758fda6fe89d9b76241154612469f",
+  "commit": "99245e5bfc8a1ab0915dac66492d5fc4b9b7deeb",
   "host_sources_sha256": {
     "host/__init__.py": "956b1197a0ac87ea2e690dad09872fc17d10a6d2920ac93db5a4f7545d670eef",
     "host/abi.py": "57e517b5114d5324963d9269c7224e2d256496609185c53b41df8328fb68598d",
@@ -7,16 +7,16 @@
     "host/export.py": "151b1a0de5a377de95621e4be6efc7c0f43831bfdf62891ddc880fdc4dbb69da",
     "host/learner.py": "0f8688150ed75216fff62a3f1b32d24a86de8d262cb992a7a6ea34d2d9985e4a",
     "host/machine.py": "74007688255b94eb51eca9aa7154eda28311006aac0b3f73ccffa12b66065222",
-    "host/manifest.py": "893ec2c208b8f141fc5bd02c673834f59dbf79aaea8b25d816ed4a6507b1c7d1",
+    "host/manifest.py": "0a476ee604870f72654b5060a21bc633f4c4a554762690b24a017f831d5b13ab",
     "host/oracle.py": "a6b80751bb370fe88328cb3d3b3ac35e614334cb45defb07fc304db43ca37fb8",
     "host/sim.py": "bacaf90b8256ccf0062625da6a29d1fb8ea136a9be43d30e179daf29c935eae2",
     "host/ssh_probe.py": "dbdda4cec619166473f15ef93d7ca5ae5b4c982298b751be4e1b4445ce215096",
     "host/understudy.py": "9a4374250934eb5a629067db984f61681ff5c76ace41cda86ead0559824ad561"
   },
   "qnx": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64",
-  "deployment": "/tmp/understudy-959a2d9dd8ab3ebe",
+  "deployment": "/tmp/understudy-7c1796f71f30211e",
   "deployed_sha256": {
-    "ref_device": "103ea102637c747cd0e282e8754c83b25968c8b4985b45ef97c2285a2387c1db",
+    "ref_device": "016b802b10e309ca4cf0429ea8e1f0b874ef5cfe6526b170de53b512bfc8c0f8",
     "table_server": "837698c3ecb15b448c7296f4fd66d70ce498881aa563ee52aff1cddf62cf1246",
     "client": "9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1",
     "probe": "d5ca3e590afd1cef9dd6736a7591cb2028707bb9384738277b938a5bcfcde78e"
@@ -31,71 +31,94 @@
     "stale-client",
     "ref-wake",
     "table-wake",
-    "ref-mute"
+    "ref-mute",
+    "one-edge",
+    "two-edge",
+    "qualified-table"
   ],
   "managers": {
     "A": {
       "command": "./ref_device -r A",
-      "pid": 1282070,
+      "pid": 1286166,
       "retired": true
     },
     "B": {
       "command": "./ref_device -r B",
-      "pid": 1626134,
+      "pid": 1662998,
+      "retired": true
+    },
+    "C": {
+      "command": "./ref_device -r C",
+      "pid": 3272726,
       "retired": true
     },
     "new-reference": {
       "command": "./ref_device -r B",
-      "pid": 1548310,
+      "pid": 1576982,
       "retired": true
     },
     "old-table": {
       "command": "./table_server -p b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125 A.table",
-      "pid": 1433622,
+      "pid": 1450006,
+      "retired": true
+    },
+    "one-edge": {
+      "command": "./table_server -p 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a B.table",
+      "pid": 3043350,
+      "retired": true
+    },
+    "qualified-table": {
+      "command": "./table_server -p aa56b8fdf0a6e6f9132016ce18146977073edfb02826e86b03091d088f345fce C.table",
+      "pid": 3440662,
       "retired": true
     },
     "ref-mute": {
       "command": "./ref_device -m",
-      "pid": 2695190,
+      "pid": 2805782,
       "retired": true,
-      "waiter_pid": 2723863
+      "waiter_pid": 2842647
     },
     "ref-wake": {
       "command": "./ref_device",
-      "pid": 2252822,
+      "pid": 2342934,
       "retired": true,
-      "waiter_pid": 2281495
+      "waiter_pid": 2379799
     },
     "reference-A": {
       "command": "./ref_device -r A",
-      "pid": 1204246,
+      "pid": 1200150,
       "retired": true
     },
     "replacement": {
       "command": "./table_server -p 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a B.table",
-      "pid": 1777686,
+      "pid": 1826838,
       "retired": true
     },
     "reset-fault": {
       "command": "./ref_device -r B -s",
-      "pid": 2015254,
+      "pid": 2084886,
       "retired": true
     },
     "reset-good": {
       "command": "./table_server -p 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a B.table",
-      "pid": 1892374,
+      "pid": 1953814,
       "retired": true
     },
     "stale-client": {
       "command": "./ref_device -r B -s",
-      "pid": 2138134,
+      "pid": 2220054,
       "retired": true
     },
     "table-wake": {
       "command": "./table_server -p 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a B.table",
-      "pid": 2474006,
+      "pid": 2572310,
       "retired": true,
-      "waiter_pid": 2502679
+      "waiter_pid": 2609175
+    },
+    "two-edge": {
+      "command": "./ref_device -r C",
+      "pid": 3178518,
+      "retired": true
     }
   },
   "tables": {
@@ -104,19 +127,26 @@
       "file_sha256": "49a5178f35d1c684dbeab28eba3d0594d630fd4c1b6d31a096c8bdb3154bd7cf",
       "queries": 212,
       "operations": 2014,
-      "seconds": 4.904
+      "seconds": 3.997
     },
     "B": {
       "payload_sha256": "4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a",
       "file_sha256": "6004bd0b2571ecb60dd2b4d4dce84df421f4269de3cb3b8b0b17647c4ea113d2",
       "queries": 212,
       "operations": 2014,
-      "seconds": 4.086
+      "seconds": 3.977
+    },
+    "C": {
+      "payload_sha256": "aa56b8fdf0a6e6f9132016ce18146977073edfb02826e86b03091d088f345fce",
+      "file_sha256": "447c4fd29ada9229a613bc282352685be4186676cdd2aaca1ddf27b8516672ca",
+      "queries": 238,
+      "operations": 2166,
+      "seconds": 4.102
     }
   },
   "seconds": {
-    "boot_or_reuse": 16.968,
-    "build": 2.009,
-    "total": 104.712
+    "boot_or_reuse": 13.92,
+    "build": 0.618,
+    "total": 107.616
   }
 }

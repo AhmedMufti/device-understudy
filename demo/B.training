@@ -2,7 +2,7 @@ Trace B  q=32 states=2  after ARM  suffix=ARM
 Trace B  q=58 states=3  after ARM EDGE_BLUE  suffix=POLLIN snapshot
 Trace B  q=84 states=4  after ARM EDGE_GOLD  suffix=READ
 Trace B  q=110 candidate=4 states  checking challenges
-Revision B  learned  queries/rewinds=212  symbol operations=2014  elapsed=4.086s
+Revision B  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.977s
 States=4  counterexamples=0
   closure with suffix ARM
     after (power-on) -> devctl=0 POLLIN=0
@@ -13,6 +13,6 @@ States=4  counterexamples=0
   closure with suffix READ
     after ARM EDGE_BLUE -> read=4 bytes=b'BLUE' POLLIN=0
     after ARM EDGE_GOLD -> read=4 bytes=b'GOLD' POLLIN=0
-evidence/judge-470hQJL9/B.table SHA-256 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a
+evidence/judge-a4KtC3B8/B.table SHA-256 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a
 Budget B active 2014 ops  first final candidate=334  exact=262/262
 Budget B fixed  2014 ops  first final candidate=830  exact=262/262

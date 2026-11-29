@@ -4,21 +4,21 @@ new-reference  sample=GOLD exit=0
 Both reads succeeded. The old replacement delivered the wrong four bytes.
 
 $ bash scripts/judge.sh
-Evidence  evidence/judge-470hQJL9
+Evidence  evidence/judge-a4KtC3B8
 QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
-Guest ready, PID 844, serial log /root/qimg/device-understudy/serial.log
+Guest ready, PID 376, serial log /root/qimg/device-understudy/serial.log
 Built  ref_device  table_server  client  probe  (qcc, x86-64)
-evidence evidence/judge-470hQJL9
-make: Entering directory '/mnt/c/Users/HP/AppData/Local/Temp/understudy-demo-53cd7c1d/guest'
+evidence evidence/judge-a4KtC3B8
+make: Entering directory '/tmp/understudy-film.rDm2Gijj/src/guest'
 make: Nothing to be done for 'all'.
-make: Leaving directory '/mnt/c/Users/HP/AppData/Local/Temp/understudy-demo-53cd7c1d/guest'
+make: Leaving directory '/tmp/understudy-film.rDm2Gijj/src/guest'
 reference-A    sample=BLUE exit=0
 Learn A   querying the live reference
 Trace A  q=32 states=2  after ARM  suffix=ARM
 Trace A  q=58 states=3  after ARM EDGE_BLUE  suffix=POLLIN snapshot
 Trace A  q=84 states=4  after ARM EDGE_GOLD  suffix=READ
 Trace A  q=110 candidate=4 states  checking challenges
-Revision A  learned  queries/rewinds=212  symbol operations=2014  elapsed=4.904s
+Revision A  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.997s
 States=4  counterexamples=0
 Budget A active 2014 ops  first final candidate=334  exact=262/262
 Budget A fixed  2014 ops  first final candidate=830  exact=262/262
@@ -30,22 +30,38 @@ Trace B  q=32 states=2  after ARM  suffix=ARM
 Trace B  q=58 states=3  after ARM EDGE_BLUE  suffix=POLLIN snapshot
 Trace B  q=84 states=4  after ARM EDGE_GOLD  suffix=READ
 Trace B  q=110 candidate=4 states  checking challenges
-Revision B  learned  queries/rewinds=212  symbol operations=2014  elapsed=4.086s
+Revision B  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.977s
 States=4  counterexamples=0
 Budget B active 2014 ops  first final candidate=334  exact=262/262
 Budget B fixed  2014 ops  first final candidate=830  exact=262/262
-attached ./ref_device -r B pid=1626134 path=/dev/understudy0
-retired pid=1626134 path absent
+attached ./ref_device -r B pid=1662998 path=/dev/understudy0
+$ pidin -p 1662998
+     pid tid name                         prio STATE          Blocked                     
+ 1662998   1 ./ref_device                  10r RECEIVE        1                           
+retired pid=1662998 path absent
 replacement    sample=GOLD exit=0
 RESET fault    acknowledged reset; stale BLUE still readable
 Client check   acquisition failed exit=1 (injected fault detected)
 ref-wake       wake waiter=POLLIN post-edge-POLLIN=1
 table-wake     wake waiter=POLLIN post-edge-POLLIN=1
 ref-mute       mute waiter=TIMEOUT post-edge-POLLIN=1
-PASS  evidence evidence/judge-470hQJL9
+Qualification  Does the first edge make a sample readable?
+Learn C   querying the live reference
+Trace C  q=32 states=2  after ARM  suffix=ARM
+Trace C  q=58 states=3  after ARM EDGE_BLUE  suffix=ARM
+Trace C  q=84 states=4  after ARM EDGE_BLUE EDGE_BLUE  suffix=POLLIN snapshot
+Trace C  q=110 states=5  after ARM EDGE_BLUE EDGE_GOLD  suffix=READ
+Trace C  q=136 candidate=5 states  checking challenges
+Revision C  learned  queries/rewinds=238  symbol operations=2166  elapsed=4.102s
+States=5  counterexamples=0
+Budget C active 2166 ops  first final candidate=485  exact=262/262
+Budget C fixed  2166 ops  first final candidate=None  exact=0/262
+After one edge  B table=BLUE  C reference=EAGAIN  C table=EAGAIN
+After two edges on C  reference=GOLD  table=GOLD
+PASS  evidence evidence/judge-a4KtC3B8
 Client   SHA-256 9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1
-Swap     retired B PID 1626134 -> table PID 1777686
-Elapsed  104.7s   Manifest  evidence/judge-470hQJL9/manifest.json
+Swap     retired B PID 1662998 -> table PID 1826838
+Elapsed  107.6s   Manifest  evidence/judge-a4KtC3B8/manifest.json
 Verdict  PASS
 Replay   python3 -m host.understudy judge --guest
 Reproduce this run using docs/BUILD.md. Explore the device in docs/CODELAB.md.

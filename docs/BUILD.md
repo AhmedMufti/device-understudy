@@ -160,3 +160,5 @@ python3 -m host.understudy judge --guest
 ```
 
 The two boots and all eight matrix cells are available under [reliability evidence](../evidence/reliability/). The [image settings](../evidence/guest/image.txt), [serial banner](../evidence/guest/serial.log), [toolchain versions](../evidence/guest/versions.txt) and [clean build log](../evidence/judge/build.log) identify the reproduction environment.
+
+The current guest judge also learns revision C. It checks one edge and two edges against the old B table, a fresh C reference, then the pinned C table after the reference retires. Expect `C reference=EAGAIN  C table=EAGAIN` after one edge and `reference=GOLD  table=GOLD` after two. C's fixed-order comparator has 262 abstentions at its matched budget. The offline rehearsal covers A and B. [Three-revision capture](../evidence/phase4/exhibit.log) · [Build and ELF hashes](../evidence/phase4/)

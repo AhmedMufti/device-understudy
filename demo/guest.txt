@@ -1,5 +1,5 @@
 QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
-/tmp/understudy-959a2d9dd8ab3ebe
+/tmp/understudy-7c1796f71f30211e
 reference-A client SHA-256 9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1
 old-table client SHA-256 9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1
 new-reference client SHA-256 9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1
@@ -10,3 +10,6 @@ stale-client client SHA-256 9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e
 ref-wake client SHA-256 9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1
 table-wake client SHA-256 9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1
 ref-mute client SHA-256 9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1
+one-edge client SHA-256 9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1
+two-edge client SHA-256 9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1
+qualified-table client SHA-256 9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1
