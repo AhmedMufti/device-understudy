@@ -49,6 +49,8 @@ until [ -e "$path" ]; do
     sleep 1
 done
 echo "attached $* pid=$manager path=$path" >&2
+echo "$ pidin -p $manager" >&2
+pidin -p "$manager" >&2
 
 # Require the registered waiter's own thread to be sleeping before the sender runs.
 wake_trial() {
@@ -87,6 +89,8 @@ case $action in
     acquire) ./client ;;
     reset-check)
         printf 'ARM\nEDGE_BLUE\nRESET\nREAD\n' | ./probe ;;
+    qualify-check)
+        printf 'ARM\nEDGE_BLUE\nREAD\nEDGE_GOLD\nREAD\n' | ./probe ;;
     stale-client)
         rc=0
         ./client || rc=$?

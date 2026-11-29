@@ -4,12 +4,13 @@
 #include <unistd.h>
 #include "model.h"
 
-static bool latest, armed, stale_reset;
+static bool latest, armed, stale_reset, qualify_edge, primed;
 static const char *pending;
 
 static void power_on(void)
 {
     armed = false;
+    primed = false;
     pending = NULL;
 }
 
@@ -33,6 +34,10 @@ static struct reply step(enum symbol op)
         break;
     case EDGE_BLUE:
     case EDGE_GOLD:
+        if (armed && qualify_edge && !primed) {
+            primed = true;
+            break;
+        }
         if (armed && (!pending || latest))
             pending = op == EDGE_BLUE ? "BLUE" : "GOLD";
         break;
@@ -59,8 +64,10 @@ int main(int argc, char **argv)
             mute = true;
         else if (opt == 's')
             stale_reset = true;  /* Fault injection: acknowledge RESET with a stale slot. */
-        else if (opt == 'r' && (!strcmp(optarg, "A") || !strcmp(optarg, "B")))
-            latest = !strcmp(optarg, "B");
+        else if (opt == 'r' && strlen(optarg) == 1 && strchr("ABC", optarg[0])) {
+            latest = optarg[0] != 'A';
+            qualify_edge = optarg[0] == 'C';
+        }
         else
             goto usage;
     }
@@ -69,6 +76,6 @@ int main(int argc, char **argv)
     const struct model model = { step, power_on, ready };
     return serve(&model, mute);
 usage:
-    fprintf(stderr, "usage: ref_device [-m] [-s] [-r A|B]\n");
+    fprintf(stderr, "usage: ref_device [-m] [-s] [-r A|B|C]\n");
     return 2;
 }

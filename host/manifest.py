@@ -34,7 +34,7 @@ def write_manifest(out, start, booted, built):
         if armed:
             phases[path.stem]["waiter_pid"] = int(armed[1])
     tables = {}
-    for rev in ("A", "B"):
+    for rev in ("A", "B", "C"):
         path = out / f"{rev}.table"
         pin = path.read_text().splitlines()[-1].split()[1]
         export.load(path, pin)

@@ -83,4 +83,14 @@ for label in ref-wake table-wake ref-mute; do
     esac
     printf '%-14s %s\n' "$label" "$(cat "$out/$label.stdout")"
 done
+echo "Qualification  Does the first edge make a sample readable?"
+phase one-edge qualify-check ./table_server -p "$(pin B)" B.table
+phase two-edge qualify-check ./ref_device -r C
+[[ $(cat "$out/one-edge.stdout") == $'0 - - 0\n0 - - 1\n4 - 424c5545 0\n0 - - 0\n-1 EAGAIN - 0' ]]
+[[ $(cat "$out/two-edge.stdout") == $'0 - - 0\n0 - - 0\n-1 EAGAIN - 0\n0 - - 1\n4 - 474f4c44 0' ]]
+train C
+phase qualified-table qualify-check ./table_server -p "$(pin C)" C.table
+cmp "$out/two-edge.stdout" "$out/qualified-table.stdout"
+echo "After one edge  B table=BLUE  C reference=EAGAIN  C table=EAGAIN"
+echo "After two edges on C  reference=GOLD  table=GOLD"
 echo "PASS  evidence $out"
