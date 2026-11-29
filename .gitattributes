@@ -1,3 +1,9 @@
 * text=auto eol=lf
 # Preserve serial control bytes and the original line endings in target captures.
 evidence/guest/** -text
+evidence/phase4/serial.log -text whitespace=cr-at-eol
+# pidin pads columns. Preserve target output in the recording and raw evidence.
+evidence/phase4/*.manager whitespace=-blank-at-eol
+evidence/phase4/exhibit.log whitespace=-blank-at-eol
+demo/ref-mute.manager whitespace=-blank-at-eol
+demo/terminal.txt whitespace=-blank-at-eol

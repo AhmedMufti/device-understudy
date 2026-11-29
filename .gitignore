@@ -4,6 +4,7 @@ __pycache__/
 /evidence/*
 !/evidence/guest/
 !/evidence/judge/
+!/evidence/phase4/
 !/evidence/reliability/
 /guest/build/
 /private/

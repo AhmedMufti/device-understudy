@@ -1,0 +1,22 @@
+Trace C  q=32 states=2  after ARM  suffix=ARM
+Trace C  q=58 states=3  after ARM EDGE_BLUE  suffix=ARM
+Trace C  q=84 states=4  after ARM EDGE_BLUE EDGE_BLUE  suffix=POLLIN snapshot
+Trace C  q=110 states=5  after ARM EDGE_BLUE EDGE_GOLD  suffix=READ
+Trace C  q=136 candidate=5 states  checking challenges
+Revision C  learned  queries/rewinds=238  symbol operations=2166  elapsed=4.102s
+States=5  counterexamples=0
+  closure with suffix ARM
+    after (power-on) -> devctl=0 POLLIN=0
+    after ARM -> devctl=EBUSY POLLIN=0
+  closure with suffix ARM
+    after (power-on) -> devctl=0 POLLIN=0
+    after ARM EDGE_BLUE -> devctl=EBUSY POLLIN=0
+  closure with suffix (readiness snapshot)
+    after (power-on) -> POLLIN=0
+    after ARM EDGE_BLUE EDGE_BLUE -> POLLIN=1
+  closure with suffix READ
+    after ARM EDGE_BLUE EDGE_BLUE -> read=4 bytes=b'BLUE' POLLIN=0
+    after ARM EDGE_BLUE EDGE_GOLD -> read=4 bytes=b'GOLD' POLLIN=0
+evidence/judge-a4KtC3B8/C.table SHA-256 aa56b8fdf0a6e6f9132016ce18146977073edfb02826e86b03091d088f345fce
+Budget C active 2166 ops  first final candidate=485  exact=262/262
+Budget C fixed  2166 ops  first final candidate=None  exact=0/262

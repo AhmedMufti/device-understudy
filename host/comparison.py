@@ -78,8 +78,9 @@ def compare(probe, active, path):
         result[name] = dict(symbol_operations=ops, queries=rewinds,
                             candidate_available_at=discovery,
                             total=asdict(scored.total), unseen=asdict(scored.unseen))
-        print(f"Budget {path.stem} {name:6s} {ops} ops  first final candidate={discovery}"
-              f"  exact={scored.total.exact}/{len(cases)}", flush=True)
+        candidate = f"first final candidate={discovery}" if machine else "no complete candidate"
+        print(f"Budget {path.stem} {name:6s} {ops} ops  {candidate}"
+              f"  exact={scored.total.exact}/{len(cases)}  abstained={scored.total.abstained}", flush=True)
     path.with_suffix(".comparison.json").write_text(json.dumps(result, indent=2) + "\n")
     if result["active"]["total"]["exact"] != len(cases):
         raise ValueError("learned table failed the guest scoring corpus")
