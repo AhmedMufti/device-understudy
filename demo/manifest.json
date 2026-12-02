@@ -1,9 +1,9 @@
 {
-  "commit": "99245e5bfc8a1ab0915dac66492d5fc4b9b7deeb",
+  "commit": "90a987e5cf0d63c962805c9edd8a65d082d2ad71",
   "host_sources_sha256": {
     "host/__init__.py": "956b1197a0ac87ea2e690dad09872fc17d10a6d2920ac93db5a4f7545d670eef",
     "host/abi.py": "57e517b5114d5324963d9269c7224e2d256496609185c53b41df8328fb68598d",
-    "host/comparison.py": "214da317743cfb4b7397e35a1b45567ea5c7d75c4e10d83bb5f5cf53056b34ab",
+    "host/comparison.py": "dac7a41063639526b2124ec8f8df11b4f9e9aef5a168dcad94b58a3ec3e4b3f7",
     "host/export.py": "151b1a0de5a377de95621e4be6efc7c0f43831bfdf62891ddc880fdc4dbb69da",
     "host/learner.py": "0f8688150ed75216fff62a3f1b32d24a86de8d262cb992a7a6ea34d2d9985e4a",
     "host/machine.py": "74007688255b94eb51eca9aa7154eda28311006aac0b3f73ccffa12b66065222",
@@ -14,7 +14,7 @@
     "host/understudy.py": "9a4374250934eb5a629067db984f61681ff5c76ace41cda86ead0559824ad561"
   },
   "qnx": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64",
-  "deployment": "/tmp/understudy-7c1796f71f30211e",
+  "deployment": "/tmp/understudy-3ca65cc4fb96383e",
   "deployed_sha256": {
     "ref_device": "016b802b10e309ca4cf0429ea8e1f0b874ef5cfe6526b170de53b512bfc8c0f8",
     "table_server": "837698c3ecb15b448c7296f4fd66d70ce498881aa563ee52aff1cddf62cf1246",
@@ -39,85 +39,85 @@
   "managers": {
     "A": {
       "command": "./ref_device -r A",
-      "pid": 1286166,
+      "pid": 1282070,
       "retired": true
     },
     "B": {
       "command": "./ref_device -r B",
-      "pid": 1662998,
+      "pid": 1654806,
       "retired": true
     },
     "C": {
       "command": "./ref_device -r C",
-      "pid": 3272726,
+      "pid": 3375126,
       "retired": true
     },
     "new-reference": {
       "command": "./ref_device -r B",
-      "pid": 1576982,
+      "pid": 1568790,
       "retired": true
     },
     "old-table": {
       "command": "./table_server -p b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125 A.table",
-      "pid": 1450006,
+      "pid": 1445910,
       "retired": true
     },
     "one-edge": {
       "command": "./table_server -p 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a B.table",
-      "pid": 3043350,
+      "pid": 3145749,
       "retired": true
     },
     "qualified-table": {
       "command": "./table_server -p aa56b8fdf0a6e6f9132016ce18146977073edfb02826e86b03091d088f345fce C.table",
-      "pid": 3440662,
+      "pid": 3534870,
       "retired": true
     },
     "ref-mute": {
       "command": "./ref_device -m",
-      "pid": 2805782,
+      "pid": 2850838,
       "retired": true,
-      "waiter_pid": 2842647
+      "waiter_pid": 2887703
     },
     "ref-wake": {
       "command": "./ref_device",
-      "pid": 2342934,
+      "pid": 2379798,
       "retired": true,
-      "waiter_pid": 2379799
+      "waiter_pid": 2416663
     },
     "reference-A": {
       "command": "./ref_device -r A",
-      "pid": 1200150,
+      "pid": 1196054,
       "retired": true
     },
     "replacement": {
       "command": "./table_server -p 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a B.table",
-      "pid": 1826838,
+      "pid": 1818646,
       "retired": true
     },
     "reset-fault": {
       "command": "./ref_device -r B -s",
-      "pid": 2084886,
+      "pid": 2072598,
       "retired": true
     },
     "reset-good": {
       "command": "./table_server -p 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a B.table",
-      "pid": 1953814,
+      "pid": 1941526,
       "retired": true
     },
     "stale-client": {
       "command": "./ref_device -r B -s",
-      "pid": 2220054,
+      "pid": 2207766,
       "retired": true
     },
     "table-wake": {
       "command": "./table_server -p 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a B.table",
-      "pid": 2572310,
+      "pid": 2617366,
       "retired": true,
-      "waiter_pid": 2609175
+      "waiter_pid": 2654231
     },
     "two-edge": {
       "command": "./ref_device -r C",
-      "pid": 3178518,
+      "pid": 3280918,
       "retired": true
     }
   },
@@ -127,26 +127,93 @@
       "file_sha256": "49a5178f35d1c684dbeab28eba3d0594d630fd4c1b6d31a096c8bdb3154bd7cf",
       "queries": 212,
       "operations": 2014,
-      "seconds": 3.997
+      "seconds": 6.552
     },
     "B": {
       "payload_sha256": "4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a",
       "file_sha256": "6004bd0b2571ecb60dd2b4d4dce84df421f4269de3cb3b8b0b17647c4ea113d2",
       "queries": 212,
       "operations": 2014,
-      "seconds": 3.977
+      "seconds": 4.473
     },
     "C": {
       "payload_sha256": "aa56b8fdf0a6e6f9132016ce18146977073edfb02826e86b03091d088f345fce",
       "file_sha256": "447c4fd29ada9229a613bc282352685be4186676cdd2aaca1ddf27b8516672ca",
       "queries": 238,
       "operations": 2166,
-      "seconds": 4.102
+      "seconds": 4.153
     }
   },
   "seconds": {
-    "boot_or_reuse": 13.92,
-    "build": 0.618,
-    "total": 107.616
+    "boot_or_reuse": 14.02,
+    "build": 0.815,
+    "total": 114.402
+  },
+  "film": {
+    "file": "device-understudy.mp4",
+    "sha256": "bef3637d0e91f43442adacc4c4d61ce3fca64ca462c44c802e96f3ad379347a5",
+    "duration_seconds": 139.666667,
+    "size_bytes": 4373367,
+    "video": {
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "fps": "24/1",
+      "pixel_format": "yuv420p",
+      "frames": 3352
+    },
+    "audio": {
+      "codec": "aac",
+      "sample_rate_hz": 48000,
+      "channels": 1,
+      "narrator": "Microsoft Zira Desktop, offline System.Speech"
+    },
+    "faststart": true,
+    "burned_in_captions": "English",
+    "edit_decisions": "edit.json",
+    "frames": "contact-sheet.jpg",
+    "source_sha256": {
+      "demo.cast": "ec6ab8aff9f8e5a34a003e2fef5bc692ae183dba59a9235f079a107a1d90d279",
+      "guest.cast": "03a169e0d7f982d90ba0e5089b48e828d6840dc9185c991f597933454d9f12f5",
+      "archive.cast": "79e0affe58e839b842e1c8b13eee77bee95ff460ab89f697b335d71c60616515",
+      "edit.json": "1a09216de3f0f79ca1c02baeb95fc2b7ab622faa8b7ae1c00743dbd6e2a40cd7"
+    },
+    "host_capture": {
+      "cast": "demo.cast",
+      "command": "python3 -m host.understudy judge --guest",
+      "verdict": "PASS",
+      "environment": "Ubuntu-24.04 / WSL2, QEMU TCG, 1 GiB guest"
+    },
+    "guest_capture": {
+      "cast": "guest.cast",
+      "transport": "SSH after judge, same guest and deployment",
+      "old_table_pid": 3629078,
+      "reference_B_pid": 3653654,
+      "table_B_pid": 3694614,
+      "client_readback_sha256": "9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1",
+      "table_waiter_pid": 3784728,
+      "muted_reference_waiter_pid": 3948568
+    },
+    "archive_capture": {
+      "cast": "archive.cast",
+      "source": "evidence/reliability/README.md",
+      "campaigns": [
+        {
+          "commit": "0fe8bad",
+          "passed": 400,
+          "trials": 400
+        },
+        {
+          "commit": "7c52f13",
+          "passed": 400,
+          "trials": 400
+        }
+      ],
+      "revisions": [
+        "A",
+        "B"
+      ]
+    },
+    "editing": "Source-clock excerpts and explicit holds. Learner B and table wake at 0.7x. Other moving footage at 1x. One boot wait elided. Opening stills preview captured judge output."
   }
 }

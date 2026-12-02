@@ -12,13 +12,13 @@ replacement    sample=GOLD exit=0
 
 The last read came from the learned replacement after the reference had exited. All instruments in this experiment are team-authored simulations running on QNX 8.0.
 
-**Watch the [2:05 captioned demo](https://raw.githubusercontent.com/AhmedMufti/device-understudy/main/demo/device-understudy.mp4)** · [Recorded terminal](demo/terminal.txt) · [Eight judge questions](docs/FAQ.md) · [Hands-on codelab](docs/CODELAB.md)
+**[Watch the narrated QNX terminal demo · 2:20](https://raw.githubusercontent.com/AhmedMufti/device-understudy/main/demo/device-understudy.mp4)** · [Host transcript](demo/terminal.txt) · [QNX SSH transcript](demo/guest-terminal.txt) · [Recording and frames](demo/README.md) · [Eight judge questions](docs/FAQ.md) · [Hands-on codelab](docs/CODELAB.md)
 
 Hackathon category · **Developer Tooling & Host Tools**
 
 ## Run the exhibit
 
-From a Linux or WSL Ubuntu checkout with the licensed SDP and image prepared, run the judge as the image owner. The filmed three-revision run took 107.6 seconds from a stopped guest. [First-time SDK and image setup](docs/BUILD.md)
+From a Linux or WSL Ubuntu checkout with the licensed SDP and image prepared, run the judge as the image owner. The filmed three-revision run took 114.4 seconds from a stopped guest. [First-time SDK and image setup](docs/BUILD.md)
 
 ```bash
 python3 -m host.understudy judge --guest
@@ -62,14 +62,14 @@ The unchanged client had SHA-256 `9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b
 
 Revision C uses the same interface but requires two edges after ARM before a sample is available. After one BLUE edge, the old B table returns BLUE immediately. Both the C reference and its learned replacement return `EAGAIN`, stay armed, then deliver GOLD after the next edge. The probe checks both reads and readiness after each operation. [B replies](evidence/phase4/one-edge.stdout) · [C reference](evidence/phase4/two-edge.stdout) · [C replacement](evidence/phase4/qualified-table.stdout)
 
-| Filmed QNX run | A | B | C |
+| Phase 4 QNX measurement | A | B | C |
 |---|---:|---:|---:|
 | Learned states | 4 | 4 | 5 |
 | Training queries / operations | 212 / 2,014 | 212 / 2,014 | 238 / 2,166 |
 | Active training time | 3.997 s | 3.977 s | 4.102 s |
 | Active / fixed exact on 262 workflows | 262 / 262 | 262 / 262 | 262 / 0 |
 
-At 2,166 operations, C's fixed-order data did not support a complete table. It abstained on all 262 cases. The active candidate appeared at operation 485. These are three measured fixtures, not a general scaling law. [C scoring counts](evidence/phase4/C.comparison.json) · [Training trace](evidence/phase4/C.training) · [Filmed run manifest](evidence/phase4/manifest.json)
+At 2,166 operations, C's fixed-order data did not support a complete table. It abstained on all 262 cases. The active candidate appeared at operation 485. These are three measured fixtures, not a general scaling law. [C scoring counts](evidence/phase4/C.comparison.json) · [Training trace](evidence/phase4/C.training) · [Phase 4 manifest](evidence/phase4/manifest.json) · [Current film manifest](demo/manifest.json)
 
 ## QNX technologies
 

@@ -7,3 +7,4 @@ evidence/phase4/*.manager whitespace=-blank-at-eol
 evidence/phase4/exhibit.log whitespace=-blank-at-eol
 demo/ref-mute.manager whitespace=-blank-at-eol
 demo/terminal.txt whitespace=-blank-at-eol
+demo/guest-terminal.txt whitespace=-blank-at-eol

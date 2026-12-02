@@ -1,0 +1,117 @@
+[
+  {
+    "title": "Device Understudy",
+    "card": "open",
+    "captions": [
+      "The shared bench is booked. Its firmware just changed. Would your test catch it?"
+    ]
+  },
+  {
+    "title": "Both reads succeeded. Which one is wrong?",
+    "source": "demo", "from": 48.84, "to": 52.33, "row": 19,
+    "captions": [
+      "The client sends BLUE, then GOLD. The old table returns BLUE.",
+      "The new firmware keeps GOLD. Both runs exit zero."
+    ]
+  },
+  {
+    "title": "Ask the device how it behaves",
+    "source": "demo", "from": 0, "to": 17.617, "skip": [3.40, 16.65], "row": 0,
+    "captions": [
+      "Device Understudy learns from calls to an instrument’s public interface.",
+      "A QNX resource manager then serves the learned behavior at the same device path."
+    ]
+  },
+  {
+    "title": "Inside the target",
+    "source": "guest", "from": 2.11, "to": 4.76, "row": 3,
+    "captions": [
+      "This is the QNX 8 guest over SSH. We built simulated instruments and deployed them here."
+    ]
+  },
+  {
+    "title": "One READ separates two states",
+    "source": "demo", "from": 52.32, "to": 56.93, "rate": 0.7, "row": 22,
+    "captions": [
+      "Watch the host learn revision B. Two histories both look ready, until a read reveals different bytes.",
+      "After 212 queries, the learner has four states."
+    ]
+  },
+  {
+    "title": "Run the acquisition client on the old table",
+    "source": "guest", "from": 4.76, "to": 9.99, "row": 7,
+    "captions": [
+      "Back in the guest, we repeat the swap by hand. The old table gives the client BLUE."
+    ]
+  },
+  {
+    "title": "Read from the new reference",
+    "source": "guest", "from": 11.33, "to": 18.34, "row": 16,
+    "captions": [
+      "Here is revision B’s reference process. We hash the client executable, then run it.",
+      "It reads GOLD."
+    ]
+  },
+  {
+    "title": "Retire the reference",
+    "source": "guest", "from": 18.34, "to": 21.60, "row": 23,
+    "captions": [
+      "Now we stop the reference. Its device path disappears."
+    ]
+  },
+  {
+    "title": "Reopen the same path",
+    "source": "guest", "from": 21.60, "to": 30.76, "row": 29,
+    "captions": [
+      "A different process now owns that path. It serves the learned B table.",
+      "The client has the same SHA-256 hash. It opens the device again and reads GOLD."
+    ]
+  },
+  {
+    "title": "Wake a blocked reader",
+    "source": "guest", "from": 32.10, "to": 36.65, "rate": 0.7, "row": 42,
+    "captions": [
+      "Does a sleeping reader wake up? The table registers the waiter.",
+      "QNX shows the probe asleep. A second process sends an edge, and poll wakes."
+    ]
+  },
+  {
+    "title": "Mute the notification trigger",
+    "source": "guest", "from": 36.72, "to": 45.89, "row": 55, "second_caption_at": 8.10,
+    "captions": [
+      "Run the control with the trigger muted. The sender can already see a readable sample.",
+      "Five seconds pass. The waiter times out."
+    ]
+  },
+  {
+    "title": "A fifth state changes when a read succeeds",
+    "source": "demo", "from": 104.5, "to": 112.60, "row": 43,
+    "captions": [
+      "Revision C needs two edges before a sample is ready. The learner finds a fifth state.",
+      "Its table matches all 262 scored workflows."
+    ]
+  },
+  {
+    "title": "Reference and replacement agree",
+    "source": "demo", "from": 116.4, "to": 117.30, "row": 53,
+    "captions": [
+      "On the first edge, both say to try again. On the second, both return GOLD. The judge passes."
+    ]
+  },
+  {
+    "title": "800 of 800 native poll trials passed",
+    "source": "archive", "from": 0, "to": 2.64, "row": 0,
+    "captions": [
+      "Two earlier campaigns tested A and B, with edges before and after registration.",
+      "Four hundred trials passed on each build. Eight hundred in all."
+    ]
+  },
+  {
+    "title": "Take the bench into CI",
+    "card": "close",
+    "captions": [
+      "Learn a revision while the bench is free. Then test the same client on QNX while another team uses the instrument.",
+      "The source and hands-on guide are on GitHub, under the MIT license."
+    ]
+  }
+]

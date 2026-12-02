@@ -1,5 +1,7 @@
 # Eight questions about Device Understudy
 
+Watch the reference exit, its pathname disappear, and the same client reopen it in the narrated QNX 8.0 demo. The SSH transcript includes the process IDs, both client hashes and the muted waiter. [Film](https://raw.githubusercontent.com/AhmedMufti/device-understudy/main/demo/device-understudy.mp4) · [Guest terminal](../demo/guest-terminal.txt)
+
 ### 1. Could an exact transcript replay do the same thing?
 
 Try a sequence that starts in familiar states but was never queried during training. A recording can return an observed prefix. The table can follow one transition per input, even in a new combination. For B, 149 of 262 scoring words were unseen even as prefixes. The learned table matched the complete guest reply sequence on all 149. A prefix lookup has nothing recorded for those 149. The unchanged client also reopens a running QNX endpoint and makes real calls. [Scoring counts](../evidence/judge/B.comparison.json) · [Scoring suite](../host/oracle.py)

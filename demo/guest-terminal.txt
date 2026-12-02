@@ -1,0 +1,69 @@
+sh: No controlling tty (open /dev/tty: No such device or address)
+sh: Can't find tty file descriptor
+sh: warning: won't have full job control
+qnx# uname -a
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+qnx# pwd
+/data/var/tmp/understudy-3ca65cc4fb96383e
+qnx# ./table_server A.table &
+[1] 3629078
+qnx# pidin -p $!
+     pid tid name                         prio STATE          Blocked                     
+ 3629078   1 ./table_server                10r RECEIVE        1                           
+qnx# ./client
+sample=BLUE exit=0
+qnx# kill $!; wait
+[1] + Terminated           ./table_server A.table 
+qnx# ./ref_device -r B &
+[1] 3653654
+qnx# pidin -p $!
+     pid tid name                         prio STATE          Blocked                     
+ 3653654   1 ./ref_device                  10r RECEIVE        1                           
+qnx# openssl sha256 client
+SHA2-256(client)= 9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1
+qnx# ./client
+sample=GOLD exit=0
+qnx# kill $!; wait
+[1] + Terminated           ./ref_device -r B 
+qnx# ls /dev/understudy0
+ls: /dev/understudy0: No such file or directory
+qnx# ./table_server B.table &
+[1] 3694614
+qnx# pidin -p $!
+     pid tid name                         prio STATE          Blocked                     
+ 3694614   1 ./table_server                10r RECEIVE        1                           
+qnx# ls -l /dev/understudy0
+crw-rw-rw-  1 root root 0,   1 2026-12-02 06:21 /dev/understudy0
+qnx# openssl sha256 client
+SHA2-256(client)= 9b0ed28a03266772c0bad81cc1f6f117041c91b69af14b11a23e62574bcaf0c1
+qnx# ./client
+sample=GOLD exit=0
+qnx# kill $!; wait
+[1] + Terminated           ./table_server B.table 
+qnx# sh guest_phase.sh wake ./table_server B.table
+attached ./table_server B.table pid=3747863 path=/dev/understudy0
+$ pidin -p 3747863
+     pid tid name                         prio STATE          Blocked                     
+ 3747863   1 ./table_server                10r RECEIVE        1                           
+notify armed pid=3784728
+     pid tid name                         prio STATE          Blocked                     
+ 3784728   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+wake waiter=POLLIN post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+retired pid=3747863 path absent
+qnx# sh guest_phase.sh mute ./ref_device -m
+attached ./ref_device -m pid=3911703 path=/dev/understudy0
+$ pidin -p 3911703
+     pid tid name                         prio STATE          Blocked                     
+ 3911703   1 ./ref_device                  10r RECEIVE        1                           
+notify armed pid=3948568
+     pid tid name                         prio STATE          Blocked                     
+ 3948568   1 ./probe                       10r SIGWAITINFO                                
+EDGE_BLUE reply=0 - - 1
+mute waiter=TIMEOUT post-edge-POLLIN=1
+4 - 424c5545 0
+-1 EAGAIN - 0
+retired pid=3911703 path absent
+qnx# exit
