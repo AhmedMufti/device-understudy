@@ -1,6 +1,6 @@
 # Inside the recording
 
-The film follows four bytes from a simulated bench instrument through an unchanged QNX client. The host builds and probes the device. An SSH shell then repeats the swap using the same booted QNX 8.0 x86-64 guest, deployed executables and learned tables. [Watch the narrated MP4](https://raw.githubusercontent.com/AhmedMufti/device-understudy/main/demo/device-understudy.mp4) · [Contact sheet](contact-sheet.jpg)
+The film follows four bytes from a simulated bench instrument through an unchanged QNX client. The host builds and probes the device. An SSH shell then repeats the swap using the same booted QNX 8.0 x86-64 guest, deployed executables and learned tables. [Watch the narrated MP4](device-understudy.mp4) · [Contact sheet](contact-sheet.jpg)
 
 | Time | What to look for |
 |---|---|

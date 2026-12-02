@@ -1,6 +1,6 @@
 # Phase 5 · YouTube upload
 
-**Upload `demo/device-understudy.mp4` from the public repository.** In the hackathon workspace the file is `understudy/demo/device-understudy.mp4`. The narrated, captioned film runs **2:19.667**. [Download the MP4](https://raw.githubusercontent.com/AhmedMufti/device-understudy/main/demo/device-understudy.mp4)
+**Upload `demo/device-understudy.mp4` from the repository root.** In the hackathon workspace the file is `understudy/demo/device-understudy.mp4`. The narrated, captioned film runs **2:19.667**. [Download the MP4](https://github.com/AhmedMufti/device-understudy/blob/main/demo/device-understudy.mp4)
 
 ## YouTube title
 
@@ -30,4 +30,4 @@ Device Understudy, QNX 8.0, QNX Global Hackathon, QNX SDP, QNX resource manager,
 - The edit uses actual timed terminal output, offline Microsoft Zira narration and burned-in English captions. The source clock identifies excerpts. Two passages play at 0.7×, the remaining motion plays at 1×, and freeze frames say HOLD. The 125-second silent cut was replaced. It remains available in Git history.
 - FFprobe verified 1920×1080 H.264, 24 fps, yuv420p and a 48 kHz AAC narration track. The MP4 metadata precedes the media for fast start. A contact sheet sampled all 15 shots. Full-size decoded frames were checked for the ELF hash, waiter result and repository URL. The final edit leaves the timeout on screen and keeps long terminal lines legible. [Contact sheet](https://github.com/AhmedMufti/device-understudy/blob/main/demo/contact-sheet.jpg) · [Casts, edit and manifest](https://github.com/AhmedMufti/device-understudy/tree/main/demo)
 
-The YouTube upload and Devpost video URL are pending.
+GitHub reported the repository as private on December 2, 2026. A signed-out check of the repository and film returned HTTP 404. The authenticated GitHub download matched the local upload file byte for byte (SHA-256 `bef3637d0e91f43442adacc4c4d61ce3fca64ca462c44c802e96f3ad379347a5`). Public access for judges, the YouTube upload and the Devpost video URL are pending.

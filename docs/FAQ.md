@@ -1,6 +1,6 @@
 # Eight questions about Device Understudy
 
-Watch the reference exit, its pathname disappear, and the same client reopen it in the narrated QNX 8.0 demo. The SSH transcript includes the process IDs, both client hashes and the muted waiter. [Film](https://raw.githubusercontent.com/AhmedMufti/device-understudy/main/demo/device-understudy.mp4) · [Guest terminal](../demo/guest-terminal.txt)
+Watch the reference exit, its pathname disappear, and the same client reopen it in the narrated QNX 8.0 demo. The SSH transcript includes the process IDs, both client hashes and the muted waiter. [Film](../demo/device-understudy.mp4) · [Guest terminal](../demo/guest-terminal.txt)
 
 ### 1. Could an exact transcript replay do the same thing?
 

@@ -12,7 +12,7 @@ replacement    sample=GOLD exit=0
 
 The last read came from the learned replacement after the reference had exited. All instruments in this experiment are team-authored simulations running on QNX 8.0.
 
-**[Watch the narrated QNX terminal demo · 2:20](https://raw.githubusercontent.com/AhmedMufti/device-understudy/main/demo/device-understudy.mp4)** · [Host transcript](demo/terminal.txt) · [QNX SSH transcript](demo/guest-terminal.txt) · [Recording and frames](demo/README.md) · [Eight judge questions](docs/FAQ.md) · [Hands-on codelab](docs/CODELAB.md)
+**[Watch the narrated QNX terminal demo · 2:20](demo/device-understudy.mp4)** · [Host transcript](demo/terminal.txt) · [QNX SSH transcript](demo/guest-terminal.txt) · [Recording and frames](demo/README.md) · [Eight judge questions](docs/FAQ.md) · [Hands-on codelab](docs/CODELAB.md)
 
 Hackathon category · **Developer Tooling & Host Tools**
 
