@@ -1,0 +1,27 @@
+# Example only. Prepared Linux runner owns the guest and a deployed candidate.
+# Configure UNDERSTUDY_PROBE as the absolute guest path of the matching probe.
+name: Check QNX candidate
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: [self-hosted, linux, qnx-bench]
+    concurrency: qnx-bench-candidate
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare the attached candidate with approved A
+        env:
+          UNDERSTUDY_PROBE: ${{ vars.UNDERSTUDY_PROBE }}
+        run: |
+          python3 -m host.understudy check \
+            --approved evidence/phase4/A.table \
+            --pin b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125 \
+            --candidate /dev/understudy0 --probe "$UNDERSTUDY_PROBE" \
+            --witness "$RUNNER_TEMP/witness-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: release-witness
+          path: ${{ runner.temp }}/witness-${{ github.run_id }}-${{ github.run_attempt }}.json
+          if-no-files-found: ignore

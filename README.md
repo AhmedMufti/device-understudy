@@ -16,6 +16,12 @@ The last read came from the learned replacement after the reference had exited. 
 
 Hackathon category · **Developer Tooling & Host Tools**
 
+## Make a release decision
+
+Compare an attached bench candidate or a simulator with a separately pinned approved table. The check returns **0** for a bounded match, **1** for a reproduced difference, and **2** for inconclusive. A red run saves the shortest confirmed failing prefix for replay. On QNX, A/A and B/B passed. B, C and muted A each failed against approved A, and all three witnesses replayed. [Commands and CI example](docs/CHECK.md) · [Guest captures](evidence/check/)
+
+The live judge also fits a bounded raw-input table from QNX's stock **devc-pty**. After the allocated stock pair closed, the same client ELF observed identical bytes, flush results and readiness on all eight held-out workflows at the lab alias. The stale-byte workflow read A after B arrived. Flushing first made it read B on both endpoints. [Contract and reproduction](docs/STOCK_PTY.md) · [Stock and replacement traces](evidence/real_target/)
+
 ## Run the exhibit
 
 From a Linux or WSL Ubuntu checkout with the licensed SDP and image prepared, run the judge as the image owner. The filmed three-revision run took 114.4 seconds from a stopped guest. [First-time SDK and image setup](docs/BUILD.md)
