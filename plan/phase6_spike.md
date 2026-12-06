@@ -1,0 +1,7 @@
+# Stock QNX PTY spike, 7 December
+
+## Contract fixed before fitting
+
+Each query allocates a fresh openpty pair on the stock guest. The setup slave stays open in raw mode (VMIN=1, VTIME=0). One nonblocking reader opens a lab symlink. One controller writes a single ASCII A or B to its master. R reads one byte, F calls tcflush(TCIFLUSH), O closes the reader and opens the same alias fresh. Each operation reports return value, read byte or errno, and POLLIN. Writes synchronize with a positive input poll (2 s bound). All other readiness checks use poll with timeout zero. At most two bytes may be outstanding. A third write is outside the experiment. Words are limited to 32 operations. Rewind is pair disposal and allocation, independently of F.
+
+The fit will group histories by initial readiness and two observed one-byte reads. These experiments can distinguish two readable bytes, including order. The transition table must obtain status, data and destination from stock queries. The native server may supply call routing and readiness reporting. The gate requires the identical client ELF and alias on a separate table process after the stock pair closes, with exact traces on unseen histories, including a fresh open with queued input both with and without flush. No claim about the full terminal API, arbitrary bytes, blocking wait delivery, terminal output, timing, hardware or multiple consumers.
