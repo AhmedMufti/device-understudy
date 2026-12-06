@@ -1,0 +1,7 @@
+python3 -m host.understudy replay --approved evidence/phase4/A.table --pin b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125 --probe /tmp/understudy-df62e4e6d8ba1fc2/probe --candidate /dev/understudy0 --witness evidence/check/B.witness.json 
+Approved evidence/phase4/A.table SHA256=b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125
+Candidate /dev/understudy0
+CONFIRMED trace: ARM EDGE_BLUE EDGE_GOLD READ
+  expected read=4 bytes=b'BLUE' POLLIN=0
+  actual   read=4 bytes=b'GOLD' POLLIN=0
+exit=1

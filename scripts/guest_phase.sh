@@ -85,6 +85,7 @@ wake_trial() {
 }
 
 case $action in
+    hold) echo "READY $manager"; read -r release || : ;;
     learn) ./probe ;;
     acquire) ./client ;;
     reset-check)

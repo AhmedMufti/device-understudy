@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "approved_sha256": "b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125",
+  "kind": "notification",
+  "word": [
+    "ARM",
+    "EDGE_BLUE"
+  ],
+  "expected": "registered=1 POLLIN=1 signal-pending=1",
+  "actual": "registered=1 POLLIN=1 signal-pending=0"
+}
