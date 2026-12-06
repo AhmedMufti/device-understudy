@@ -1,0 +1,50 @@
+test_approval_is_independent_of_trailer (test_check.CheckTests.test_approval_is_independent_of_trailer) ... ok
+test_budget_transport_timeout_and_nondeterminism (test_check.CheckTests.test_budget_transport_timeout_and_nondeterminism) ... ok
+test_empty_minimum_is_confirmed (test_check.CheckTests.test_empty_minimum_is_confirmed) ... ok
+test_registered_notification_has_its_own_oracle (test_check.CheckTests.test_registered_notification_has_its_own_oracle) ... ok
+test_release_and_replay_on_changed_and_fixed_revisions (test_check.CheckTests.test_release_and_replay_on_changed_and_fixed_revisions) ... ok
+test_unconfirmed_prefix_is_inconclusive (test_check.CheckTests.test_unconfirmed_prefix_is_inconclusive) ... ok
+test_both_schedules_fit_from_their_own_observations (test_comparison.ScheduleComparisonTests.test_both_schedules_fit_from_their_own_observations) ... Candidate learning: 1 fresh queries, 0 operations
+Candidate learning: 212 fresh queries, 2014 operations
+Scored 262 fresh words against approved table
+Native registered edge: registered=1 POLLIN=1 signal-pending=0
+Candidate learning: 212 fresh queries, 2014 operations
+Scored 262 fresh words against approved table
+Budget B active 2014 ops  first final candidate=334  exact=262/262  abstained=0
+Budget B fixed  2014 ops  first final candidate=830  exact=262/262  abstained=0
+ok
+test_fixed_schedule_spends_partial_final_word (test_comparison.ScheduleComparisonTests.test_fixed_schedule_spends_partial_final_word) ... ok
+test_canonical_and_pinned (test_export.ExportTests.test_canonical_and_pinned) ... ok
+test_damaged_files (test_export.ExportTests.test_damaged_files) ... ok
+test_rehashed_malformed_tables (test_export.ExportTests.test_rehashed_malformed_tables) ... ok
+test_missing_revision_change_fails_and_records_queries (test_judge.JudgeTests.test_missing_revision_change_fails_and_records_queries) ... ok
+test_offline_entry_point (test_judge.JudgeTests.test_offline_entry_point) ... ok
+test_timeout_gives_inconclusive_report (test_judge.JudgeTests.test_timeout_gives_inconclusive_report) ... ok
+test_caps_return_no_partial_machine (test_learner.LearnerTests.test_caps_return_no_partial_machine) ... ok
+test_closure_and_accounting (test_learner.LearnerTests.test_closure_and_accounting) ... ok
+test_contradictory_repeat_invalidates_run (test_learner.LearnerTests.test_contradictory_repeat_invalidates_run) ... ok
+test_counterexample_adds_prefixes_and_consistency_adds_suffix (test_learner.LearnerTests.test_counterexample_adds_prefixes_and_consistency_adds_suffix) ... ok
+test_current_readiness_separates_otherwise_identical_rows (test_learner.LearnerTests.test_current_readiness_separates_otherwise_identical_rows) ... ok
+test_deadline_checked_on_return_from_probe (test_learner.LearnerTests.test_deadline_checked_on_return_from_probe) ... ok
+test_short_probe_reply_is_inconclusive (test_learner.LearnerTests.test_short_probe_reply_is_inconclusive) ... ok
+test_empty_and_partial_traces (test_oracle.OracleTests.test_empty_and_partial_traces) ... ok
+test_first_divergence_in_middle_includes_actual_and_expected (test_oracle.OracleTests.test_first_divergence_in_middle_includes_actual_and_expected) ... ok
+test_frozen_suite (test_oracle.OracleTests.test_frozen_suite) ... ok
+test_replay_and_unseen_denominators (test_oracle.OracleTests.test_replay_and_unseen_denominators) ... ok
+test_contradictory_stock_prefix_stops_fit (test_pty.StockFitTests.test_contradictory_stock_prefix_stops_fit) ... ok
+test_rebuild_from_archived_stock_replies (test_pty.StockFitTests.test_rebuild_from_archived_stock_replies) ... ok
+test_capture_and_consume (test_sim.BenchTests.test_capture_and_consume) ... ok
+test_each_coalescing_order_in_both_revisions (test_sim.BenchTests.test_each_coalescing_order_in_both_revisions) ... ok
+test_lab_rewind_is_independent (test_sim.BenchTests.test_lab_rewind_is_independent) ... ok
+test_reset_armed_or_pending (test_sim.BenchTests.test_reset_armed_or_pending) ... ok
+test_unusual_lengths_preserve_sample (test_sim.BenchTests.test_unusual_lengths_preserve_sample) ... ok
+test_bad_reply_discards_session (test_ssh_probe.TransportTests.test_bad_reply_discards_session) ... ok
+test_one_process_across_rewinds (test_ssh_probe.TransportTests.test_one_process_across_rewinds) ... ok
+test_partial_line_eof (test_ssh_probe.TransportTests.test_partial_line_eof) ... ok
+test_remote_exit_status (test_ssh_probe.TransportTests.test_remote_exit_status) ... ok
+test_stalled_peer_honors_deadline (test_ssh_probe.TransportTests.test_stalled_peer_honors_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 1.171s
+
+OK

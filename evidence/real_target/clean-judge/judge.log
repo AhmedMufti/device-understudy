@@ -1,0 +1,68 @@
+Evidence  /tmp/understudy-phase6-clean.YSWUIdOI/evidence/judge-hWHFJasV
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+Guest ready, PID 495, serial log /root/qimg/device-understudy/serial.log
+Built  ref_device  table_server  client  probe  (qcc, x86-64)
+evidence /tmp/understudy-phase6-clean.YSWUIdOI/evidence/judge-hWHFJasV
+reference-A    sample=BLUE exit=0
+Learn A   querying the live reference
+Trace A  q=32 states=2  after ARM  suffix=ARM
+Trace A  q=58 states=3  after ARM EDGE_BLUE  suffix=POLLIN snapshot
+Trace A  q=84 states=4  after ARM EDGE_GOLD  suffix=READ
+Trace A  q=110 candidate=4 states  checking challenges
+Revision A  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.818s
+States=4  counterexamples=0
+Budget A active 2014 ops  first final candidate=334  exact=262/262  abstained=0
+Budget A fixed  2014 ops  first final candidate=830  exact=262/262  abstained=0
+old-table      sample=BLUE exit=0
+new-reference  sample=GOLD exit=0
+REGRESSION     old table returned BLUE where revision B returned GOLD
+Learn B   querying the live reference
+Trace B  q=32 states=2  after ARM  suffix=ARM
+Trace B  q=58 states=3  after ARM EDGE_BLUE  suffix=POLLIN snapshot
+Trace B  q=84 states=4  after ARM EDGE_GOLD  suffix=READ
+Trace B  q=110 candidate=4 states  checking challenges
+Revision B  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.991s
+States=4  counterexamples=0
+Budget B active 2014 ops  first final candidate=334  exact=262/262  abstained=0
+Budget B fixed  2014 ops  first final candidate=830  exact=262/262  abstained=0
+attached ./ref_device -r B pid=1650710 path=/dev/understudy0
+$ pidin -p 1650710
+     pid tid name                         prio STATE          Blocked                     
+ 1650710   1 ./ref_device                  10r RECEIVE        1                           
+retired pid=1650710 path absent
+replacement    sample=GOLD exit=0
+RESET fault    acknowledged reset; stale BLUE still readable
+Client check   acquisition failed exit=1 (injected fault detected)
+ref-wake       wake waiter=POLLIN post-edge-POLLIN=1
+table-wake     wake waiter=POLLIN post-edge-POLLIN=1
+ref-mute       mute waiter=TIMEOUT post-edge-POLLIN=1
+Qualification  Does the first edge make a sample readable?
+Learn C   querying the live reference
+Trace C  q=32 states=2  after ARM  suffix=ARM
+Trace C  q=58 states=3  after ARM EDGE_BLUE  suffix=ARM
+Trace C  q=84 states=4  after ARM EDGE_BLUE EDGE_BLUE  suffix=POLLIN snapshot
+Trace C  q=110 states=5  after ARM EDGE_BLUE EDGE_GOLD  suffix=READ
+Trace C  q=136 candidate=5 states  checking challenges
+Revision C  learned  queries/rewinds=238  symbol operations=2166  elapsed=3.970s
+States=5  counterexamples=0
+Budget C active 2166 ops  first final candidate=485  exact=262/262  abstained=0
+Budget C fixed  2166 ops  no complete candidate  exact=0/262  abstained=262
+After one edge  B table=BLUE  C reference=EAGAIN  C table=EAGAIN
+After two edges on C  reference=GOLD  table=GOLD
+PASS  evidence /tmp/understudy-phase6-clean.YSWUIdOI/evidence/judge-hWHFJasV
+make: Entering directory '/tmp/understudy-phase6-clean.YSWUIdOI/guest'
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 pty_pair.c  -o build/pty_pair
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 pty_client.c  -o build/pty_client
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 pty_table.c  -o build/pty_table
+make: Leaving directory '/tmp/understudy-phase6-clean.YSWUIdOI/guest'
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+     pid Arguments
+  155659 devc-pty -U 37:37 
+PTY1 7 states; exact prefix replay abstained on 8 held-out words
+Stock worker exited; all allocated pairs closed. Deployment /tmp/understudy-pty.57sbuccU
+Same client SHA256=6e38e3f75e6f9c67689ce6ed37ceb4798a8b1eba184468ddb599464a251108a0; exact stock/table held-out traces: 8
+Client   SHA-256 cd04dd11fcaf2a21f91159ce5e14612a9b9f125ca26c8a93af49c822b66503f8
+Swap     retired B PID 1650710 -> table PID 1810454
+Elapsed  130.6s   Manifest  /tmp/understudy-phase6-clean.YSWUIdOI/evidence/judge-hWHFJasV/manifest.json
+Verdict  PASS
+Replay   python3 -m host.understudy judge --guest

@@ -1,0 +1,11 @@
+make: Entering directory '/tmp/understudy-phase6-clean.YSWUIdOI/guest'
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 pty_pair.c  -o build/pty_pair
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 pty_client.c  -o build/pty_client
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 pty_table.c  -o build/pty_table
+make: Leaving directory '/tmp/understudy-phase6-clean.YSWUIdOI/guest'
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+     pid Arguments
+  155659 devc-pty -U 37:37 
+PTY1 7 states; exact prefix replay abstained on 8 held-out words
+Stock worker exited; all allocated pairs closed. Deployment /tmp/understudy-pty.57sbuccU
+Same client SHA256=6e38e3f75e6f9c67689ce6ed37ceb4798a8b1eba184468ddb599464a251108a0; exact stock/table held-out traces: 8
