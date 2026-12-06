@@ -5,6 +5,12 @@ BUILD=build
 .PHONY: all clean
 all: $(BUILD)/ref_device $(BUILD)/table_server $(BUILD)/client $(BUILD)/probe
 
+.PHONY: pty
+pty: $(addprefix $(BUILD)/,pty_pair pty_client pty_table)
+
+$(BUILD)/pty_%: pty_%.c | $(BUILD)
+	$(QCC) $(CPPFLAGS) $(CFLAGS) $< $(LDFLAGS) -o $@
+
 $(BUILD):
 	mkdir -p $@
 

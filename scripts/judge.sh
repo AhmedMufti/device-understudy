@@ -24,6 +24,7 @@ qcc -V > "$out/qcc.log" 2>&1
 built=$(mark)
 echo "Built  ref_device  table_server  client  probe  (qcc, x86-64)"
 bash scripts/run_exhibit.sh | tee "$out/exhibit.log"
+bash scripts/stock_pty.sh "$out/real_target" | tee "$out/stock.log"
 python3 -m host.manifest "$out" "$start" "$booted" "$built"
 printf '%sVerdict  PASS%s\n' "$green" "$plain"
 echo 'Replay   python3 -m host.understudy judge --guest'
