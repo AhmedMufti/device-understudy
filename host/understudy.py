@@ -134,7 +134,11 @@ def main(argv=None) -> int:
     judge.add_argument("--guest", action="store_true", help="run the live QNX judge in Linux/WSL")
     judge.add_argument("--output", type=Path, default=Path("evidence"),
                        help="parent directory for fresh runs (default: evidence)")
+    from . import check
+    check.add_commands(commands)
     args = parser.parse_args(argv)
+    if args.command != "judge":
+        return check.run_command(args)
     if args.guest:
         script = Path(__file__).resolve().parents[1] / "scripts" / "judge.sh"
         return subprocess.call(["bash", str(script), str(args.output.resolve())])
