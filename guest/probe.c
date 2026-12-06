@@ -1,4 +1,8 @@
 #include <errno.h>
+#include <signal.h>
+#include <sys/neutrino.h>
+#include <sys/netmgr.h>
+#include <sys/iomsg.h>
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -56,19 +60,52 @@ static int execute(const struct bench *bench, const char *op)
     return fflush(stdout) == EOF;
 }
 
+/* Use a separate process for each trial. Block SIGUSR1 so its pending bit is
+ * observable after the synchronous edge and readiness snapshot, without a timer. */
+static int registered_edge(const struct bench *bench)
+{
+    sigset_t mask, pending;
+    struct sigevent event;
+    sigemptyset(&mask);
+    sigaddset(&mask, SIGUSR1);
+    if (sigprocmask(SIG_BLOCK, &mask, NULL) ||
+        control(bench, DCMD_US_REWIND) || control(bench, DCMD_US_ARM))
+        return 1;
+    SIGEV_SIGNAL_INIT(&event, SIGUSR1);
+    if (MsgRegisterEvent(&event, bench->reader) < 0 ||
+        ionotify(bench->reader, _NOTIFY_ACTION_POLLARM, _NOTIFY_COND_INPUT, &event) != 0 ||
+        sigpending(&pending) || sigismember(&pending, SIGUSR1) != 0) {
+        perror("register notification");
+        return 1;
+    }
+    if (edge(bench, "BLUE"))
+        return 1;
+    int bit = poll_input(bench->reader, 0);
+    if (bit < 0 || sigpending(&pending))
+        return 1;
+    printf("registered=1 POLLIN=%d signal-pending=%d\n", bit, sigismember(&pending, SIGUSR1));
+    return 0;
+}
+
 int main(int argc, char **argv)
 {
     struct bench bench;
-    if (argc > 2 || (argc == 2 && strcmp(argv[1], "--wait"))) {
-        fprintf(stderr, "usage: probe [--wait]\n");
+    int mode = 0, opt = 1;
+    if (opt < argc && !strcmp(argv[opt], "--wait")) { mode = 1; ++opt; }
+    if (opt < argc && !strcmp(argv[opt], "--notify")) { mode = 2; ++opt; }
+    const char *path = opt < argc ? argv[opt++] : DEVICE_PATH;
+    if (opt != argc || path[0] != '/') {
+        fprintf(stderr, "usage: probe [--wait|--notify] [/dev/path]\n");
         return 2;
     }
-    if (open_bench(&bench) < 0) {
-        perror(DEVICE_PATH);
+    if (open_bench_path(&bench, path) < 0) {
+        perror(path);
         return 1;
     }
     int status = 0;
-    if (argc == 2) {
+    if (mode == 2) {
+        status = registered_edge(&bench);
+    } else if (mode == 1) {
         int ready = poll_input(bench.reader, 5000);
         if (ready < 0) {
             perror("poll");

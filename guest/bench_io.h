@@ -9,6 +9,7 @@ struct bench {
 };
 
 int open_bench(struct bench *bench);
+int open_bench_path(struct bench *bench, const char *path);
 void close_bench(const struct bench *bench);
 /* devctl returns its error number directly. */
 int control(const struct bench *bench, int command);

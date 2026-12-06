@@ -7,10 +7,15 @@
 
 int open_bench(struct bench *bench)
 {
-    bench->reader = open(DEVICE_PATH, O_RDONLY | O_NONBLOCK);
+    return open_bench_path(bench, DEVICE_PATH);
+}
+
+int open_bench_path(struct bench *bench, const char *path)
+{
+    bench->reader = open(path, O_RDONLY | O_NONBLOCK);
     if (bench->reader == -1)
         return -1;
-    bench->stimulus = open(DEVICE_PATH, O_WRONLY);
+    bench->stimulus = open(path, O_WRONLY);
     if (bench->stimulus == -1) {
         int error = errno;
         close(bench->reader);
