@@ -8,7 +8,7 @@
 - **Gate a release.** It diffs the device against an approved machine. A difference fails the release and saves the shortest witness that can be replayed.
 - **Test your tests.** It turns the learned machine into every distinct single-edge driver bug and scores your test suite against them. It then generates a suite that catches all of them.
 
-Category · **Developer Tooling & Host Tools** · [**Watch the 2:37 demo on YouTube**](https://youtu.be/zmwNf2UJxFo) · [MP4](demo/device-understudy.mp4) · [Ten judge questions](docs/FAQ.md) · [Hands-on codelab](docs/CODELAB.md)
+Category · **Developer Tooling & Host Tools** · [**Watch the 2:47 demo on YouTube**](https://youtu.be/jNlW5NzXKac) · [MP4](demo/device-understudy.mp4) · [Ten judge questions](docs/FAQ.md) · [Hands-on codelab](docs/CODELAB.md)
 
 ## Which test double tells the truth? Three stock QNX services
 
