@@ -44,6 +44,21 @@ class ConformTests(unittest.TestCase):
             for word, line in zip(words, live):
                 self.assertEqual(line, " ".join(["0", *replay(load(table), word)]))
 
+    def test_real_serial_driver_matches_pty_and_differs_from_fifo(self):
+        pty, ser = load(CAPTURE / "pty.table"), load(CAPTURE / "ser/raw.table")
+        self.assertIsNone(diff(pty, ser))
+        word, expected, actual = diff(ser, load(CAPTURE / "fifo/raw.table"), "bytes")
+        self.assertEqual(word, "AFR")
+        self.assertEqual((expected[-1], actual[-1]), ("-1,EAGAIN,-,0", "1,-,A,0"))
+
+    def test_learned_doubles_reproduce_each_stock_service(self):
+        for stock, table in (("pty-stock-heldout.tsv", "pty-table-heldout.tsv"),
+                             ("fifo/stock-heldout.tsv", "fifo/table-heldout.tsv"),
+                             ("ser/stock-heldout.tsv", "ser/table-heldout.tsv")):
+            lines = (CAPTURE / stock).read_text().splitlines()
+            self.assertEqual(len(lines), 8)
+            self.assertEqual(lines, (CAPTURE / table).read_text().splitlines())
+
     def test_cli_exit_codes(self):
         run = lambda *a: subprocess.run([sys.executable, "-m", "host.conform", *map(str, a)],
                                         cwd=ROOT, capture_output=True, text=True).returncode

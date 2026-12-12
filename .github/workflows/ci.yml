@@ -40,6 +40,12 @@ jobs:
           set +e
           python -m host.conform evidence/conform/pty.table evidence/conform/fifo/raw.table --names devc-pty,fifo --witness fifo-witness.json
           test $? -eq 1
+      - name: Real serial driver (devc-ser8250) matches devc-pty, differs from the FIFO
+        run: |
+          python -m host.conform evidence/conform/pty.table evidence/conform/ser/raw.table --names devc-pty,serial
+          set +e
+          python -m host.conform evidence/conform/ser/raw.table evidence/conform/fifo/raw.table --names serial,fifo
+          test $? -eq 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:

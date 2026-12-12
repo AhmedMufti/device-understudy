@@ -1,0 +1,6 @@
+DIFFER  shortest witness tcflush
+           serial: rc=0 POLLIN=0
+             fifo: rc=-1 ENOTTY POLLIN=0
+        shortest witness with different bytes delivered: write A > tcflush > read
+           serial: rc=1 POLLIN=1 | rc=0 POLLIN=0 | rc=-1 EAGAIN POLLIN=0
+             fifo: rc=1 POLLIN=1 | rc=-1 ENOTTY POLLIN=1 | rc=1 byte=A POLLIN=0

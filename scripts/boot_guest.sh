@@ -56,7 +56,7 @@ if [[ -z $pid ]]; then
         -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0 \
         -display none -monitor none \
         -chardev socket,id=uart,path=serial.sock,server=on,wait=off,logfile=serial.log \
-        -serial chardev:uart -daemonize -pidfile qemu.pid 9>&-
+        -serial chardev:uart         -chardev socket,id=uart2,path=ser2.sock,server=on,wait=off -serial chardev:uart2 -daemonize -pidfile qemu.pid 9>&-
     read -r pid < qemu.pid
 fi
 ssh_opts=(-o BatchMode=yes -o ConnectTimeout=2 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes

@@ -1,6 +1,6 @@
 {
- "approved": "/tmp/uc/real_target/raw.table",
- "candidate": "/tmp/uc/real_target/conform/fifo/raw.table",
+ "approved": "/tmp/us/rt/raw.table",
+ "candidate": "/tmp/us/rt/conform/fifo/raw.table",
  "names": [
   "devc-pty",
   "fifo"

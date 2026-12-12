@@ -6,6 +6,7 @@
 #include <poll.h>
 #include <stdio.h>
 #include <string.h>
+#include <sys/ioctl.h>
 #include <termios.h>
 #include <unistd.h>
 
@@ -19,6 +20,23 @@ static int ready(int fd, int ms)
         return -1;
     }
     return n;
+}
+
+/* Bytes waiting at the reader, or -1 if the service cannot say. */
+static int queued(int fd)
+{
+    int n = 0;
+    return ioctl(fd, FIONREAD, &n) < 0 ? -1 : n;  /* QNX may return the count itself */
+}
+
+static int arrived(int fd, int before)
+{
+    for (int i = 0; i < 400; i++) {
+        if (queued(fd) > before)
+            return 1;
+        usleep(5000);
+    }
+    return 0;
 }
 
 /* A refused flush is an observation, not a harness failure. */
@@ -45,7 +63,7 @@ int main(int argc, char **argv)
     printf("%d", bit);
     int outstanding = 0;
     for (const char *op = argv[2]; *op; ++op) {
-        int rc;
+        int rc, before;
         char data = 0;
         const char *error = "-";
         switch (*op) {
@@ -54,8 +72,15 @@ int main(int argc, char **argv)
                 fprintf(stderr, "out of scope: third outstanding byte\n");
                 return 2;
             }
+            before = queued(fd);
             rc = write(3, op, 1);
             if (rc != 1) { perror("controller write"); return 2; }
+            /* An asynchronous line (a UART) can still be carrying the byte
+             * while earlier input already makes the reader ready. */
+            if (before >= 0 && !arrived(fd, before)) {
+                fputs("byte did not arrive\n", stderr);
+                return 2;
+            }
             if (ready(fd, 2000) != 1) {
                 fprintf(stderr, "reader did not become readable\n");
                 return 2;
