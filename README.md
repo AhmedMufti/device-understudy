@@ -2,12 +2,13 @@
 
 [![release-gate](https://github.com/AhmedMufti/device-understudy/actions/workflows/ci.yml/badge.svg)](https://github.com/AhmedMufti/device-understudy/actions/workflows/ci.yml)
 
-**Learned test doubles and a release gate for QNX devices.** Device Understudy calls a device's public interface on QNX 8.0 (open, read, write, devctl, poll) and learns what the device actually does as a small state machine. It then does one of two things with that machine:
+**Learned test doubles and a release gate for QNX devices.** Device Understudy calls a device's public interface on QNX 8.0 (open, read, write, devctl, poll) and learns what the device actually does as a small state machine. It then uses that machine in three ways:
 
 - **Stand in for the device.** A native QNX resource manager serves the learned machine at the same path, so the unchanged client runs without the hardware.
 - **Gate a release.** It diffs the device against an approved machine. A difference fails the release and saves the shortest witness that can be replayed.
+- **Test your tests.** It turns the learned machine into every distinct single-edge driver bug and scores your test suite against them. It then generates a suite that catches all of them.
 
-Category · **Developer Tooling & Host Tools** · [**Watch the 2:37 demo on YouTube**](https://youtu.be/zmwNf2UJxFo) · [MP4](demo/device-understudy.mp4) · [Nine judge questions](docs/FAQ.md) · [Hands-on codelab](docs/CODELAB.md)
+Category · **Developer Tooling & Host Tools** · [**Watch the 2:37 demo on YouTube**](https://youtu.be/zmwNf2UJxFo) · [MP4](demo/device-understudy.mp4) · [Ten judge questions](docs/FAQ.md) · [Hands-on codelab](docs/CODELAB.md)
 
 ## Which test double tells the truth? Three stock QNX services
 
@@ -50,6 +51,18 @@ The UART also caught a bug in our own harness. The client waited for POLLIN afte
 
 [Conformance capture](evidence/conform/) · [Stock contract](docs/STOCK_PTY.md) · [Serial worker](guest/ser_pair.c) · [UART relay](host/ser_relay.py)
 
+## Would your tests notice a driver bug?
+
+`python3 -m host.mutate` derives every plausible single-edge bug from the learned serial driver. A bug might be an operation with no effect, one that empties the queue, a wrong byte, a spurious EAGAIN, or a refused flush. Bugs that behave exactly like the driver are discarded, and so are duplicates. That leaves **47 distinct mutants**. The 8 held-out integration workflows catch 36. The 11 that survive are mostly flush and reopen bugs that only show with two bytes queued. One is "tcflush fails with ENOTTY and keeps the queue", which is exactly how the FIFO stand-in behaves. A suite developed against a FIFO could not notice the driver regressing into one. A suite of **14 generated workflows** (access word, operation, distinguishing suffix) catches **47/47**.
+
+| On the QNX 8.0 guest, served by the learned-table resource manager | Result |
+|---|---|
+| Surviving mutants, integration workflows | all 8 workflows pass against the buggy driver |
+| Same mutants, generated witness (for example `write A > write A > tcflush`) | caught, exactly as the model predicted |
+| All 11 survivors, generated 14-workflow suite | caught 11/11 |
+
+[Mutation report](evidence/conform/mutate/report.json) · [Live runs](evidence/conform/mutate/) · [Mutation tool](host/mutate.py)
+
 ## Gate a release
 
 `check` compares a candidate device, either live on the QNX guest or simulated, with an approved table whose hash is pinned separately. It exits **0** for a bounded match, **1** for a confirmed difference and **2** for inconclusive. On a difference it searches for the shortest failing prefix, confirms it from an independent rewind and saves a witness that `replay` re-executes.
@@ -78,13 +91,13 @@ The last read came from the learned replacement after the reference had exited. 
 
 ## Run the exhibit
 
-From a Linux or WSL Ubuntu checkout with the licensed SDP and image prepared, run the judge as the image owner. One command boots the guest, cross-compiles everything, and runs the bench instrument experiment and all three stock services: `devc-pty`, the FIFO and the `devc-ser8250` serial driver. [First-time SDK and image setup](docs/BUILD.md)
+From a Linux or WSL Ubuntu checkout with the licensed SDP and image prepared, run the judge as the image owner. One command boots the guest, cross-compiles everything, and runs the bench instrument experiment all three stock services (`devc-pty`, the FIFO and the `devc-ser8250` serial driver), and mutation testing of the learned serial driver. [First-time SDK and image setup](docs/BUILD.md)
 
 ```bash
 python3 -m host.understudy judge --guest
 ```
 
-Look for `REGRESSION`, the replacement's `sample=GOLD exit=0`, `ref-mute ... waiter=TIMEOUT post-edge-POLLIN=1`, and the three stock-service sections ending in `Held-out ... 8/8 workflows exact` and `Verdict   serial driver vs devc-pty: MATCH   vs FIFO: DIFFER`. The terminal prints a verdict and the path to a fresh manifest. Run `bash scripts/stop_guest.sh` when finished. For a standard-library-only rehearsal on any Python 3.10+ host, run `python -m host.understudy judge`. For the tests, run `python -m unittest discover -s tests -v`.
+Look for `REGRESSION`, the replacement's `sample=GOLD exit=0`, `ref-mute ... waiter=TIMEOUT post-edge-POLLIN=1`, and the three stock-service sections ending in `Held-out ... 8/8 workflows exact` `Verdict   serial driver vs devc-pty: MATCH   vs FIFO: DIFFER`, and `Verdict   integration suite: 36/47 bugs caught   generated suite: 47/47 with 14 workflows`. The terminal prints a verdict and the path to a fresh manifest. Run `bash scripts/stop_guest.sh` when finished. For a standard-library-only rehearsal on any Python 3.10+ host, run `python -m host.understudy judge`. For the tests, run `python -m unittest discover -s tests -v`.
 
 ## What runs where
 

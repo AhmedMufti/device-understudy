@@ -1,0 +1,12 @@
+caught  tcflush in state AA leaves the queue unchanged   by AAF
+caught  tcflush in state AA fails with ENOTTY and keeps the queue   by AAF
+caught  reopen in state AA empties the queue   by AAORR
+caught  tcflush in state AB leaves the queue unchanged   by ABF
+caught  tcflush in state AB fails with ENOTTY and keeps the queue   by ABF
+caught  tcflush in state BA leaves the queue unchanged   by BAF
+caught  tcflush in state BA fails with ENOTTY and keeps the queue   by BAF
+caught  reopen in state BA empties the queue   by BAORR
+caught  tcflush in state BB leaves the queue unchanged   by BBF
+caught  tcflush in state BB fails with ENOTTY and keeps the queue   by BBF
+caught  read in state BB leaves the queue unchanged   by BBORR
+Live      generated suite caught 11/11 integration-suite survivors on QNX

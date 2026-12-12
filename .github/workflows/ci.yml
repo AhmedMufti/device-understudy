@@ -46,6 +46,13 @@ jobs:
           set +e
           python -m host.conform evidence/conform/ser/raw.table evidence/conform/fifo/raw.table --names serial,fifo
           test $? -eq 1
+      - name: Mutation testing - integration workflows miss driver bugs, the generated suite does not
+        run: |
+          set +e
+          python -m host.mutate evidence/conform/ser/raw.table --name devc-ser8250
+          test $? -eq 1 || exit 1
+          set -e
+          python -m host.mutate evidence/conform/ser/raw.table --name devc-ser8250             --suite "$(python -c "import json;print(','.join(json.load(open('evidence/conform/mutate/report.json'))['generated']))")"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

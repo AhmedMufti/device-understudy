@@ -1,0 +1,14 @@
+Mutants   47 distinct single-edge bugs of the learned devc-ser8250 (7 flush-refused, 10 loses-queue, 18 no-effect, 6 spurious-eagain, 6 wrong-byte)
+Suite     8 integration workflows kill 36/47
+  survives  tcflush in state AA leaves the queue unchanged   caught by: write A > write A > tcflush
+  survives  tcflush in state AA fails with ENOTTY and keeps the queue   caught by: write A > write A > tcflush
+  survives  reopen in state AA empties the queue   caught by: write A > write A > reopen
+  survives  tcflush in state AB leaves the queue unchanged   caught by: write A > write B > tcflush
+  survives  tcflush in state AB fails with ENOTTY and keeps the queue   caught by: write A > write B > tcflush
+  survives  tcflush in state BA leaves the queue unchanged   caught by: write B > write A > tcflush
+  survives  tcflush in state BA fails with ENOTTY and keeps the queue   caught by: write B > write A > tcflush
+  survives  reopen in state BA empties the queue   caught by: write B > write A > reopen
+  survives  tcflush in state BB leaves the queue unchanged   caught by: write B > write B > tcflush
+  survives  tcflush in state BB fails with ENOTTY and keeps the queue   caught by: write B > write B > tcflush
+  survives  read in state BB leaves the queue unchanged   caught by: write B > write B > read > write A
+Generated 14 workflows (from 86 characterization words) kill 47/47
