@@ -1,0 +1,7 @@
+python3 -m host.understudy check --approved evidence/phase4/A.table --pin b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125 --probe /tmp/understudy-60ad2e5224ba4524/probe --candidate /dev/understudy0 
+Approved evidence/phase4/A.table SHA256=b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125
+Candidate /dev/understudy0
+/dev/understudy0: No such file or directory
+Candidate learning: 1 fresh queries, 0 operations
+INCONCLUSIVE: probe transport failed: truncated, oversized or missing probe reply
+exit=2

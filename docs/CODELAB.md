@@ -287,3 +287,33 @@ paste "$RUN/one-edge.stdout" "$RUN/two-edge.stdout" "$RUN/qualified-table.stdout
 ```
 
 Read row two's last field in each column. The B table already has POLLIN=1. Both C runs still have POLLIN=0, yet the next edge will make them readable. Row three therefore returns BLUE on B and EAGAIN on C. The last C read returns four bytes, hex `474f4c44` (GOLD). Find the fifth state and its READ witness in the training log, then check the fixed schedule's abstention count. [C trace](../evidence/phase4/C.training) · [Scores](../evidence/phase4/C.comparison.json)
+
+## 12. Catch a test double that lies about a stock QNX service
+
+So far every device was one we wrote. Now point the same idea at two services that ship with QNX 8.0. `pty_client` opens a reader without blocking and runs a word of operations. A and B write one byte through descriptor 3, R reads one byte, F calls `tcflush(fd, TCIFLUSH)` and O closes the reader and opens it again. It prints the return code, errno, byte and POLLIN after each operation. `pty_pair` gives it a fresh pseudo-terminal from `devc-pty` for each word. `fifo_pair` gives it a FIFO from the stock `pipe` manager. Build both workers and copy them to the guest.
+
+```bash
+make -C guest pty
+dir=$(bash scripts/guest_ssh.sh 'mktemp -d /tmp/lab.XXXXXX')
+for exe in pty_pair fifo_pair pty_client; do
+  bash scripts/guest_ssh.sh "cat > $dir/$exe && chmod 700 $dir/$exe" < guest/build/$exe
+done
+```
+
+Predict what `AFR` (write A, flush, read) returns on each service, then run it.
+
+```bash
+echo AFR | bash scripts/guest_ssh.sh "cd $dir && ./pty_pair"
+echo AFR | bash scripts/guest_ssh.sh "cd $dir && ./fifo_pair"
+```
+
+On `devc-pty` the flush returns 0 and the read returns `EAGAIN`. On the FIFO the flush fails with `ENOTTY` and the read returns the stale `A`. Do not hard-code that. Let the learner find it. This command learns both services from fresh queries, diffs the two machines and replays the shortest witnesses live:
+
+```bash
+out=$(mktemp -d)
+bash scripts/stock_pty.sh "$out/pty"
+bash scripts/stock_conform.sh "$out/pty"
+python3 -m host.diagram "$out/pty/conform/fifo/raw.table" --title "My FIFO" > fifo.svg
+```
+
+Open `fifo.svg` and find the red `ENOTTY` loops. Then edit one row of `$out/pty/raw.table` and run `python3 -m host.conform evidence/real_target/raw.table "$out/pty/raw.table"`. The approved pin now exits 1 and names the shortest word that reaches your edit. [Diff](../host/conform.py) · [FIFO worker](../guest/fifo_pair.c) · [Captured run](../evidence/conform/)

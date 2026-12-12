@@ -1,0 +1,26 @@
+{
+ "approved": "/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-49JGsNiH/real_target/raw.table",
+ "candidate": "/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-49JGsNiH/real_target/conform/fifo/raw.table",
+ "names": [
+  "devc-pty",
+  "fifo"
+ ],
+ "shortest": "F",
+ "shortest_bytes": "AFR",
+ "expected": [
+  "0,-,-,0"
+ ],
+ "actual": [
+  "-1,ENOTTY,-,0"
+ ],
+ "expected_bytes": [
+  "1,-,-,1",
+  "0,-,-,0",
+  "-1,EAGAIN,-,0"
+ ],
+ "actual_bytes": [
+  "1,-,-,1",
+  "-1,ENOTTY,-,1",
+  "1,-,A,0"
+ ]
+}

@@ -1,6 +1,6 @@
-# Eight questions about Device Understudy
+# Nine questions about Device Understudy
 
-Watch the reference exit, its pathname disappear, and the same client reopen it in the narrated QNX 8.0 demo. The SSH transcript includes the process IDs, both client hashes and the muted waiter. [Film](../demo/device-understudy.mp4) · [Guest terminal](../demo/guest-terminal.txt)
+The narrated film shows the live QNX 8.0 judge learning the stock `devc-pty`, diffing a FIFO stand-in and running the release gate. An earlier SSH transcript from December 4 records the bench-instrument swap with process IDs, both client hashes and the muted waiter. [Film](../demo/device-understudy.mp4) · [Judge transcript](../demo/terminal.txt) · [Gate transcript](../demo/gate-terminal.txt) · [Earlier guest terminal](../demo/guest-terminal.txt)
 
 ### 1. Could an exact transcript replay do the same thing?
 
@@ -16,7 +16,7 @@ A client linked to a host mock bypasses the pathname, descriptors and kernel not
 
 ### 4. What makes the firmware change “blind” if you authored it?
 
-Blind describes the learner's access. We authored all three simulated instruments and the client. The deployed learner starts empty for each revision and sees only probe replies. The host hashes its sources and reads back the deployed binaries before the first training query. A keeps the first coalesced token, B keeps the latest, and C requires two edges before it becomes readable. The client, probe and table interpreter are identical across revisions within the run. Independent firmware and physical instruments remain future validation. [Fixture](../guest/ref_device.c) · [Manifest](../evidence/phase4/manifest.json)
+Blind describes the learner's access. We authored all three simulated instruments and the client. The deployed learner starts empty for each revision and sees only probe replies. The host hashes its sources and reads back the deployed binaries before the first training query. A keeps the first coalesced token, B keeps the latest, and C requires two edges before it becomes readable. The client, probe and table interpreter are identical across revisions within the run. That is why we also learned two services we did not write: QNX's stock `devc-pty` and a FIFO from the stock `pipe` manager. Each learned double matched 8/8 held-out workflows against its stock service, and the diff between them found a real behavioral gap (question 9). Physical instruments remain future validation. [Fixture](../guest/ref_device.c) · [Manifest](../evidence/phase4/manifest.json)
 
 ### 5. Does the replacement actually wake a blocked reader?
 
@@ -33,3 +33,7 @@ On B, both schedules spent 2,014 input symbols. The active candidate appeared at
 ### 8. When would a QNX developer use this in CI?
 
 When a resettable bench is available, collect observations and pin the table for that revision. While another team has the bench, run the acquisition binary against the table and check its bytes, reset behavior and blocking poll on QNX. In the demo an old table passes the client's basic success checks yet returns the wrong four bytes. A separately injected stale RESET does make the client exit 1. A new instrument needs an adapter for its controls, supported replies and repeatable rewind. Bench time saved, production suitability and safety or timing guarantees have not been measured. [Client contract](../guest/client.c) · [Stale RESET result](../evidence/phase4/stale-client.stdout) · [Build and replay](BUILD.md)
+
+### 9. Does it work on code you did not write?
+
+Yes, within a stated contract. One adapter of five operations (write A or B, one-byte read, `tcflush`, fresh reopen) learned seven-state machines from two QNX 8.0 services that ship with the OS. On `devc-pty`, `tcflush` returns every state to empty. On a FIFO from the stock `pipe` manager it fails with `ENOTTY` and the queue stays. `python3 -m host.conform` searches the pair of machines breadth-first. It found the shortest disagreement (`tcflush`) and the shortest one that changes the delivered bytes (write A, `tcflush`, read). Both were replayed twice on the live services, and every learned prediction held. `devc-pty` learned again from scratch matched its approved pin. The contract covers one nonblocking reader, the bytes A and B, at most two queued bytes and fresh opens. Terminal output, line discipline and timing are outside it. The consumer program is our own. [Conformance capture](../evidence/conform/) · [Stock contract](STOCK_PTY.md) · [Diff](../host/conform.py)

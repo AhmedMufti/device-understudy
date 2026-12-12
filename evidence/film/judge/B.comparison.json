@@ -1,0 +1,32 @@
+{
+  "active": {
+    "symbol_operations": 2014,
+    "queries": 212,
+    "candidate_available_at": 334,
+    "total": {
+      "exact": 262,
+      "wrong": 0,
+      "abstained": 0
+    },
+    "unseen": {
+      "exact": 149,
+      "wrong": 0,
+      "abstained": 0
+    }
+  },
+  "fixed": {
+    "symbol_operations": 2014,
+    "queries": 552,
+    "candidate_available_at": 830,
+    "total": {
+      "exact": 262,
+      "wrong": 0,
+      "abstained": 0
+    },
+    "unseen": {
+      "exact": 106,
+      "wrong": 0,
+      "abstained": 0
+    }
+  }
+}

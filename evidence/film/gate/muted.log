@@ -1,0 +1,11 @@
+python3 -m host.understudy check --approved evidence/phase4/A.table --pin b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125 --probe /tmp/understudy-60ad2e5224ba4524/probe --candidate /dev/understudy0 --witness evidence/gate-3ZQpTeqo/muted.witness.json 
+Approved evidence/phase4/A.table SHA256=b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125
+Candidate /dev/understudy0
+Candidate learning: 212 fresh queries, 2014 operations
+Scored 262 fresh words against approved table
+Native registered edge: registered=1 POLLIN=1 signal-pending=0
+Witness evidence/gate-3ZQpTeqo/muted.witness.json
+CONFIRMED notification: ARM EDGE_BLUE
+  expected registered=1 POLLIN=1 signal-pending=1
+  actual   registered=1 POLLIN=1 signal-pending=0
+exit=1

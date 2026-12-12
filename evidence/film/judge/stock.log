@@ -1,0 +1,11 @@
+make: Entering directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 pty_client.c  -o build/pty_client
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 pty_table.c  -o build/pty_table
+qcc -Vgcc_ntox86_64  -O2 -Wall -Wextra -std=gnu11 fifo_pair.c  -o build/fifo_pair
+make: Leaving directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+     pid Arguments
+  155659 devc-pty -U 37:37 
+PTY1 7 states; exact prefix replay abstained on 8 held-out words
+Stock worker exited; all allocated pairs closed. Deployment /tmp/understudy-pty.xeuURAGE
+Same client SHA256=7db52ae007c235cba501cda2b71a5de614a79d1abfde8bd33f6b4eaf9d0be10a; exact stock/table held-out traces: 8

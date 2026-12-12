@@ -144,8 +144,8 @@ def card(shot, host):
         y = 360
         for head, body in shot["items"]:
             d.rounded_rectangle((68, y, 1852, y + 140), 14, fill=DARK)
-            d.text((110, y + 36), head, font=font("segoeuib.ttf", 46), fill=MINT)
-            d.text((110, y + 92), body, font=font("segoeui.ttf", 34), fill=WHITE)
+            d.text((110, y + 22), head, font=font("segoeuib.ttf", 46), fill=MINT)
+            d.text((110, y + 84), body, font=font("segoeui.ttf", 34), fill=WHITE)
             y += 160
     elif shot["card"] == "diagram":
         d.text((65, 126), shot["title"], font=HEAD, fill=INK)
@@ -250,7 +250,7 @@ def main():
                     base = terminal_base(shot)
                     cast = casts[shot["source"]]
                     excerpt = cast.excerpt(shot["to"], shot["row"])
-                    longest = max(len(x.rstrip()) for x in excerpt.splitlines())
+                    longest = min(100, max(len(x.rstrip()) for x in excerpt.splitlines()))  # longer lines wrap
                     for size in range(49, 28, -1):
                         face = font("consola.ttf", size)
                         if longest * face.getlength("M") <= 1692:

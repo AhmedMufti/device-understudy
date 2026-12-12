@@ -1,0 +1,16 @@
+     pid Arguments
+  143370 pipe -U 24:24 
+     pid Arguments
+  155659 devc-pty -U 37:37 
+PTY1 7 states; exact prefix replay abstained on 8 held-out words
+Learned FIFO stand-in: PTY1 7
+MATCH  today-pty has no reachable disagreement with approved-pty within the learned bounds
+DIFFER  shortest witness tcflush
+         devc-pty: rc=0 POLLIN=0
+             fifo: rc=-1 ENOTTY POLLIN=0
+        shortest witness with different bytes delivered: write A > tcflush > read
+         devc-pty: rc=1 POLLIN=1 | rc=0 POLLIN=0 | rc=-1 EAGAIN POLLIN=0
+             fifo: rc=1 POLLIN=1 | rc=-1 ENOTTY POLLIN=1 | rc=1 byte=A POLLIN=0
+Witnesses replayed twice on stock devc-pty and stock pipe: learned predictions held
+Learned FIFO double: exact held-out traces 8/8 against the stock pipe
+Conformance  approved devc-pty: MATCH   FIFO stand-in: DIFFER (witness /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-49JGsNiH/real_target/conform/witness.json)

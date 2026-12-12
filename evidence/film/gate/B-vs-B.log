@@ -1,0 +1,8 @@
+python3 -m host.understudy check --approved evidence/phase4/B.table --pin 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a --probe /tmp/understudy-60ad2e5224ba4524/probe --candidate /dev/understudy0 
+Approved evidence/phase4/B.table SHA256=4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a
+Candidate /dev/understudy0
+Candidate learning: 212 fresh queries, 2014 operations
+Scored 262 fresh words against approved table
+Native registered edge: matched twice
+MATCH (bounded check)
+exit=0

@@ -1,0 +1,3 @@
+QNX_HOST=/root/qnx800/host/linux/x86_64
+QNX_TARGET=/root/qnx800/target/qnx
+MAKEFLAGS=-I/root/qnx800/target/qnx/usr/include

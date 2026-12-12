@@ -1,0 +1,84 @@
+wsl$ bash scripts/check_fixtures.sh $(mktemp -d evidence/gate-XXXXXXXX) | python3 scripts/gate_view.py
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+Guest ready, PID 44, serial log /root/qimg/device-understudy/serial.log
+make: Entering directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
+make: Nothing to be done for 'all'.
+make: Leaving directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+/tmp/understudy-60ad2e5224ba4524
+
+$ understudy check --approved A.table --candidate /dev/understudy0   # firmware A
+Approved A.table  pinned sha256 b929f2305aaf...
+Candidate learning: 212 fresh queries, 2014 operations
+Scored 262 fresh words against approved table
+Native registered edge: matched twice
+MATCH (bounded check)
+exit=0
+
+$ understudy check --approved A.table --candidate /dev/understudy0   # firmware B
+Approved A.table  pinned sha256 b929f2305aaf...
+Candidate learning: 212 fresh queries, 2014 operations
+Scored 262 fresh words against approved table
+Native registered edge: matched twice
+CONFIRMED trace: ARM EDGE_BLUE EDGE_GOLD READ
+  expected read=4 bytes=b'BLUE' POLLIN=0
+  actual   read=4 bytes=b'GOLD' POLLIN=0
+exit=1
+
+$ understudy replay --approved A.table --candidate /dev/understudy0   # firmware B
+Approved A.table  pinned sha256 b929f2305aaf...
+CONFIRMED trace: ARM EDGE_BLUE EDGE_GOLD READ
+  expected read=4 bytes=b'BLUE' POLLIN=0
+  actual   read=4 bytes=b'GOLD' POLLIN=0
+exit=1
+
+$ understudy check --approved B.table --candidate /dev/understudy0   # firmware B, approved B
+Approved B.table  pinned sha256 4d544f095312...
+Candidate learning: 212 fresh queries, 2014 operations
+Scored 262 fresh words against approved table
+Native registered edge: matched twice
+MATCH (bounded check)
+exit=0
+
+$ understudy check --approved A.table --candidate /dev/understudy0   # firmware A, notify trigger muted
+Approved A.table  pinned sha256 b929f2305aaf...
+Candidate learning: 212 fresh queries, 2014 operations
+Scored 262 fresh words against approved table
+Native registered edge: registered=1 POLLIN=1 signal-pending=0
+CONFIRMED notification: ARM EDGE_BLUE
+  expected registered=1 POLLIN=1 signal-pending=1
+  actual   registered=1 POLLIN=1 signal-pending=0
+exit=1
+
+$ understudy replay --approved A.table --candidate /dev/understudy0   # firmware A, notify trigger muted
+Approved A.table  pinned sha256 b929f2305aaf...
+CONFIRMED notification: ARM EDGE_BLUE
+  expected registered=1 POLLIN=1 signal-pending=1
+  actual   registered=1 POLLIN=1 signal-pending=0
+exit=1
+
+$ understudy check --approved A.table --candidate /dev/understudy0   # firmware C (needs two edges)
+Approved A.table  pinned sha256 b929f2305aaf...
+Candidate learning: 238 fresh queries, 2166 operations
+Scored 262 fresh words against approved table
+Native registered edge: registered=1 POLLIN=0 signal-pending=0
+CONFIRMED trace: ARM EDGE_BLUE
+  expected devctl=0 POLLIN=1
+  actual   devctl=0 POLLIN=0
+exit=1
+
+$ understudy replay --approved A.table --candidate /dev/understudy0   # firmware C (needs two edges)
+Approved A.table  pinned sha256 b929f2305aaf...
+CONFIRMED trace: ARM EDGE_BLUE
+  expected devctl=0 POLLIN=1
+  actual   devctl=0 POLLIN=0
+exit=1
+
+$ understudy check --approved A.table --candidate /dev/understudy0   # device unplugged
+Approved A.table  pinned sha256 b929f2305aaf...
+/dev/understudy0: No such file or directory
+Candidate learning: 1 fresh queries, 0 operations
+INCONCLUSIVE: probe transport failed: truncated, oversized or missing probe reply
+exit=2
+wsl$ exit
+exit

@@ -1,117 +1,163 @@
 [
   {
+    "title": "Your test double is lying.",
+    "card": "hook",
+    "captions": [
+      "Serial code is often tested against a pipe instead of the real terminal driver.",
+      "On QNX 8.0, after a flush, the pipe still hands back a byte the real driver threw away."
+    ]
+  },
+  {
     "title": "Device Understudy",
-    "card": "open",
+    "card": "list",
+    "kicker": "LEARNED TEST DOUBLES AND RELEASE GATES FOR QNX DEVICES",
+    "items": [
+      [
+        "Learn",
+        "Query open, read, write, devctl and poll on QNX. Fit a state machine to the replies."
+      ],
+      [
+        "Stand in",
+        "Serve the learned machine from a native resource manager at the same path."
+      ],
+      [
+        "Gate",
+        "Diff against an approved machine. Fail with the shortest replayable witness."
+      ]
+    ],
     "captions": [
-      "The shared bench is booked. Its firmware just changed. Would your test catch it?"
+      "Device Understudy learns what a device actually does, from its public interface on QNX.",
+      "Then it stands in for the device, or fails a release when the behavior changes."
     ]
   },
   {
-    "title": "Both reads succeeded. Which one is wrong?",
-    "source": "demo", "from": 48.84, "to": 52.33, "row": 19,
+    "title": "Learn QNX's own devc-pty",
+    "source": "demo",
     "captions": [
-      "The client sends BLUE, then GOLD. The old table returns BLUE.",
-      "The new firmware keeps GOLD. Both runs exit zero."
+      "One command on a QNX 8 guest. It learns QNX's own pseudo-terminal manager, devc-pty, from fresh stock pairs.",
+      "A resource manager serves the learned table. The same client binary matches all eight held-out workflows."
+    ],
+    "from": 110.2,
+    "to": 136.1,
+    "skip": [
+      112.0,
+      133.5
+    ],
+    "row": 61
+  },
+  {
+    "title": "Diff it against a FIFO stand-in",
+    "source": "demo",
+    "captions": [
+      "Next it learns a FIFO from the stock pipe manager with the same adapter, and diffs the two machines.",
+      "Write A, flush, read. The real driver is empty. The FIFO returns the stale A. Both witnesses replay live."
+    ],
+    "from": 144.9,
+    "to": 161.05,
+    "skip": [
+      149.0,
+      160.9
+    ],
+    "row": 67
+  },
+  {
+    "title": "The difference, in the learned machines",
+    "card": "diagram",
+    "images": [
+      "docs/img/pty.png",
+      "docs/img/fifo.png"
+    ],
+    "captions": [
+      "You can see it in the learned machines. On devc-pty, every flush returns to empty.",
+      "On the FIFO, flush fails with ENOTTY and the queue stays. Its own learned double matches the pipe, eight for eight."
     ]
   },
   {
-    "title": "Ask the device how it behaves",
-    "source": "demo", "from": 0, "to": 17.617, "skip": [3.40, 16.65], "row": 0,
+    "title": "Gate a release: green, then red",
+    "source": "gate",
     "captions": [
-      "Device Understudy learns from calls to an instrument’s public interface.",
-      "A QNX resource manager then serves the learned behavior at the same device path."
+      "The same learning powers a release gate. Firmware A against its approved, pinned table: exit zero.",
+      "Firmware B: exit one, with the shortest failing input. Expected BLUE, got GOLD."
+    ],
+    "from": 23.5,
+    "to": 34.6,
+    "row": 8,
+    "skip": [
+      25.0,
+      33.0
+    ],
+    "rate": 0.41
+  },
+  {
+    "title": "Regressions that still return data",
+    "source": "gate",
+    "from": 52.5,
+    "to": 66.0,
+    "skip": [
+      55.3,
+      64.6
+    ],
+    "rate": 0.68,
+    "row": 41,
+    "captions": [
+      "A muted notification is caught even though the data is still readable.",
+      "A read that arrives one edge too early, in firmware C, is caught too."
     ]
   },
   {
-    "title": "Inside the target",
-    "source": "guest", "from": 2.11, "to": 4.76, "row": 3,
+    "title": "Inconclusive is never green",
+    "source": "gate",
+    "from": 67.9,
+    "to": 68.6,
+    "row": 75,
     "captions": [
-      "This is the QNX 8 guest over SSH. We built simulated instruments and deployed them here."
+      "An unplugged device, or a tampered approval, exits two. Inconclusive is never green."
     ]
   },
   {
-    "title": "One READ separates two states",
-    "source": "demo", "from": 52.32, "to": 56.93, "rate": 0.7, "row": 22,
+    "title": "Where it started: a bench instrument",
+    "source": "demo",
     "captions": [
-      "Watch the host learn revision B. Two histories both look ready, until a read reveals different bytes.",
-      "After 212 queries, the learner has four states."
+      "It started with a simulated bench instrument. The old table returns BLUE where new firmware returns GOLD.",
+      "The learned replacement serves GOLD to the unchanged client after the real instrument has exited."
+    ],
+    "from": 45.5,
+    "to": 62.8,
+    "skip": [
+      50.0,
+      59.5
+    ],
+    "row": 19
+  },
+  {
+    "title": "Runs where developers work",
+    "card": "list",
+    "kicker": "QNX 8.0   /   QCC   /   RESOURCE MANAGERS   /   GITHUB ACTIONS",
+    "items": [
+      [
+        "Every push",
+        "GitHub Actions runs the host tests, the simulator gate and both conformance diffs."
+      ],
+      [
+        "On the bench",
+        "One command boots QNX 8.0, builds with qcc, learns, serves and diffs. Clean clone: PASS."
+      ],
+      [
+        "Stated bounds",
+        "One reader, two byte values, two queued bytes. No timing or hardware claims."
+      ]
+    ],
+    "captions": [
+      "Every push runs the gate in GitHub Actions, on tables learned on QNX. The full judge passes from a clean clone.",
+      "Every contract states its bounds: one reader, two byte values, and no timing or hardware claims."
     ]
   },
   {
-    "title": "Run the acquisition client on the old table",
-    "source": "guest", "from": 4.76, "to": 9.99, "row": 7,
+    "title": "Device Understudy",
+    "card": "end",
+    "sub": "Learned test doubles and release gates for QNX devices",
     "captions": [
-      "Back in the guest, we repeat the swap by hand. The old table gives the client BLUE."
-    ]
-  },
-  {
-    "title": "Read from the new reference",
-    "source": "guest", "from": 11.33, "to": 18.34, "row": 16,
-    "captions": [
-      "Here is revision B’s reference process. We hash the client executable, then run it.",
-      "It reads GOLD."
-    ]
-  },
-  {
-    "title": "Retire the reference",
-    "source": "guest", "from": 18.34, "to": 21.60, "row": 23,
-    "captions": [
-      "Now we stop the reference. Its device path disappears."
-    ]
-  },
-  {
-    "title": "Reopen the same path",
-    "source": "guest", "from": 21.60, "to": 30.76, "row": 29,
-    "captions": [
-      "A different process now owns that path. It serves the learned B table.",
-      "The client has the same SHA-256 hash. It opens the device again and reads GOLD."
-    ]
-  },
-  {
-    "title": "Wake a blocked reader",
-    "source": "guest", "from": 32.10, "to": 36.65, "rate": 0.7, "row": 42,
-    "captions": [
-      "Does a sleeping reader wake up? The table registers the waiter.",
-      "QNX shows the probe asleep. A second process sends an edge, and poll wakes."
-    ]
-  },
-  {
-    "title": "Mute the notification trigger",
-    "source": "guest", "from": 36.72, "to": 45.89, "row": 55, "second_caption_at": 8.10,
-    "captions": [
-      "Run the control with the trigger muted. The sender can already see a readable sample.",
-      "Five seconds pass. The waiter times out."
-    ]
-  },
-  {
-    "title": "A fifth state changes when a read succeeds",
-    "source": "demo", "from": 104.5, "to": 112.60, "row": 43,
-    "captions": [
-      "Revision C needs two edges before a sample is ready. The learner finds a fifth state.",
-      "Its table matches all 262 scored workflows."
-    ]
-  },
-  {
-    "title": "Reference and replacement agree",
-    "source": "demo", "from": 116.4, "to": 117.30, "row": 53,
-    "captions": [
-      "On the first edge, both say to try again. On the second, both return GOLD. The judge passes."
-    ]
-  },
-  {
-    "title": "800 of 800 native poll trials passed",
-    "source": "archive", "from": 0, "to": 2.64, "row": 0,
-    "captions": [
-      "Two earlier campaigns tested A and B, with edges before and after registration.",
-      "Four hundred trials passed on each build. Eight hundred in all."
-    ]
-  },
-  {
-    "title": "Take the bench into CI",
-    "card": "close",
-    "captions": [
-      "Learn a revision while the bench is free. Then test the same client on QNX while another team uses the instrument.",
-      "The source and hands-on guide are on GitHub, under the MIT license."
+      "Device Understudy. Learned test doubles and release gates for QNX. MIT licensed, on GitHub."
     ]
   }
 ]

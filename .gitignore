@@ -7,6 +7,7 @@ __pycache__/
 !/evidence/phase4/
 !/evidence/reliability/
 !/evidence/conform/
+!/evidence/film/
 /guest/build/
 /private/
 *.vmdk

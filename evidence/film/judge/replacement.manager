@@ -1,0 +1,5 @@
+attached ./table_server -p 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a B.table pid=1802262 path=/dev/understudy0
+$ pidin -p 1802262
+     pid tid name                         prio STATE          Blocked                     
+ 1802262   1 ./table_server                10r RECEIVE        1                           
+retired pid=1802262 path absent
