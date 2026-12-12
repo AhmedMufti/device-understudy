@@ -7,7 +7,7 @@
 - **Stand in for the device.** A native QNX resource manager serves the learned machine at the same path, so the unchanged client runs without the hardware.
 - **Gate a release.** It diffs the device against an approved machine. A difference fails the release and saves the shortest witness that can be replayed.
 
-Category · **Developer Tooling & Host Tools** · [Narrated demo](demo/device-understudy.mp4) · [Nine judge questions](docs/FAQ.md) · [Hands-on codelab](docs/CODELAB.md)
+Category · **Developer Tooling & Host Tools** · [**Watch the 2:38 demo on YouTube**](https://youtu.be/9GjuMsUvQ4g) · [MP4](demo/device-understudy.mp4) · [Nine judge questions](docs/FAQ.md) · [Hands-on codelab](docs/CODELAB.md)
 
 ## Which test double tells the truth? Three stock QNX services
 
