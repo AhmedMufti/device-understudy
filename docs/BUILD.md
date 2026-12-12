@@ -5,7 +5,7 @@ Gate 1 ran on QNX 8.0.0 x86-64. The saved run includes the toolchain versions, b
 | Component | Configuration |
 | --- | --- |
 | Target OS | QNX OS 8.0, x86-64 |
-| Target machine | QEMU `pc`, two virtual CPUs, 1 GiB RAM, headless serial console, software acceleration (TCG) |
+| Target machine | QEMU `pc`, two virtual CPUs, 1 GiB RAM, headless serial console, a second UART (COM2, `/dev/ser2` under `devc-ser8250`) whose host end is the socket `ser2.sock`, software acceleration (TCG) |
 | Build SDK | QNX SDP 8.0 for Linux hosts, activated non-commercial entitlement. The package-by-package Software Center update list was not captured. |
 | C toolchain | QNX `qcc -Vgcc_ntox86_64`, GNU C11 via the guest Makefile. Gate 1 selected GCC 12.2.0. |
 | Host | Ubuntu 24.04 x86-64 with Bash, GNU Make, OpenSSH client, Python 3.10+, Git and QEMU. Ubuntu under WSL2 uses the same commands. Verified with Ubuntu 24.04.5 under WSL2 and QEMU 8.2.2. |
