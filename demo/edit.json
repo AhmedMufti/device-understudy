@@ -14,20 +14,24 @@
     "items": [
       [
         "Learn",
-        "Query open, read, write, devctl and poll on QNX. Fit a state machine to the replies."
+        "Query open, read, write, devctl and poll. Fit a state machine."
       ],
       [
         "Stand in",
-        "Serve the learned machine from a native resource manager at the same path."
+        "Serve it from a native resource manager at the same path."
       ],
       [
         "Gate",
-        "Diff against an approved machine. Fail with the shortest replayable witness."
+        "Diff against an approved machine. Fail with the shortest witness."
+      ],
+      [
+        "Test your tests",
+        "Derive every driver bug. Score your suite. Generate one that catches all."
       ]
     ],
     "captions": [
       "Device Understudy learns what a device actually does, from its public interface on QNX.",
-      "Then it stands in for the device, or fails a release when the behavior changes."
+      "Then it stands in for the device, gates releases, and checks whether your tests would notice a driver bug."
     ]
   },
   {
@@ -55,11 +59,11 @@
         ""
       ]
     ],
-    "from": 130.5,
-    "to": 146.1,
+    "from": 100.6,
+    "to": 115.1,
     "skip": [
-      132.0,
-      145.8
+      102.2,
+      114.8
     ],
     "row": 56
   },
@@ -84,11 +88,11 @@
         ""
       ]
     ],
-    "from": 155.5,
-    "to": 172.8,
+    "from": 123.0,
+    "to": 138.3,
     "skip": [
-      159.8,
-      172.5
+      126.6,
+      138.0
     ],
     "row": 64
   },
@@ -113,11 +117,11 @@
         ""
       ]
     ],
-    "from": 181.5,
-    "to": 196.1,
+    "from": 145.7,
+    "to": 158.05,
     "skip": [
-      183.0,
-      195.8
+      146.5,
+      157.8
     ],
     "row": 78
   },
@@ -132,6 +136,36 @@
       "You can see it in the learned machines. On the serial driver and the pty, every flush returns to empty.",
       "On the FIFO, flush fails with ENOTTY and the queue stays. Each learned double matches its own service, eight for eight."
     ]
+  },
+  {
+    "title": "Would your tests notice a driver bug?",
+    "source": "demo",
+    "marks": [
+      [
+        "36/47 bugs caught",
+        "integration suite"
+      ],
+      [
+        "47/47 with 14 workflows",
+        ""
+      ],
+      [
+        "all 8 workflows pass on QNX",
+        ""
+      ]
+    ],
+    "captions": [
+      "From the learned serial driver it derives forty-seven distinct driver bugs. Our own integration tests catch only thirty-six.",
+      "A survivor is a flush that silently fails, the FIFO's bug. Served live on QNX, our tests pass. Fourteen generated workflows catch all forty-seven."
+    ],
+    "from": 157.95,
+    "to": 200.4,
+    "skip": [
+      158.4,
+      173.9
+    ],
+    "rate": 2,
+    "row": 91
   },
   {
     "title": "Gate a release: green, then red",
@@ -190,42 +224,6 @@
     ]
   },
   {
-    "title": "Inconclusive is never green",
-    "source": "gate",
-    "from": 67.9,
-    "to": 68.515,
-    "row": 75,
-    "captions": [
-      "An unplugged device, or a tampered approval, exits two. Inconclusive is never green."
-    ],
-    "marks": [
-      [
-        "exit=2",
-        ""
-      ]
-    ]
-  },
-  {
-    "title": "Where it started: a bench instrument",
-    "source": "demo",
-    "marks": [
-      [
-        "sample=BLUE",
-        "old table"
-      ],
-      [
-        "sample=GOLD",
-        "new firmware"
-      ]
-    ],
-    "captions": [
-      "It started with a simulated bench instrument. The old table returns BLUE where new firmware returns GOLD."
-    ],
-    "from": 51.9,
-    "to": 52.6,
-    "row": 19
-  },
-  {
     "title": "The learned replacement takes over",
     "source": "demo",
     "marks": [
@@ -239,18 +237,19 @@
       ]
     ],
     "captions": [
+      "It started with a simulated bench instrument whose firmware changed.",
       "The learned replacement serves GOLD to the unchanged client after the real instrument has exited."
     ],
-    "from": 64.8,
-    "to": 66.5,
+    "from": 49.0,
+    "to": 52.0,
     "row": 31
   },
   {
     "title": "Three stock services, one liar",
     "card": "scores",
     "captions": [
-      "Three stock QNX services learned. Every learned double is exact on held-out workflows, and one stand-in was caught lying.",
-      "Every push runs the gate in GitHub Actions, and the full judge passes from a clean clone in about three minutes."
+      "Three stock QNX services learned. Every double is exact on held-out workflows, and one stand-in was caught lying.",
+      "Every push runs the gate and the mutation check in GitHub Actions. The full judge passes from a clean clone."
     ]
   },
   {

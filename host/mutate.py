@@ -194,11 +194,14 @@ def main():
     kinds = {}
     for m in muts:
         kinds[m["kind"]] = kinds.get(m["kind"], 0) + 1
-    print(f"Mutants   {len(muts)} distinct single-edge bugs of the learned {args.name} "
-          f"({', '.join(f'{v} {k}' for k, v in sorted(kinds.items()))})")
+    print(f"Mutants   {len(muts)} distinct single-edge bugs of the learned {args.name}")
+    print(f"          {', '.join(f'{v} {k}' for k, v in sorted(kinds.items(), key=lambda kv: -kv[1]))}")
     print(f"Suite     {len(suite)} integration workflows kill {len(muts) - len(survivors)}/{len(muts)}")
-    for m in survivors:
-        print(f"  survives  {m['text']}   caught by: {' > '.join(NAMES[o] for o in m['witness'])}")
+    shown = sorted(survivors, key=lambda m: m["kind"] != "flush-refused")[:3]
+    for m in shown:
+        print(f"  survives  {m['text']}  (witness {m['witness']})")
+    if len(survivors) > len(shown):
+        print(f"  ... and {len(survivors) - len(shown)} more survivors, listed in report.json")
     print(f"Generated {len(chosen)} workflows (from {len(full)} characterization words) "
           f"kill {len(muts) - len(gen_survivors)}/{len(muts)}")
     if args.out:

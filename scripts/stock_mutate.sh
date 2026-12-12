@@ -52,8 +52,7 @@ for w in r["suite"]:
 w = s["witness"]
 if live[w] != " ".join(["0", *run(mutant, w)]) or live[w] == " ".join(["0", *run(orig, w)]):
     sys.exit(f"mutant {i}: witness {w} live {live[w]!r} not as predicted")
-print(f"Live      bug '{s['text']}': all {len(r['suite'])} workflows pass on QNX; "
-      f"witness {w} catches it")
+print(f"Live      {s['text']}: suite passes on QNX, {w} catches it")
 EOF
 done
 echo "Verdict   integration suite: $(python3 -c "import json;r=json.load(open('$out/report.json'));print(f\"{r['suite_kills']}/{r['mutants']}\")") bugs caught   generated suite: $(python3 -c "import json;r=json.load(open('$out/report.json'));print(f\"{r['generated_kills']}/{r['mutants']} with {len(r['generated'])} workflows\")")"

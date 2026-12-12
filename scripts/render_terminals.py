@@ -78,8 +78,10 @@ def color(line):
     t = line.strip()
     if t.startswith("=="):
         return "#9ad8dc"
-    if t.startswith(("Held-out", "Verdict", "Replayed", "serial:")):
+    if t.startswith(("Held-out", "Verdict", "Replayed", "serial:", "Generated")):
         return MINT
+    if t.startswith(("survives", "Live ")):
+        return AMBER
     if t.startswith(("Conformance", "Serial driver", "Learned serial double", "MATCH", "devc-pty:", "expected ", "exit=0", "Learned FIFO double",
                      "Witnesses replayed")) or "held-out traces" in t:
         return MINT
@@ -145,12 +147,17 @@ def card(shot, host):
     elif shot["card"] == "list":
         d.text((68, 150), shot.get("kicker", "QNX 8.0"), font=META, fill=TEAL)
         d.text((58, 190), shot["title"], font=font("segoeuib.ttf", 96), fill=INK)
-        y = 360
+        y = 340
+        h = 140 if len(shot["items"]) <= 3 else 108
         for head, body in shot["items"]:
-            d.rounded_rectangle((68, y, 1852, y + 140), 14, fill=DARK)
-            d.text((110, y + 22), head, font=font("segoeuib.ttf", 46), fill=MINT)
-            d.text((110, y + 84), body, font=font("segoeui.ttf", 34), fill=WHITE)
-            y += 160
+            d.rounded_rectangle((68, y, 1852, y + h), 14, fill=DARK)
+            if h == 140:
+                d.text((110, y + 22), head, font=font("segoeuib.ttf", 46), fill=MINT)
+                d.text((110, y + 84), body, font=font("segoeui.ttf", 34), fill=WHITE)
+            else:
+                d.text((110, y + h // 2), head, font=font("segoeuib.ttf", 44), fill=MINT, anchor="lm")
+                d.text((470, y + h // 2), body, font=font("segoeui.ttf", 34), fill=WHITE, anchor="lm")
+            y += h + 20
     elif shot["card"] == "arch":
         d.text((68, 150), "HOW IT WORKS ON QNX 8.0", font=META, fill=TEAL)
         d.text((58, 190), shot["title"], font=font("segoeuib.ttf", 80), fill=INK)
@@ -165,13 +172,14 @@ def card(shot, host):
             sign = 1 if back else -1
             d.polygon([(tip, y), (tip + sign * 22, y - 13), (tip + sign * 22, y + 13)], fill=TEAL)
             d.text(((x0 + x1) / 2, y - 28), label, font=META, fill=TEAL, anchor="mm")
-        box(68, 330, 620, 560, "LINUX HOST   /   PYTHON",
-            [("Learner: observation table", WHITE), ("conform: shortest diff", WHITE), ("check: release gate", WHITE)])
-        box(1180, 330, 1852, 560, "QNX 8.0 GUEST   /   STOCK SERVICES",
+        box(68, 330, 620, 615, "LINUX HOST   /   PYTHON",
+            [("Learner: observation table", WHITE), ("conform: shortest diff", WHITE), ("check: release gate", WHITE),
+             ("mutate: driver bugs vs tests", WHITE)])
+        box(1180, 330, 1852, 615, "QNX 8.0 GUEST   /   STOCK SERVICES",
             [("devc-ser8250  (UART driver)", WHITE), ("devc-pty   /   pipe (FIFO)", WHITE), ("open read write devctl poll", MUTED)])
         arrow(640, 410, 1160, "call sequences over SSH")
         arrow(640, 490, 1160, "replies + readiness", back=True)
-        box(68, 610, 1852, 830, "QNX 8.0 GUEST   /   LEARNED DOUBLE",
+        box(68, 640, 1852, 845, "QNX 8.0 GUEST   /   LEARNED DOUBLE",
             [("table server: resmgr_attach + native read, write, devctl, notify handlers", MINT),
              ("one table edge per message   ->   same path   ->   unchanged client, same SHA-256", WHITE)])
     elif shot["card"] == "scores":
@@ -184,20 +192,24 @@ def card(shot, host):
         rows = [("devc-ser8250  UART driver", "7", "8/8", "reference", WHITE),
                 ("devc-pty", "7", "8/8", "MATCH", MINT),
                 ("FIFO  (pipe)", "7", "8/8", "DIFFER: stale byte", RED)]
-        big = font("segoeuib.ttf", 42)
+        big = font("segoeuib.ttf", 40)
         for i, (name, n, dbl, verdict, tint) in enumerate(rows):
-            y = 410 + i * 80
+            y = 395 + i * 64
             d.text((cols[0], y), name, font=big, fill=WHITE)
             d.text((cols[1], y), n, font=big, fill=WHITE)
             d.text((cols[2], y), dbl, font=big, fill=MINT)
             d.text((cols[3], y), verdict, font=big, fill=tint)
-        d.line((110, 665, 1810, 665), fill=BAR, width=3)
-        d.text((cols[0], 690), "RELEASE GATE", font=META, fill=MUTED)
+        d.line((110, 600, 1810, 600), fill=BAR, width=3)
+        mid = font("segoeuib.ttf", 36)
+        d.text((cols[0], 618), "RELEASE GATE", font=META, fill=MUTED)
         gate = [("A  exit 0", MINT), ("B  exit 1", RED), ("C  exit 1", RED), ("muted  exit 1", RED), ("unplugged  exit 2", AMBER)]
         x = cols[0]
         for text, tint in gate:
-            d.text((x, 740), text, font=font("segoeuib.ttf", 38), fill=tint)
-            x += font("segoeuib.ttf", 38).getlength(text) + 70
+            d.text((x, 660), text, font=mid, fill=tint)
+            x += mid.getlength(text) + 64
+        d.text((cols[0], 732), "MUTATION TESTING   /   47 DRIVER BUGS", font=META, fill=MUTED)
+        d.text((cols[0], 770), "integration suite  36/47", font=mid, fill=AMBER)
+        d.text((cols[0] + 560, 770), "generated suite  47/47, live 11/11", font=mid, fill=MINT)
     elif shot["card"] == "diagram":
         d.text((65, 126), shot["title"], font=HEAD, fill=INK)
         for i, name in enumerate(shot["images"]):
