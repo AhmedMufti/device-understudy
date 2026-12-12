@@ -3,8 +3,8 @@
     "title": "Your test double is lying.",
     "card": "hook",
     "captions": [
-      "Serial code is often tested against a pipe instead of the real terminal driver.",
-      "On QNX 8.0, after a flush, the pipe still hands back a byte the real driver threw away."
+      "Serial code is often tested against a pipe or a pseudo-terminal instead of the real UART.",
+      "On QNX 8.0, after a flush, the pipe still hands back a byte the real serial driver threw away."
     ]
   },
   {
@@ -37,13 +37,13 @@
       "One command on a QNX 8 guest. It learns QNX's own pseudo-terminal manager, devc-pty, from fresh stock pairs.",
       "A resource manager serves the learned table. The same client binary matches all eight held-out workflows."
     ],
-    "from": 110.2,
-    "to": 136.1,
+    "from": 118.6,
+    "to": 145.8,
     "skip": [
-      112.0,
-      133.5
+      120.3,
+      143.0
     ],
-    "row": 61
+    "row": 59
   },
   {
     "title": "Diff it against a FIFO stand-in",
@@ -52,13 +52,28 @@
       "Next it learns a FIFO from the stock pipe manager with the same adapter, and diffs the two machines.",
       "Write A, flush, read. The real driver is empty. The FIFO returns the stale A. Both witnesses replay live."
     ],
-    "from": 144.9,
-    "to": 161.05,
+    "from": 156.0,
+    "to": 172.0,
     "skip": [
-      149.0,
-      160.9
+      159.3,
+      171.8
     ],
-    "row": 67
+    "row": 65
+  },
+  {
+    "title": "Learn the real serial driver",
+    "source": "demo",
+    "captions": [
+      "Then QNX's real UART driver, devc-ser8250, fed bytes from the host end of the serial line.",
+      "Its learned machine is identical to the pty's. The pty is a faithful double. The FIFO is not."
+    ],
+    "from": 181.5,
+    "to": 195.8,
+    "skip": [
+      182.6,
+      195.5
+    ],
+    "row": 81
   },
   {
     "title": "The difference, in the learned machines",
@@ -68,8 +83,8 @@
       "docs/img/fifo.png"
     ],
     "captions": [
-      "You can see it in the learned machines. On devc-pty, every flush returns to empty.",
-      "On the FIFO, flush fails with ENOTTY and the queue stays. Its own learned double matches the pipe, eight for eight."
+      "You can see it in the learned machines. On the serial driver and the pty, every flush returns to empty.",
+      "On the FIFO, flush fails with ENOTTY and the queue stays. Each learned double matches its own service, eight for eight."
     ]
   },
   {
@@ -121,11 +136,11 @@
       "It started with a simulated bench instrument. The old table returns BLUE where new firmware returns GOLD.",
       "The learned replacement serves GOLD to the unchanged client after the real instrument has exited."
     ],
-    "from": 45.5,
-    "to": 62.8,
+    "from": 50.2,
+    "to": 69.0,
     "skip": [
-      50.0,
-      59.5
+      55.0,
+      65.4
     ],
     "row": 19
   },
@@ -144,12 +159,12 @@
       ],
       [
         "Stated bounds",
-        "One reader, two byte values, two queued bytes. No timing or hardware claims."
+        "One reader, two byte values, two queued bytes, an emulated UART. No timing claims."
       ]
     ],
     "captions": [
       "Every push runs the gate in GitHub Actions, on tables learned on QNX. The full judge passes from a clean clone.",
-      "Every contract states its bounds: one reader, two byte values, and no timing or hardware claims."
+      "Every contract states its bounds: one reader, two byte values, an emulated UART, and no timing claims."
     ]
   },
   {

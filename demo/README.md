@@ -1,20 +1,21 @@
 # Inside the recording
 
-The film runs 2:04. Every terminal shot is a real PTY recording made on December 12, 2026 against a QNX 8.0 x86-64 guest. One recording is the one-command judge and the other is the live release gate. [Watch the narrated MP4](device-understudy.mp4) · [Contact sheet](contact-sheet.jpg)
+The film runs 2:23. Every terminal shot is a real PTY recording made on December 12, 2026 against a QNX 8.0 x86-64 guest. One recording is the one-command judge, which passed in 193 seconds, and the other is the live release gate. [Watch the narrated MP4](device-understudy.mp4) · [Contact sheet](contact-sheet.jpg)
 
 | Time | What to look for |
 |---|---|
-| 0:00 | The hook. On the stock `devc-pty`, write A, flush, read returns EAGAIN. On a FIFO from the stock `pipe` manager, the same calls return the stale A. |
-| 0:11 | What Device Understudy does: it learns the device, then stands in for it or gates a release. |
-| 0:22 | Live judge. QNX identifies itself, then `pidin` shows the stock `devc-pty`. The learner fits seven states. The same client SHA-256 matches all eight held-out workflows on the learned table. |
-| 0:37 | It learns the FIFO, checks `devc-pty` against its approved pin (MATCH) and diffs the FIFO (DIFFER). Both witnesses replay on the live services, and the learned FIFO double scores 8/8. |
-| 0:51 | Both learned machines, drawn from their tables by `host/diagram.py`. |
-| 1:03 | Live release gate. Firmware A returns exit 0. Firmware B returns exit 1 with `ARM EDGE_BLUE EDGE_GOLD READ`, expected BLUE, got GOLD. |
-| 1:16 | A muted notification trigger, then firmware C, which becomes readable one edge late. Both return exit 1. |
-| 1:25 | The device is unplugged. The result is INCONCLUSIVE, exit 2. |
-| 1:31 | The first experiment. The old table returns BLUE where firmware B returns GOLD, `pidin` shows the reference, and the learned replacement returns GOLD after the reference exits. |
-| 1:43 | CI, the clean-clone judge and the stated bounds. |
-| 1:57 | Repository and license. |
+| 0:00 | The hook. On QNX's serial driver and on `devc-pty`, write A, flush, read returns EAGAIN. On a FIFO from the `pipe` manager, the same calls return the stale A. |
+| 0:12 | What Device Understudy does: it learns the device, then stands in for it or gates a release. |
+| 0:23 | Live judge. `pidin` shows the stock `devc-pty`, and the learner fits seven states. The same client SHA-256 matches all eight held-out workflows on the learned table. |
+| 0:38 | It learns the FIFO. `devc-pty` matches its approved pin, and the FIFO DIFFERs. The witnesses replay on the live services, and the learned FIFO double scores 8/8. |
+| 0:52 | It learns the real UART driver `devc-ser8250` on `/dev/ser2`. Its machine MATCHes `devc-pty` and DIFFERs from the FIFO. The learned serial double scores 8/8. |
+| 1:07 | The learned machines, drawn from their tables by `host/diagram.py`. |
+| 1:21 | Live release gate. Firmware A returns exit 0. Firmware B returns exit 1 with `ARM EDGE_BLUE EDGE_GOLD READ`, expected BLUE, got GOLD. |
+| 1:34 | A muted notification trigger, then firmware C, which becomes readable one edge late. Both return exit 1. |
+| 1:42 | The device is unplugged. The result is INCONCLUSIVE, exit 2. |
+| 1:49 | The first experiment. The old table returns BLUE where firmware B returns GOLD. `pidin` shows the reference, and the learned replacement returns GOLD after the reference exits. |
+| 2:01 | CI, the clean-clone judge and the stated bounds. |
+| 2:16 | Repository and license. |
 
 ## Editing notes
 

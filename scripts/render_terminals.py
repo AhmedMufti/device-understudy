@@ -76,7 +76,7 @@ class Cast:
 
 def color(line):
     t = line.strip()
-    if t.startswith(("Conformance", "MATCH", "devc-pty:", "expected ", "exit=0", "Learned FIFO double",
+    if t.startswith(("Conformance", "Serial driver", "Learned serial double", "MATCH", "devc-pty:", "expected ", "exit=0", "Learned FIFO double",
                      "Witnesses replayed")) or "held-out traces" in t:
         return MINT
     if t.startswith(("DIFFER", "fifo:", "CONFIRMED", "actual ", "exit=1")):
@@ -124,13 +124,13 @@ def card(shot, host):
             d.text((1070, y), label, font=META, fill=MUTED)
             d.text((1068, y+42), sample, font=font("consolab.ttf", 57), fill=tint)
     elif shot["card"] == "hook":
-        d.text((68, 150), "MEASURED ON QNX 8.0   /   TWO STOCK SERVICES", font=META, fill=TEAL)
+        d.text((68, 150), "MEASURED ON QNX 8.0   /   STOCK SERVICES", font=META, fill=TEAL)
         d.text((58, 190), shot["title"], font=font("segoeuib.ttf", 104), fill=INK)
         mono = font("consolab.ttf", 50)
-        panels = [(68, "STOCK devc-pty   /   the real terminal driver", MINT,
+        panels = [(68, "devc-ser8250 UART DRIVER   /   and devc-pty", MINT,
                    [("write A", WHITE), ("tcflush", WHITE), ("  rc=0", MINT), ("read", WHITE),
                     ("  EAGAIN   queue is empty", MINT)]),
-                  (972, "FIFO STAND-IN   /   stock pipe manager", RED,
+                  (972, "FIFO STAND-IN   /   pipe manager", RED,
                    [("write A", WHITE), ("tcflush", WHITE), ("  ENOTTY", RED), ("read", WHITE),
                     ("  A   stale byte", RED)])]
         for x, label, tint, rows in panels:

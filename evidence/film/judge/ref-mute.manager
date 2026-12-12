@@ -1,11 +1,11 @@
-attached ./ref_device -m pid=2768918 path=/dev/understudy0
-$ pidin -p 2768918
+attached ./ref_device -m pid=2777110 path=/dev/understudy0
+$ pidin -p 2777110
      pid tid name                         prio STATE          Blocked                     
- 2768918   1 ./ref_device                  10r RECEIVE        1                           
-notify armed pid=2805783
+ 2777110   1 ./ref_device                  10r RECEIVE        1                           
+notify armed pid=2813975
      pid tid name                         prio STATE          Blocked                     
- 2805783   1 ./probe                       10r SIGWAITINFO                                
+ 2813975   1 ./probe                       10r SIGWAITINFO                                
 EDGE_BLUE reply=0 - - 1
 4 - 424c5545 0
 -1 EAGAIN - 0
-retired pid=2768918 path absent
+retired pid=2777110 path absent

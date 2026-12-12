@@ -316,4 +316,4 @@ bash scripts/stock_conform.sh "$out/pty"
 python3 -m host.diagram "$out/pty/conform/fifo/raw.table" --title "My FIFO" > fifo.svg
 ```
 
-Open `fifo.svg` and find the red `ENOTTY` loops. Then edit one row of `$out/pty/raw.table` and run `python3 -m host.conform evidence/real_target/raw.table "$out/pty/raw.table"`. The approved pin now exits 1 and names the shortest word that reaches your edit. [Diff](../host/conform.py) · [FIFO worker](../guest/fifo_pair.c) · [Captured run](../evidence/conform/)
+Open `fifo.svg` and find the red `ENOTTY` loops. Then run `bash scripts/stock_ser.sh "$out/pty"`. It learns QNX's real UART driver `devc-ser8250` on `/dev/ser2`, fed from the host end of the guest's second serial line, and confirms that the pty is a faithful double of it while the FIFO is not. Then edit one row of `$out/pty/raw.table` and run `python3 -m host.conform evidence/real_target/raw.table "$out/pty/raw.table"`. The approved pin now exits 1 and names the shortest word that reaches your edit. [Diff](../host/conform.py) · [FIFO worker](../guest/fifo_pair.c) · [Captured run](../evidence/conform/)

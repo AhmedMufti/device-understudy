@@ -1,6 +1,6 @@
 {
- "approved": "/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-49JGsNiH/real_target/raw.table",
- "candidate": "/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-49JGsNiH/real_target/conform/fifo/raw.table",
+ "approved": "/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-pgipQvdq/real_target/raw.table",
+ "candidate": "/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-pgipQvdq/real_target/conform/fifo/raw.table",
  "names": [
   "devc-pty",
   "fifo"

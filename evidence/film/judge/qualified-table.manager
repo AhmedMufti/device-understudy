@@ -1,5 +1,5 @@
-attached ./table_server -p aa56b8fdf0a6e6f9132016ce18146977073edfb02826e86b03091d088f345fce C.table pid=3383318 path=/dev/understudy0
-$ pidin -p 3383318
+attached ./table_server -p aa56b8fdf0a6e6f9132016ce18146977073edfb02826e86b03091d088f345fce C.table pid=3395606 path=/dev/understudy0
+$ pidin -p 3395606
      pid tid name                         prio STATE          Blocked                     
- 3383318   1 ./table_server                10r RECEIVE        1                           
-retired pid=3383318 path absent
+ 3395606   1 ./table_server                10r RECEIVE        1                           
+retired pid=3395606 path absent
