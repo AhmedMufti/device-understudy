@@ -1,1 +1,1 @@
-MATCH  serial has no reachable disagreement with devc-pty within the learned bounds
+MATCH     serial = devc-pty: no reachable disagreement in the learned bounds

@@ -1,14 +1,13 @@
+== devc-ser8250: QNX's serial driver, /dev/ser2 ==
      pid Arguments
    49157 devc-ser8250 -e 
-crw-rw-rw-  1 root root 3,   2 2026-12-12 09:33 /dev/ser2
-PTY1 7 states; exact prefix replay abstained on 8 held-out words
-Learned devc-ser8250 /dev/ser2: PTY1 7
-MATCH  serial has no reachable disagreement with devc-pty within the learned bounds
-DIFFER  shortest witness tcflush
-           serial: rc=0 POLLIN=0
-             fifo: rc=-1 ENOTTY POLLIN=0
-        shortest witness with different bytes delivered: write A > tcflush > read
-           serial: rc=1 POLLIN=1 | rc=0 POLLIN=0 | rc=-1 EAGAIN POLLIN=0
-             fifo: rc=1 POLLIN=1 | rc=-1 ENOTTY POLLIN=1 | rc=1 byte=A POLLIN=0
-Learned serial double: exact held-out traces 8/8 against devc-ser8250
-Serial driver  devc-pty stand-in: MATCH   FIFO stand-in: DIFFER
+Learned   7 states from 28 fresh queries; 8 held-out workflows kept unseen
+MATCH     serial = devc-pty: no reachable disagreement in the learned bounds
+DIFFER    fifo vs serial, shortest witness: tcflush
+             serial: rc=0 POLLIN=0
+               fifo: rc=-1 ENOTTY POLLIN=0
+          shortest witness that changes the bytes read: write A > tcflush > read
+             serial: rc=1 POLLIN=1 | rc=0 POLLIN=0 | rc=-1 EAGAIN POLLIN=0
+               fifo: rc=1 POLLIN=1 | rc=-1 ENOTTY POLLIN=1 | rc=1 byte=A POLLIN=0
+Held-out  serial double: 8/8 workflows exact
+Verdict   serial driver vs devc-pty: MATCH   vs FIFO: DIFFER

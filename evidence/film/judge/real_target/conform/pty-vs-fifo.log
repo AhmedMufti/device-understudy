@@ -1,6 +1,6 @@
-DIFFER  shortest witness tcflush
-         devc-pty: rc=0 POLLIN=0
-             fifo: rc=-1 ENOTTY POLLIN=0
-        shortest witness with different bytes delivered: write A > tcflush > read
-         devc-pty: rc=1 POLLIN=1 | rc=0 POLLIN=0 | rc=-1 EAGAIN POLLIN=0
-             fifo: rc=1 POLLIN=1 | rc=-1 ENOTTY POLLIN=1 | rc=1 byte=A POLLIN=0
+DIFFER    fifo vs devc-pty, shortest witness: tcflush
+           devc-pty: rc=0 POLLIN=0
+               fifo: rc=-1 ENOTTY POLLIN=0
+          shortest witness that changes the bytes read: write A > tcflush > read
+           devc-pty: rc=1 POLLIN=1 | rc=0 POLLIN=0 | rc=-1 EAGAIN POLLIN=0
+               fifo: rc=1 POLLIN=1 | rc=-1 ENOTTY POLLIN=1 | rc=1 byte=A POLLIN=0

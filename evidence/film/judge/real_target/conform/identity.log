@@ -1,4 +1,2 @@
      pid Arguments
   143370 pipe -U 24:24 
-     pid Arguments
-  155659 devc-pty -U 37:37 

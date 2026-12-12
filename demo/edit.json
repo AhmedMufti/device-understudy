@@ -45,19 +45,23 @@
       "One command on a QNX 8 guest. It learns QNX's own pseudo-terminal manager, devc-pty, from fresh stock pairs.",
       "A resource manager serves the learned table. The same client binary matches all eight held-out workflows."
     ],
-    "from": 120.0,
-    "to": 145.8,
-    "skip": [
-      120.3,
-      143.0
-    ],
-    "row": 59,
     "marks": [
       [
-        "traces: 8",
-        "8 of 8 held-out exact"
+        "8/8 workflows exact",
+        "held-out, never trained on"
+      ],
+      [
+        "same binary",
+        ""
       ]
-    ]
+    ],
+    "from": 130.5,
+    "to": 146.1,
+    "skip": [
+      132.0,
+      145.8
+    ],
+    "row": 56
   },
   {
     "title": "Diff it against a FIFO stand-in",
@@ -66,13 +70,6 @@
       "Next it learns a FIFO from the stock pipe manager with the same adapter, and diffs the two machines.",
       "Write A, flush, read. The real driver is empty. The FIFO returns the stale A. Both witnesses replay live."
     ],
-    "from": 156.0,
-    "to": 172.0,
-    "skip": [
-      159.3,
-      171.8
-    ],
-    "row": 65,
     "marks": [
       [
         "byte=A",
@@ -81,8 +78,19 @@
       [
         "EAGAIN POLLIN=0",
         ""
+      ],
+      [
+        "DIFFER",
+        ""
       ]
-    ]
+    ],
+    "from": 155.5,
+    "to": 172.8,
+    "skip": [
+      159.8,
+      172.5
+    ],
+    "row": 64
   },
   {
     "title": "Learn the real serial driver",
@@ -91,13 +99,6 @@
       "Then QNX's real UART driver, devc-ser8250, fed bytes from the host end of the serial line.",
       "Its learned machine is identical to the pty's. The pty is a faithful double. The FIFO is not."
     ],
-    "from": 181.5,
-    "to": 195.8,
-    "skip": [
-      182.6,
-      195.5
-    ],
-    "row": 81,
     "marks": [
       [
         "MATCH",
@@ -106,8 +107,19 @@
       [
         "byte=A",
         "stale byte"
+      ],
+      [
+        "8/8 workflows exact",
+        ""
       ]
-    ]
+    ],
+    "from": 181.5,
+    "to": 196.1,
+    "skip": [
+      183.0,
+      195.8
+    ],
+    "row": 78
   },
   {
     "title": "The difference, in the learned machines",
@@ -181,7 +193,7 @@
     "title": "Inconclusive is never green",
     "source": "gate",
     "from": 67.9,
-    "to": 68.6,
+    "to": 68.515,
     "row": 75,
     "captions": [
       "An unplugged device, or a tampered approval, exits two. Inconclusive is never green."
@@ -196,9 +208,6 @@
   {
     "title": "Where it started: a bench instrument",
     "source": "demo",
-    "from": 53.6,
-    "to": 54.5,
-    "row": 19,
     "marks": [
       [
         "sample=BLUE",
@@ -211,14 +220,14 @@
     ],
     "captions": [
       "It started with a simulated bench instrument. The old table returns BLUE where new firmware returns GOLD."
-    ]
+    ],
+    "from": 51.9,
+    "to": 52.6,
+    "row": 19
   },
   {
     "title": "The learned replacement takes over",
     "source": "demo",
-    "from": 65.0,
-    "to": 69.0,
-    "row": 31,
     "marks": [
       [
         "sample=GOLD exit=0",
@@ -231,7 +240,10 @@
     ],
     "captions": [
       "The learned replacement serves GOLD to the unchanged client after the real instrument has exited."
-    ]
+    ],
+    "from": 64.8,
+    "to": 66.5,
+    "row": 31
   },
   {
     "title": "Three stock services, one liar",

@@ -250,8 +250,9 @@ def terminal(frame, content, face, leading, tag, marks=()):
                 x0 = 108 + face.getlength(line[:at]) - 8
                 x1 = 108 + face.getlength(line[:at + len(mark)]) + 8
                 d.rounded_rectangle((x0, y - 5, x1, y + leading - 3), 8, outline=AMBER, width=4)
-                if note:
-                    d.text((max(x1, 108 + face.getlength(line)) + 26, y + leading // 2 - 2), "<- " + note, font=font("segoeuib.ttf", 34),
+                nx = max(x1, 108 + face.getlength(line)) + 26
+                if note and nx + font("segoeuib.ttf", 34).getlength("<- " + note) < 1830:
+                    d.text((nx, y + leading // 2 - 2), "<- " + note, font=font("segoeuib.ttf", 34),
                            fill=AMBER, anchor="lm")
     # A cursor shows the end of a partial line exactly where the PTY last wrote.
     if content and not content.endswith("\n") and visible:

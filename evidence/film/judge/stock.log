@@ -1,9 +1,8 @@
-make: Entering directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
-make: Nothing to be done for 'pty'.
-make: Leaving directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
+== devc-pty: QNX's pseudo-terminal manager ==
 QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
      pid Arguments
   155659 devc-pty -U 37:37 
-PTY1 7 states; exact prefix replay abstained on 8 held-out words
-Stock worker exited; all allocated pairs closed. Deployment /tmp/understudy-pty.MYNuygdr
-Same client SHA256=84d57eec7e5177bcba954641d5eff3e88b6f1413fd29a3865e46e08561e73586; exact stock/table held-out traces: 8
+Learned   7 states from 28 fresh queries; 8 held-out workflows kept unseen
+Served    learned table by a QNX resource manager; stock pairs closed
+Client    same binary on stock and double, sha256 84d57eec7e5177bc...
+Held-out  devc-pty double: 8/8 workflows exact

@@ -1,11 +1,11 @@
-evidence /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-pgipQvdq
+evidence /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-Dp4nKUuo
 reference-A    sample=BLUE exit=0
 Learn A   querying the live reference
 Trace A  q=32 states=2  after ARM  suffix=ARM
 Trace A  q=58 states=3  after ARM EDGE_BLUE  suffix=POLLIN snapshot
 Trace A  q=84 states=4  after ARM EDGE_GOLD  suffix=READ
 Trace A  q=110 candidate=4 states  checking challenges
-Revision A  learned  queries/rewinds=212  symbol operations=2014  elapsed=4.323s
+Revision A  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.706s
 States=4  counterexamples=0
 Budget A active 2014 ops  first final candidate=334  exact=262/262  abstained=0
 Budget A fixed  2014 ops  first final candidate=830  exact=262/262  abstained=0
@@ -17,15 +17,15 @@ Trace B  q=32 states=2  after ARM  suffix=ARM
 Trace B  q=58 states=3  after ARM EDGE_BLUE  suffix=POLLIN snapshot
 Trace B  q=84 states=4  after ARM EDGE_GOLD  suffix=READ
 Trace B  q=110 candidate=4 states  checking challenges
-Revision B  learned  queries/rewinds=212  symbol operations=2014  elapsed=4.207s
+Revision B  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.987s
 States=4  counterexamples=0
 Budget B active 2014 ops  first final candidate=334  exact=262/262  abstained=0
 Budget B fixed  2014 ops  first final candidate=830  exact=262/262  abstained=0
-attached ./ref_device -r B pid=1642518 path=/dev/understudy0
-$ pidin -p 1642518
+attached ./ref_device -r B pid=1662998 path=/dev/understudy0
+$ pidin -p 1662998
      pid tid name                         prio STATE          Blocked                     
- 1642518   1 ./ref_device                  10r RECEIVE        1                           
-retired pid=1642518 path absent
+ 1662998   1 ./ref_device                  10r RECEIVE        1                           
+retired pid=1662998 path absent
 replacement    sample=GOLD exit=0
 RESET fault    acknowledged reset; stale BLUE still readable
 Client check   acquisition failed exit=1 (injected fault detected)
@@ -39,10 +39,10 @@ Trace C  q=58 states=3  after ARM EDGE_BLUE  suffix=ARM
 Trace C  q=84 states=4  after ARM EDGE_BLUE EDGE_BLUE  suffix=POLLIN snapshot
 Trace C  q=110 states=5  after ARM EDGE_BLUE EDGE_GOLD  suffix=READ
 Trace C  q=136 candidate=5 states  checking challenges
-Revision C  learned  queries/rewinds=238  symbol operations=2166  elapsed=5.020s
+Revision C  learned  queries/rewinds=238  symbol operations=2166  elapsed=4.879s
 States=5  counterexamples=0
 Budget C active 2166 ops  first final candidate=485  exact=262/262  abstained=0
 Budget C fixed  2166 ops  no complete candidate  exact=0/262  abstained=262
 After one edge  B table=BLUE  C reference=EAGAIN  C table=EAGAIN
 After two edges on C  reference=GOLD  table=GOLD
-PASS  evidence /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-pgipQvdq
+PASS  evidence /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-Dp4nKUuo

@@ -1,9 +1,9 @@
 wsl$ python3 -m host.understudy judge --guest
-Evidence  /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-pgipQvdq
+Evidence  /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-Dp4nKUuo
 QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
-Guest ready, PID 946, serial log /root/qimg/device-understudy/serial.log
+Guest ready, PID 40, serial log /root/qimg/device-understudy/serial.log
 Built  ref_device  table_server  client  probe  (qcc, x86-64)
-evidence /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-pgipQvdq
+evidence /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-Dp4nKUuo
 make: Entering directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
 make: Nothing to be done for 'all'.
 make: Leaving directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
@@ -13,7 +13,7 @@ Trace A  q=32 states=2  after ARM  suffix=ARM
 Trace A  q=58 states=3  after ARM EDGE_BLUE  suffix=POLLIN snapshot
 Trace A  q=84 states=4  after ARM EDGE_GOLD  suffix=READ
 Trace A  q=110 candidate=4 states  checking challenges
-Revision A  learned  queries/rewinds=212  symbol operations=2014  elapsed=4.323s
+Revision A  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.706s
 States=4  counterexamples=0
 Budget A active 2014 ops  first final candidate=334  exact=262/262  abstained=0
 Budget A fixed  2014 ops  first final candidate=830  exact=262/262  abstained=0
@@ -25,15 +25,15 @@ Trace B  q=32 states=2  after ARM  suffix=ARM
 Trace B  q=58 states=3  after ARM EDGE_BLUE  suffix=POLLIN snapshot
 Trace B  q=84 states=4  after ARM EDGE_GOLD  suffix=READ
 Trace B  q=110 candidate=4 states  checking challenges
-Revision B  learned  queries/rewinds=212  symbol operations=2014  elapsed=4.207s
+Revision B  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.987s
 States=4  counterexamples=0
 Budget B active 2014 ops  first final candidate=334  exact=262/262  abstained=0
 Budget B fixed  2014 ops  first final candidate=830  exact=262/262  abstained=0
-attached ./ref_device -r B pid=1642518 path=/dev/understudy0
-$ pidin -p 1642518
+attached ./ref_device -r B pid=1662998 path=/dev/understudy0
+$ pidin -p 1662998
      pid tid name                         prio STATE          Blocked                     
- 1642518   1 ./ref_device                  10r RECEIVE        1                           
-retired pid=1642518 path absent
+ 1662998   1 ./ref_device                  10r RECEIVE        1                           
+retired pid=1662998 path absent
 replacement    sample=GOLD exit=0
 RESET fault    acknowledged reset; stale BLUE still readable
 Client check   acquisition failed exit=1 (injected fault detected)
@@ -47,55 +47,51 @@ Trace C  q=58 states=3  after ARM EDGE_BLUE  suffix=ARM
 Trace C  q=84 states=4  after ARM EDGE_BLUE EDGE_BLUE  suffix=POLLIN snapshot
 Trace C  q=110 states=5  after ARM EDGE_BLUE EDGE_GOLD  suffix=READ
 Trace C  q=136 candidate=5 states  checking challenges
-Revision C  learned  queries/rewinds=238  symbol operations=2166  elapsed=5.020s
+Revision C  learned  queries/rewinds=238  symbol operations=2166  elapsed=4.879s
 States=5  counterexamples=0
 Budget C active 2166 ops  first final candidate=485  exact=262/262  abstained=0
 Budget C fixed  2166 ops  no complete candidate  exact=0/262  abstained=262
 After one edge  B table=BLUE  C reference=EAGAIN  C table=EAGAIN
 After two edges on C  reference=GOLD  table=GOLD
-PASS  evidence /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-pgipQvdq
-make: Entering directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
-make: Nothing to be done for 'pty'.
-make: Leaving directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
+PASS  evidence /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-Dp4nKUuo
+== devc-pty: QNX's pseudo-terminal manager ==
 QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
      pid Arguments
   155659 devc-pty -U 37:37 
-PTY1 7 states; exact prefix replay abstained on 8 held-out words
-Stock worker exited; all allocated pairs closed. Deployment /tmp/understudy-pty.MYNuygdr
-Same client SHA256=84d57eec7e5177bcba954641d5eff3e88b6f1413fd29a3865e46e08561e73586; exact stock/table held-out traces: 8
+Learned   7 states from 28 fresh queries; 8 held-out workflows kept unseen
+Served    learned table by a QNX resource manager; stock pairs closed
+Client    same binary on stock and double, sha256 84d57eec7e5177bc...
+Held-out  devc-pty double: 8/8 workflows exact
+== FIFO stand-in: QNX's pipe manager ==
      pid Arguments
   143370 pipe -U 24:24 
-     pid Arguments
-  155659 devc-pty -U 37:37 
-PTY1 7 states; exact prefix replay abstained on 8 held-out words
-Learned FIFO stand-in: PTY1 7
-MATCH  today-pty has no reachable disagreement with approved-pty within the learned bounds
-DIFFER  shortest witness tcflush
-         devc-pty: rc=0 POLLIN=0
-             fifo: rc=-1 ENOTTY POLLIN=0
-        shortest witness with different bytes delivered: write A > tcflush > read
-         devc-pty: rc=1 POLLIN=1 | rc=0 POLLIN=0 | rc=-1 EAGAIN POLLIN=0
-             fifo: rc=1 POLLIN=1 | rc=-1 ENOTTY POLLIN=1 | rc=1 byte=A POLLIN=0
-Witnesses replayed twice on stock devc-pty and stock pipe: learned predictions held
-Learned FIFO double: exact held-out traces 8/8 against the stock pipe
-Conformance  approved devc-pty: MATCH   FIFO stand-in: DIFFER (witness /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-pgipQvdq/real_target/conform/witness.json)
+Learned   7 states from 28 fresh queries; 8 held-out workflows kept unseen
+MATCH     today-pty = approved-pty: no reachable disagreement in the learned bounds
+DIFFER    fifo vs devc-pty, shortest witness: tcflush
+           devc-pty: rc=0 POLLIN=0
+               fifo: rc=-1 ENOTTY POLLIN=0
+          shortest witness that changes the bytes read: write A > tcflush > read
+           devc-pty: rc=1 POLLIN=1 | rc=0 POLLIN=0 | rc=-1 EAGAIN POLLIN=0
+               fifo: rc=1 POLLIN=1 | rc=-1 ENOTTY POLLIN=1 | rc=1 byte=A POLLIN=0
+Replayed  both witnesses twice on live devc-pty and pipe: predictions held
+Held-out  FIFO double: 8/8 workflows exact
+Verdict   devc-pty vs its approved pin: MATCH   FIFO vs devc-pty: DIFFER
+== devc-ser8250: QNX's serial driver, /dev/ser2 ==
      pid Arguments
    49157 devc-ser8250 -e 
-crw-rw-rw-  1 root root 3,   2 2026-12-12 09:33 /dev/ser2
-PTY1 7 states; exact prefix replay abstained on 8 held-out words
-Learned devc-ser8250 /dev/ser2: PTY1 7
-MATCH  serial has no reachable disagreement with devc-pty within the learned bounds
-DIFFER  shortest witness tcflush
-           serial: rc=0 POLLIN=0
-             fifo: rc=-1 ENOTTY POLLIN=0
-        shortest witness with different bytes delivered: write A > tcflush > read
-           serial: rc=1 POLLIN=1 | rc=0 POLLIN=0 | rc=-1 EAGAIN POLLIN=0
-             fifo: rc=1 POLLIN=1 | rc=-1 ENOTTY POLLIN=1 | rc=1 byte=A POLLIN=0
-Learned serial double: exact held-out traces 8/8 against devc-ser8250
-Serial driver  devc-pty stand-in: MATCH   FIFO stand-in: DIFFER
+Learned   7 states from 28 fresh queries; 8 held-out workflows kept unseen
+MATCH     serial = devc-pty: no reachable disagreement in the learned bounds
+DIFFER    fifo vs serial, shortest witness: tcflush
+             serial: rc=0 POLLIN=0
+               fifo: rc=-1 ENOTTY POLLIN=0
+          shortest witness that changes the bytes read: write A > tcflush > read
+             serial: rc=1 POLLIN=1 | rc=0 POLLIN=0 | rc=-1 EAGAIN POLLIN=0
+               fifo: rc=1 POLLIN=1 | rc=-1 ENOTTY POLLIN=1 | rc=1 byte=A POLLIN=0
+Held-out  serial double: 8/8 workflows exact
+Verdict   serial driver vs devc-pty: MATCH   vs FIFO: DIFFER
 Client   SHA-256 cd04dd11fcaf2a21f91159ce5e14612a9b9f125ca26c8a93af49c822b66503f8
-Swap     retired B PID 1642518 -> table PID 1802262
-Elapsed  193.2s   Manifest  /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-pgipQvdq/manifest.json
+Swap     retired B PID 1662998 -> table PID 1822742
+Elapsed  193.5s   Manifest  /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-Dp4nKUuo/manifest.json
 Verdict  PASS
 Replay   python3 -m host.understudy judge --guest
 wsl$ exit
