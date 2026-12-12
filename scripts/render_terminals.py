@@ -76,6 +76,10 @@ class Cast:
 
 def color(line):
     t = line.strip()
+    if t.startswith("=="):
+        return "#9ad8dc"
+    if t.startswith(("Held-out", "Verdict", "Replayed", "serial:")):
+        return MINT
     if t.startswith(("Conformance", "Serial driver", "Learned serial double", "MATCH", "devc-pty:", "expected ", "exit=0", "Learned FIFO double",
                      "Witnesses replayed")) or "held-out traces" in t:
         return MINT

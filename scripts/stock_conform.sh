@@ -9,13 +9,13 @@ out=$pty/conform
 mkdir "$out"
 remote() { bash scripts/guest_ssh.sh "$@"; }
 dir=$(remote 'mktemp -d /tmp/understudy-fifo.XXXXXXXX')
-remote 'pidin -p pipe ar; pidin -p devc-pty ar' | tee "$out/identity.log"
+echo "== FIFO stand-in: QNX's pipe manager =="
+remote 'pidin -p pipe ar' | tee "$out/identity.log"
 for exe in fifo_pair pty_pair pty_client pty_table; do
     remote "cat > '$dir/$exe' && chmod 700 '$dir/$exe'" < "guest/build/$exe"
 done
 mkdir "$out/fifo"
 timeout 120 python3 -m host.pty "$out/fifo" bash scripts/guest_ssh.sh "cd '$dir' && ./fifo_pair"
-echo "Learned FIFO stand-in: $(head -1 "$out/fifo/raw.table")"
 
 # A stock service against its own approved pin: the release gate on QNX code.
 set +e
@@ -45,7 +45,7 @@ for svc, table in (("pty", load(pty_table)), ("fifo", load(f"{out}/fifo/raw.tabl
         predicted = " ".join(["0", *replay(table, word)])
         if line != predicted:
             sys.exit(f"{svc} {word}: live {line!r} != learned {predicted!r}")
-print(f"Witnesses replayed twice on stock devc-pty and stock pipe: learned predictions held")
+print("Replayed  both witnesses twice on live devc-pty and pipe: predictions held")
 EOF
 # The learned FIFO table, served natively, must also reproduce the FIFO itself.
 remote "cat > '$dir/raw.table'" < "$out/fifo/raw.table"
@@ -53,5 +53,5 @@ remote "cat > '$dir/score.sh'" < scripts/pty_score.sh
 cut -f1 "$out/fifo/stock-heldout.tsv" |
     timeout 60 bash scripts/guest_ssh.sh "cd '$dir' && sh score.sh" > "$out/fifo/table-heldout.tsv" 2> "$out/fifo/table.log"
 cmp "$out/fifo/stock-heldout.tsv" "$out/fifo/table-heldout.tsv"
-echo "Learned FIFO double: exact held-out traces $(wc -l < "$out/fifo/table-heldout.tsv")/8 against the stock pipe"
-echo "Conformance  approved devc-pty: MATCH   FIFO stand-in: DIFFER (witness $out/witness.json)"
+echo "Held-out  FIFO double: $(wc -l < "$out/fifo/table-heldout.tsv")/8 workflows exact"
+echo "Verdict   devc-pty vs its approved pin: MATCH   FIFO vs devc-pty: DIFFER"

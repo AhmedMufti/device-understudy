@@ -58,7 +58,10 @@ def main():
     out = args.directory
     with subprocess.Popen(args.command, text=True, stdin=subprocess.PIPE,
                           stdout=subprocess.PIPE) as proc, (out / "stock-queries.tsv").open("w") as log:
+        asked = [0]
+
         def query(word):
+            asked[0] += 1
             print(word, file=proc.stdin, flush=True)
             line = proc.stdout.readline().strip()
             if not line:
@@ -68,6 +71,7 @@ def main():
 
         try:
             table, traces = fit(query)
+            trained = asked[0]
             (out / "raw.table").write_text("\n".join(table) + "\n")
             with (out / "stock-heldout.tsv").open("w") as stream:
                 for word in HOLDOUT:
@@ -81,7 +85,8 @@ def main():
             proc.stdin.close()
         if proc.wait() != 0:
             raise ValueError("stock worker failed")
-    print(f"{table[0]} states; exact prefix replay abstained on {len(HOLDOUT)} held-out words")
+    print(f"Learned   {table[0].split()[1]} states from {trained} fresh queries; "
+          f"{len(HOLDOUT)} held-out workflows kept unseen")
 
 
 if __name__ == "__main__":

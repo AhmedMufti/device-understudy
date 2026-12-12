@@ -93,22 +93,21 @@ def main():
         return 2
     found = diff(left, right)
     if found is None:
-        print(f"MATCH  {names[1]} has no reachable disagreement with {names[0]} "
-              f"within the learned bounds")
+        print(f"MATCH     {names[1]} = {names[0]}: no reachable disagreement in the learned bounds")
         return 0
     data = diff(left, right, "bytes")
     record = {"approved": args.approved, "candidate": args.candidate, "names": names,
               "shortest": found[0], "shortest_bytes": data and data[0],
               "expected": found[1], "actual": found[2],
               "expected_bytes": data and data[1], "actual_bytes": data and data[2]}
-    print(f"DIFFER  shortest witness {' > '.join(NAMES[o] for o in found[0])}")
-    print(f"        {names[0]:>9}: {describe(found[1][-1])}")
-    print(f"        {names[1]:>9}: {describe(found[2][-1])}")
+    print(f"DIFFER    {names[1]} vs {names[0]}, shortest witness: {' > '.join(NAMES[o] for o in found[0])}")
+    print(f"          {names[0]:>9}: {describe(found[1][-1])}")
+    print(f"          {names[1]:>9}: {describe(found[2][-1])}")
     if data:
-        print(f"        shortest witness with different bytes delivered: "
+        print(f"          shortest witness that changes the bytes read: "
               f"{' > '.join(NAMES[o] for o in data[0])}")
         for name, replies in zip(names, data[1:]):
-            print(f"        {name:>9}: " + " | ".join(describe(r) for r in replies))
+            print(f"          {name:>9}: " + " | ".join(describe(r) for r in replies))
     if args.witness:
         args.witness.write_text(json.dumps(record, indent=1) + "\n")
     return 1
