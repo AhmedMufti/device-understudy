@@ -147,6 +147,53 @@ def card(shot, host):
             d.text((110, y + 22), head, font=font("segoeuib.ttf", 46), fill=MINT)
             d.text((110, y + 84), body, font=font("segoeui.ttf", 34), fill=WHITE)
             y += 160
+    elif shot["card"] == "arch":
+        d.text((68, 150), "HOW IT WORKS ON QNX 8.0", font=META, fill=TEAL)
+        d.text((58, 190), shot["title"], font=font("segoeuib.ttf", 80), fill=INK)
+        def box(x0, y0, x1, y1, head, lines, tint=MINT):
+            d.rounded_rectangle((x0, y0, x1, y1), 16, fill=DARK)
+            d.text((x0 + 30, y0 + 24), head, font=META, fill=MUTED)
+            for i, (text, colour) in enumerate(lines):
+                d.text((x0 + 30, y0 + 70 + i * 50), text, font=font("segoeuib.ttf", 34), fill=colour)
+        def arrow(x0, y, x1, label, back=False):
+            d.line((x0, y, x1, y), fill=TEAL, width=5)
+            tip = x0 if back else x1
+            sign = 1 if back else -1
+            d.polygon([(tip, y), (tip + sign * 22, y - 13), (tip + sign * 22, y + 13)], fill=TEAL)
+            d.text(((x0 + x1) / 2, y - 28), label, font=META, fill=TEAL, anchor="mm")
+        box(68, 330, 620, 560, "LINUX HOST   /   PYTHON",
+            [("Learner: observation table", WHITE), ("conform: shortest diff", WHITE), ("check: release gate", WHITE)])
+        box(1180, 330, 1852, 560, "QNX 8.0 GUEST   /   STOCK SERVICES",
+            [("devc-ser8250  (UART driver)", WHITE), ("devc-pty   /   pipe (FIFO)", WHITE), ("open read write devctl poll", MUTED)])
+        arrow(640, 410, 1160, "call sequences over SSH")
+        arrow(640, 490, 1160, "replies + readiness", back=True)
+        box(68, 610, 1852, 830, "QNX 8.0 GUEST   /   LEARNED DOUBLE",
+            [("table server: resmgr_attach + native read, write, devctl, notify handlers", MINT),
+             ("one table edge per message   ->   same path   ->   unchanged client, same SHA-256", WHITE)])
+    elif shot["card"] == "scores":
+        d.text((68, 150), "MEASURED ON A QNX 8.0 GUEST", font=META, fill=TEAL)
+        d.text((58, 190), shot["title"], font=font("segoeuib.ttf", 80), fill=INK)
+        d.rounded_rectangle((68, 320, 1852, 830), 16, fill=DARK)
+        cols = (110, 760, 1060, 1360)
+        for x, h in zip(cols, ("SERVICE", "STATES", "DOUBLE", "VS SERIAL DRIVER")):
+            d.text((x, 350), h, font=META, fill=MUTED)
+        rows = [("devc-ser8250  UART driver", "7", "8/8", "reference", WHITE),
+                ("devc-pty", "7", "8/8", "MATCH", MINT),
+                ("FIFO  (pipe)", "7", "8/8", "DIFFER: stale byte", RED)]
+        big = font("segoeuib.ttf", 42)
+        for i, (name, n, dbl, verdict, tint) in enumerate(rows):
+            y = 410 + i * 80
+            d.text((cols[0], y), name, font=big, fill=WHITE)
+            d.text((cols[1], y), n, font=big, fill=WHITE)
+            d.text((cols[2], y), dbl, font=big, fill=MINT)
+            d.text((cols[3], y), verdict, font=big, fill=tint)
+        d.line((110, 665, 1810, 665), fill=BAR, width=3)
+        d.text((cols[0], 690), "RELEASE GATE", font=META, fill=MUTED)
+        gate = [("A  exit 0", MINT), ("B  exit 1", RED), ("C  exit 1", RED), ("muted  exit 1", RED), ("unplugged  exit 2", AMBER)]
+        x = cols[0]
+        for text, tint in gate:
+            d.text((x, 740), text, font=font("segoeuib.ttf", 38), fill=tint)
+            x += font("segoeuib.ttf", 38).getlength(text) + 70
     elif shot["card"] == "diagram":
         d.text((65, 126), shot["title"], font=HEAD, fill=INK)
         for i, name in enumerate(shot["images"]):
@@ -178,7 +225,7 @@ def terminal_base(shot):
     return image
 
 
-def terminal(frame, content, face, leading, tag):
+def terminal(frame, content, face, leading, tag, marks=()):
     d = ImageDraw.Draw(frame)
     d.text((1812, 280), tag, font=META, fill=MUTED, anchor="rm")
     cols = int(1692 / face.getlength("M"))
@@ -193,6 +240,15 @@ def terminal(frame, content, face, leading, tag):
         if line and tint in (RED, MINT, AMBER):
             d.rectangle((90, y+5, 95, y+leading-4), fill=tint)
         d.text((108, y), line, font=face, fill=tint, anchor="lt")
+        for mark, note in marks:
+            at = line.find(mark)
+            if at >= 0:
+                x0 = 108 + face.getlength(line[:at]) - 8
+                x1 = 108 + face.getlength(line[:at + len(mark)]) + 8
+                d.rounded_rectangle((x0, y - 5, x1, y + leading - 3), 8, outline=AMBER, width=4)
+                if note:
+                    d.text((max(x1, 108 + face.getlength(line)) + 26, y + leading // 2 - 2), "<- " + note, font=font("segoeuib.ttf", 34),
+                           fill=AMBER, anchor="lm")
     # A cursor shows the end of a partial line exactly where the PTY last wrote.
     if content and not content.endswith("\n") and visible:
         x = 108 + round(face.getlength(visible[-1][0]))
@@ -273,7 +329,8 @@ def main():
                     if state != previous:
                         frame = base.copy()
                         if "source" in shot:
-                            terminal(frame, content, face, leading, tag)
+                            terminal(frame, content, face, leading, tag,
+                                     [tuple(m) for m in shot.get("marks", [])])
                         caption(frame, shot["captions"][j])
                         name = f"f{index:02}-{n:04}.png"
                         frame.save(tmp / name, compress_level=2)

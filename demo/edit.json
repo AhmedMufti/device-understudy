@@ -31,19 +31,33 @@
     ]
   },
   {
+    "title": "Learn from outside, serve from inside",
+    "card": "arch",
+    "captions": [
+      "On the host, a learner sends call sequences to the QNX guest and fits a state machine to the replies.",
+      "On QNX, a resource manager built with resmgr_attach serves that table at the same path, one edge per message."
+    ]
+  },
+  {
     "title": "Learn QNX's own devc-pty",
     "source": "demo",
     "captions": [
       "One command on a QNX 8 guest. It learns QNX's own pseudo-terminal manager, devc-pty, from fresh stock pairs.",
       "A resource manager serves the learned table. The same client binary matches all eight held-out workflows."
     ],
-    "from": 118.6,
+    "from": 120.0,
     "to": 145.8,
     "skip": [
       120.3,
       143.0
     ],
-    "row": 59
+    "row": 59,
+    "marks": [
+      [
+        "traces: 8",
+        "8 of 8 held-out exact"
+      ]
+    ]
   },
   {
     "title": "Diff it against a FIFO stand-in",
@@ -58,7 +72,17 @@
       159.3,
       171.8
     ],
-    "row": 65
+    "row": 65,
+    "marks": [
+      [
+        "byte=A",
+        "stale byte"
+      ],
+      [
+        "EAGAIN POLLIN=0",
+        ""
+      ]
+    ]
   },
   {
     "title": "Learn the real serial driver",
@@ -73,7 +97,17 @@
       182.6,
       195.5
     ],
-    "row": 81
+    "row": 81,
+    "marks": [
+      [
+        "MATCH",
+        ""
+      ],
+      [
+        "byte=A",
+        "stale byte"
+      ]
+    ]
   },
   {
     "title": "The difference, in the learned machines",
@@ -101,7 +135,21 @@
       25.0,
       33.0
     ],
-    "rate": 0.41
+    "rate": 0.41,
+    "marks": [
+      [
+        "bytes=b'GOLD'",
+        "regression caught"
+      ],
+      [
+        "exit=1",
+        ""
+      ],
+      [
+        "exit=0",
+        ""
+      ]
+    ]
   },
   {
     "title": "Regressions that still return data",
@@ -117,6 +165,16 @@
     "captions": [
       "A muted notification is caught even though the data is still readable.",
       "A read that arrives one edge too early, in firmware C, is caught too."
+    ],
+    "marks": [
+      [
+        "signal-pending=0",
+        ""
+      ],
+      [
+        "POLLIN=0",
+        ""
+      ]
     ]
   },
   {
@@ -127,44 +185,60 @@
     "row": 75,
     "captions": [
       "An unplugged device, or a tampered approval, exits two. Inconclusive is never green."
+    ],
+    "marks": [
+      [
+        "exit=2",
+        ""
+      ]
     ]
   },
   {
     "title": "Where it started: a bench instrument",
     "source": "demo",
-    "captions": [
-      "It started with a simulated bench instrument. The old table returns BLUE where new firmware returns GOLD.",
-      "The learned replacement serves GOLD to the unchanged client after the real instrument has exited."
-    ],
-    "from": 50.2,
-    "to": 69.0,
-    "skip": [
-      55.0,
-      65.4
-    ],
-    "row": 19
-  },
-  {
-    "title": "Runs where developers work",
-    "card": "list",
-    "kicker": "QNX 8.0   /   QCC   /   RESOURCE MANAGERS   /   GITHUB ACTIONS",
-    "items": [
+    "from": 53.6,
+    "to": 54.5,
+    "row": 19,
+    "marks": [
       [
-        "Every push",
-        "GitHub Actions runs the host tests, the simulator gate and both conformance diffs."
+        "sample=BLUE",
+        "old table"
       ],
       [
-        "On the bench",
-        "One command boots QNX 8.0, builds with qcc, learns, serves and diffs. Clean clone: PASS."
-      ],
-      [
-        "Stated bounds",
-        "One reader, two byte values, two queued bytes, an emulated UART. No timing claims."
+        "sample=GOLD",
+        "new firmware"
       ]
     ],
     "captions": [
-      "Every push runs the gate in GitHub Actions, on tables learned on QNX. The full judge passes from a clean clone.",
-      "Every contract states its bounds: one reader, two byte values, an emulated UART, and no timing claims."
+      "It started with a simulated bench instrument. The old table returns BLUE where new firmware returns GOLD."
+    ]
+  },
+  {
+    "title": "The learned replacement takes over",
+    "source": "demo",
+    "from": 65.0,
+    "to": 69.0,
+    "row": 31,
+    "marks": [
+      [
+        "sample=GOLD exit=0",
+        "learned replacement"
+      ],
+      [
+        "path absent",
+        ""
+      ]
+    ],
+    "captions": [
+      "The learned replacement serves GOLD to the unchanged client after the real instrument has exited."
+    ]
+  },
+  {
+    "title": "Three stock services, one liar",
+    "card": "scores",
+    "captions": [
+      "Three stock QNX services learned. Every learned double is exact on held-out workflows, and one stand-in was caught lying.",
+      "Every push runs the gate in GitHub Actions, and the full judge passes from a clean clone in about three minutes."
     ]
   },
   {
@@ -172,7 +246,7 @@
     "card": "end",
     "sub": "Learned test doubles and release gates for QNX devices",
     "captions": [
-      "Device Understudy. Learned test doubles and release gates for QNX. MIT licensed, on GitHub."
+      "Device Understudy. Learned test doubles and release gates for QNX, with every bound stated. MIT licensed, on GitHub."
     ]
   }
 ]
