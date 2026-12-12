@@ -1,11 +1,11 @@
-attached ./table_server -p 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a B.table pid=2560022 path=/dev/understudy0
-$ pidin -p 2560022
+attached ./table_server -p 4d544f095312210216f73e5e3e5b8e52ad4e7bae5b69e5a9cfe5ef0ef602f18a B.table pid=2543638 path=/dev/understudy0
+$ pidin -p 2543638
      pid tid name                         prio STATE          Blocked                     
- 2560022   1 ./table_server                10r RECEIVE        1                           
-notify armed pid=2596887
+ 2543638   1 ./table_server                10r RECEIVE        1                           
+notify armed pid=2580503
      pid tid name                         prio STATE          Blocked                     
- 2596887   1 ./probe                       10r SIGWAITINFO                                
+ 2580503   1 ./probe                       10r SIGWAITINFO                                
 EDGE_BLUE reply=0 - - 1
 4 - 424c5545 0
 -1 EAGAIN - 0
-retired pid=2560022 path absent
+retired pid=2543638 path absent

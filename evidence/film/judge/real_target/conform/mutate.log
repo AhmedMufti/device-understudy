@@ -1,0 +1,8 @@
+Mutants   47 distinct single-edge bugs of the learned devc-ser8250
+          18 no-effect, 10 loses-queue, 7 flush-refused, 6 wrong-byte, 6 spurious-eagain
+Suite     8 integration workflows kill 36/47
+  survives  tcflush in state AA fails with ENOTTY and keeps the queue  (witness AAF)
+  survives  tcflush in state AB fails with ENOTTY and keeps the queue  (witness ABF)
+  survives  tcflush in state BA fails with ENOTTY and keeps the queue  (witness BAF)
+  ... and 8 more survivors, listed in report.json
+Generated 14 workflows (from 86 characterization words) kill 47/47

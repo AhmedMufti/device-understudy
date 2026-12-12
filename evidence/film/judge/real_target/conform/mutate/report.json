@@ -1,0 +1,1336 @@
+{
+ "driver": "devc-ser8250",
+ "mutants": 47,
+ "kinds": {
+  "no-effect": 18,
+  "flush-refused": 7,
+  "loses-queue": 10,
+  "wrong-byte": 6,
+  "spurious-eagain": 6
+ },
+ "suite": [
+  "AOBRROR",
+  "AOFBROR",
+  "BOARROR",
+  "BOFAROR",
+  "ABORARBRR",
+  "BBOROFRAR",
+  "AAROBRR",
+  "RFFOBARRR"
+ ],
+ "suite_kills": 36,
+ "survivors": [
+  {
+   "text": "tcflush in state AA leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "AAF",
+   "table": "survivor-0.table",
+   "suite_replies": {
+    "AOBRROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "AOFBROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOARROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOFAROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "ABORARBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,A,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "BBOROFRAR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,B,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0",
+     "1,-,-,1",
+     "1,-,A,0"
+    ],
+    "AAROBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "RFFOBARRR": [
+     "-1,EAGAIN,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "-1,EAGAIN,-,0"
+    ]
+   },
+   "witness_original": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,0"
+   ],
+   "witness_mutant": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,1"
+   ]
+  },
+  {
+   "text": "tcflush in state AA fails with ENOTTY and keeps the queue",
+   "kind": "flush-refused",
+   "witness": "AAF",
+   "table": "survivor-1.table",
+   "suite_replies": {
+    "AOBRROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "AOFBROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOARROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOFAROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "ABORARBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,A,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "BBOROFRAR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,B,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0",
+     "1,-,-,1",
+     "1,-,A,0"
+    ],
+    "AAROBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "RFFOBARRR": [
+     "-1,EAGAIN,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "-1,EAGAIN,-,0"
+    ]
+   },
+   "witness_original": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,0"
+   ],
+   "witness_mutant": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "-1,ENOTTY,-,1"
+   ]
+  },
+  {
+   "text": "reopen in state AA empties the queue",
+   "kind": "loses-queue",
+   "witness": "AAO",
+   "table": "survivor-2.table",
+   "suite_replies": {
+    "AOBRROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "AOFBROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOARROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOFAROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "ABORARBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,A,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "BBOROFRAR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,B,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0",
+     "1,-,-,1",
+     "1,-,A,0"
+    ],
+    "AAROBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "RFFOBARRR": [
+     "-1,EAGAIN,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "-1,EAGAIN,-,0"
+    ]
+   },
+   "witness_original": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,1"
+   ],
+   "witness_mutant": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,0"
+   ]
+  },
+  {
+   "text": "tcflush in state AB leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "ABF",
+   "table": "survivor-3.table",
+   "suite_replies": {
+    "AOBRROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "AOFBROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOARROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOFAROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "ABORARBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,A,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "BBOROFRAR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,B,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0",
+     "1,-,-,1",
+     "1,-,A,0"
+    ],
+    "AAROBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "RFFOBARRR": [
+     "-1,EAGAIN,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "-1,EAGAIN,-,0"
+    ]
+   },
+   "witness_original": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,0"
+   ],
+   "witness_mutant": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,1"
+   ]
+  },
+  {
+   "text": "tcflush in state AB fails with ENOTTY and keeps the queue",
+   "kind": "flush-refused",
+   "witness": "ABF",
+   "table": "survivor-4.table",
+   "suite_replies": {
+    "AOBRROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "AOFBROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOARROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOFAROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "ABORARBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,A,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "BBOROFRAR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,B,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0",
+     "1,-,-,1",
+     "1,-,A,0"
+    ],
+    "AAROBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "RFFOBARRR": [
+     "-1,EAGAIN,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "-1,EAGAIN,-,0"
+    ]
+   },
+   "witness_original": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,0"
+   ],
+   "witness_mutant": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "-1,ENOTTY,-,1"
+   ]
+  },
+  {
+   "text": "tcflush in state BA leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "BAF",
+   "table": "survivor-5.table",
+   "suite_replies": {
+    "AOBRROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "AOFBROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOARROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOFAROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "ABORARBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,A,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "BBOROFRAR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,B,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0",
+     "1,-,-,1",
+     "1,-,A,0"
+    ],
+    "AAROBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "RFFOBARRR": [
+     "-1,EAGAIN,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "-1,EAGAIN,-,0"
+    ]
+   },
+   "witness_original": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,0"
+   ],
+   "witness_mutant": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,1"
+   ]
+  },
+  {
+   "text": "tcflush in state BA fails with ENOTTY and keeps the queue",
+   "kind": "flush-refused",
+   "witness": "BAF",
+   "table": "survivor-6.table",
+   "suite_replies": {
+    "AOBRROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "AOFBROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOARROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOFAROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "ABORARBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,A,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "BBOROFRAR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,B,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0",
+     "1,-,-,1",
+     "1,-,A,0"
+    ],
+    "AAROBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "RFFOBARRR": [
+     "-1,EAGAIN,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "-1,EAGAIN,-,0"
+    ]
+   },
+   "witness_original": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,0"
+   ],
+   "witness_mutant": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "-1,ENOTTY,-,1"
+   ]
+  },
+  {
+   "text": "reopen in state BA empties the queue",
+   "kind": "loses-queue",
+   "witness": "BAO",
+   "table": "survivor-7.table",
+   "suite_replies": {
+    "AOBRROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "AOFBROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOARROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOFAROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "ABORARBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,A,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "BBOROFRAR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,B,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0",
+     "1,-,-,1",
+     "1,-,A,0"
+    ],
+    "AAROBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "RFFOBARRR": [
+     "-1,EAGAIN,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "-1,EAGAIN,-,0"
+    ]
+   },
+   "witness_original": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,1"
+   ],
+   "witness_mutant": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,0"
+   ]
+  },
+  {
+   "text": "tcflush in state BB leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "BBF",
+   "table": "survivor-8.table",
+   "suite_replies": {
+    "AOBRROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "AOFBROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOARROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOFAROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "ABORARBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,A,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "BBOROFRAR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,B,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0",
+     "1,-,-,1",
+     "1,-,A,0"
+    ],
+    "AAROBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "RFFOBARRR": [
+     "-1,EAGAIN,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "-1,EAGAIN,-,0"
+    ]
+   },
+   "witness_original": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,0"
+   ],
+   "witness_mutant": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,1"
+   ]
+  },
+  {
+   "text": "tcflush in state BB fails with ENOTTY and keeps the queue",
+   "kind": "flush-refused",
+   "witness": "BBF",
+   "table": "survivor-9.table",
+   "suite_replies": {
+    "AOBRROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "AOFBROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOARROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOFAROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "ABORARBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,A,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "BBOROFRAR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,B,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0",
+     "1,-,-,1",
+     "1,-,A,0"
+    ],
+    "AAROBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "RFFOBARRR": [
+     "-1,EAGAIN,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "-1,EAGAIN,-,0"
+    ]
+   },
+   "witness_original": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "0,-,-,0"
+   ],
+   "witness_mutant": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "-1,ENOTTY,-,1"
+   ]
+  },
+  {
+   "text": "read in state BB leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "BBRA",
+   "table": "survivor-10.table",
+   "suite_replies": {
+    "AOBRROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "AOFBROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,B,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOARROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "BOFAROR": [
+     "1,-,-,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,A,0",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0"
+    ],
+    "ABORARBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,A,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "BBOROFRAR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "0,-,-,1",
+     "1,-,B,1",
+     "0,-,-,1",
+     "0,-,-,0",
+     "-1,EAGAIN,-,0",
+     "1,-,-,1",
+     "1,-,A,0"
+    ],
+    "AAROBRR": [
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "0,-,-,1",
+     "1,-,-,1",
+     "1,-,A,1",
+     "1,-,B,0"
+    ],
+    "RFFOBARRR": [
+     "-1,EAGAIN,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "0,-,-,0",
+     "1,-,-,1",
+     "1,-,-,1",
+     "1,-,B,1",
+     "1,-,A,0",
+     "-1,EAGAIN,-,0"
+    ]
+   },
+   "witness_original": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "1,-,B,1",
+    "1,-,-,1"
+   ],
+   "witness_mutant": [
+    "1,-,-,1",
+    "1,-,-,1",
+    "1,-,B,1",
+    null
+   ]
+  }
+ ],
+ "generated": [
+  "AAORR",
+  "BBORR",
+  "ABRA",
+  "BAORR",
+  "AF",
+  "BF",
+  "AAF",
+  "ABF",
+  "BAF",
+  "BBF",
+  "F",
+  "AO",
+  "BO",
+  "ABO"
+ ],
+ "generated_kills": 47,
+ "all": [
+  {
+   "text": "write A in state empty leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "A"
+  },
+  {
+   "text": "write B in state empty leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "B"
+  },
+  {
+   "text": "tcflush in state empty fails with ENOTTY and keeps the queue",
+   "kind": "flush-refused",
+   "witness": "F"
+  },
+  {
+   "text": "write A in state A leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "AAA"
+  },
+  {
+   "text": "write A in state A empties the queue",
+   "kind": "loses-queue",
+   "witness": "AA"
+  },
+  {
+   "text": "write B in state A leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "ABA"
+  },
+  {
+   "text": "write B in state A empties the queue",
+   "kind": "loses-queue",
+   "witness": "AB"
+  },
+  {
+   "text": "tcflush in state A leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "AF"
+  },
+  {
+   "text": "tcflush in state A fails with ENOTTY and keeps the queue",
+   "kind": "flush-refused",
+   "witness": "AF"
+  },
+  {
+   "text": "reopen in state A empties the queue",
+   "kind": "loses-queue",
+   "witness": "AO"
+  },
+  {
+   "text": "read in state A leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "AR"
+  },
+  {
+   "text": "read in state A returns B instead of A",
+   "kind": "wrong-byte",
+   "witness": "AR"
+  },
+  {
+   "text": "read in state A fails with EAGAIN while data is queued",
+   "kind": "spurious-eagain",
+   "witness": "AR"
+  },
+  {
+   "text": "write A in state B leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "BAA"
+  },
+  {
+   "text": "write A in state B empties the queue",
+   "kind": "loses-queue",
+   "witness": "BA"
+  },
+  {
+   "text": "write B in state B leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "BBA"
+  },
+  {
+   "text": "write B in state B empties the queue",
+   "kind": "loses-queue",
+   "witness": "BB"
+  },
+  {
+   "text": "tcflush in state B leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "BF"
+  },
+  {
+   "text": "tcflush in state B fails with ENOTTY and keeps the queue",
+   "kind": "flush-refused",
+   "witness": "BF"
+  },
+  {
+   "text": "reopen in state B empties the queue",
+   "kind": "loses-queue",
+   "witness": "BO"
+  },
+  {
+   "text": "read in state B leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "BR"
+  },
+  {
+   "text": "read in state B returns A instead of B",
+   "kind": "wrong-byte",
+   "witness": "BR"
+  },
+  {
+   "text": "read in state B fails with EAGAIN while data is queued",
+   "kind": "spurious-eagain",
+   "witness": "BR"
+  },
+  {
+   "text": "tcflush in state AA leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "AAF"
+  },
+  {
+   "text": "tcflush in state AA fails with ENOTTY and keeps the queue",
+   "kind": "flush-refused",
+   "witness": "AAF"
+  },
+  {
+   "text": "reopen in state AA empties the queue",
+   "kind": "loses-queue",
+   "witness": "AAO"
+  },
+  {
+   "text": "read in state AA leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "AARA"
+  },
+  {
+   "text": "read in state AA returns B instead of A",
+   "kind": "wrong-byte",
+   "witness": "AAR"
+  },
+  {
+   "text": "read in state AA fails with EAGAIN while data is queued",
+   "kind": "spurious-eagain",
+   "witness": "AAR"
+  },
+  {
+   "text": "tcflush in state AB leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "ABF"
+  },
+  {
+   "text": "tcflush in state AB fails with ENOTTY and keeps the queue",
+   "kind": "flush-refused",
+   "witness": "ABF"
+  },
+  {
+   "text": "reopen in state AB empties the queue",
+   "kind": "loses-queue",
+   "witness": "ABO"
+  },
+  {
+   "text": "read in state AB leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "ABRA"
+  },
+  {
+   "text": "read in state AB returns B instead of A",
+   "kind": "wrong-byte",
+   "witness": "ABR"
+  },
+  {
+   "text": "read in state AB fails with EAGAIN while data is queued",
+   "kind": "spurious-eagain",
+   "witness": "ABR"
+  },
+  {
+   "text": "tcflush in state BA leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "BAF"
+  },
+  {
+   "text": "tcflush in state BA fails with ENOTTY and keeps the queue",
+   "kind": "flush-refused",
+   "witness": "BAF"
+  },
+  {
+   "text": "reopen in state BA empties the queue",
+   "kind": "loses-queue",
+   "witness": "BAO"
+  },
+  {
+   "text": "read in state BA leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "BARA"
+  },
+  {
+   "text": "read in state BA returns A instead of B",
+   "kind": "wrong-byte",
+   "witness": "BAR"
+  },
+  {
+   "text": "read in state BA fails with EAGAIN while data is queued",
+   "kind": "spurious-eagain",
+   "witness": "BAR"
+  },
+  {
+   "text": "tcflush in state BB leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "BBF"
+  },
+  {
+   "text": "tcflush in state BB fails with ENOTTY and keeps the queue",
+   "kind": "flush-refused",
+   "witness": "BBF"
+  },
+  {
+   "text": "reopen in state BB empties the queue",
+   "kind": "loses-queue",
+   "witness": "BBO"
+  },
+  {
+   "text": "read in state BB leaves the queue unchanged",
+   "kind": "no-effect",
+   "witness": "BBRA"
+  },
+  {
+   "text": "read in state BB returns A instead of B",
+   "kind": "wrong-byte",
+   "witness": "BBR"
+  },
+  {
+   "text": "read in state BB fails with EAGAIN while data is queued",
+   "kind": "spurious-eagain",
+   "witness": "BBR"
+  }
+ ]
+}

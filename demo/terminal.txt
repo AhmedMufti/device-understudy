@@ -1,9 +1,9 @@
 wsl$ python3 -m host.understudy judge --guest
-Evidence  /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-Dp4nKUuo
+Evidence  /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-38DYy9nc
 QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
-Guest ready, PID 40, serial log /root/qimg/device-understudy/serial.log
+Guest ready, PID 1052, serial log /root/qimg/device-understudy/serial.log
 Built  ref_device  table_server  client  probe  (qcc, x86-64)
-evidence /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-Dp4nKUuo
+evidence /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-38DYy9nc
 make: Entering directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
 make: Nothing to be done for 'all'.
 make: Leaving directory '/mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/guest'
@@ -13,7 +13,7 @@ Trace A  q=32 states=2  after ARM  suffix=ARM
 Trace A  q=58 states=3  after ARM EDGE_BLUE  suffix=POLLIN snapshot
 Trace A  q=84 states=4  after ARM EDGE_GOLD  suffix=READ
 Trace A  q=110 candidate=4 states  checking challenges
-Revision A  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.706s
+Revision A  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.202s
 States=4  counterexamples=0
 Budget A active 2014 ops  first final candidate=334  exact=262/262  abstained=0
 Budget A fixed  2014 ops  first final candidate=830  exact=262/262  abstained=0
@@ -25,15 +25,15 @@ Trace B  q=32 states=2  after ARM  suffix=ARM
 Trace B  q=58 states=3  after ARM EDGE_BLUE  suffix=POLLIN snapshot
 Trace B  q=84 states=4  after ARM EDGE_GOLD  suffix=READ
 Trace B  q=110 candidate=4 states  checking challenges
-Revision B  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.987s
+Revision B  learned  queries/rewinds=212  symbol operations=2014  elapsed=3.436s
 States=4  counterexamples=0
 Budget B active 2014 ops  first final candidate=334  exact=262/262  abstained=0
 Budget B fixed  2014 ops  first final candidate=830  exact=262/262  abstained=0
-attached ./ref_device -r B pid=1662998 path=/dev/understudy0
-$ pidin -p 1662998
+attached ./ref_device -r B pid=1646614 path=/dev/understudy0
+$ pidin -p 1646614
      pid tid name                         prio STATE          Blocked                     
- 1662998   1 ./ref_device                  10r RECEIVE        1                           
-retired pid=1662998 path absent
+ 1646614   1 ./ref_device                  10r RECEIVE        1                           
+retired pid=1646614 path absent
 replacement    sample=GOLD exit=0
 RESET fault    acknowledged reset; stale BLUE still readable
 Client check   acquisition failed exit=1 (injected fault detected)
@@ -47,13 +47,13 @@ Trace C  q=58 states=3  after ARM EDGE_BLUE  suffix=ARM
 Trace C  q=84 states=4  after ARM EDGE_BLUE EDGE_BLUE  suffix=POLLIN snapshot
 Trace C  q=110 states=5  after ARM EDGE_BLUE EDGE_GOLD  suffix=READ
 Trace C  q=136 candidate=5 states  checking challenges
-Revision C  learned  queries/rewinds=238  symbol operations=2166  elapsed=4.879s
+Revision C  learned  queries/rewinds=238  symbol operations=2166  elapsed=2.945s
 States=5  counterexamples=0
 Budget C active 2166 ops  first final candidate=485  exact=262/262  abstained=0
 Budget C fixed  2166 ops  no complete candidate  exact=0/262  abstained=262
 After one edge  B table=BLUE  C reference=EAGAIN  C table=EAGAIN
 After two edges on C  reference=GOLD  table=GOLD
-PASS  evidence /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-Dp4nKUuo
+PASS  evidence /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-38DYy9nc
 == devc-pty: QNX's pseudo-terminal manager ==
 QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
      pid Arguments
@@ -89,9 +89,22 @@ DIFFER    fifo vs serial, shortest witness: tcflush
                fifo: rc=1 POLLIN=1 | rc=-1 ENOTTY POLLIN=1 | rc=1 byte=A POLLIN=0
 Held-out  serial double: 8/8 workflows exact
 Verdict   serial driver vs devc-pty: MATCH   vs FIFO: DIFFER
+== Mutation testing: would your tests notice a driver bug? ==
+Mutants   47 distinct single-edge bugs of the learned devc-ser8250
+          18 no-effect, 10 loses-queue, 7 flush-refused, 6 wrong-byte, 6 spurious-eagain
+Suite     8 integration workflows kill 36/47
+  survives  tcflush in state AA fails with ENOTTY and keeps the queue  (witness AAF)
+  survives  tcflush in state AB fails with ENOTTY and keeps the queue  (witness ABF)
+  survives  tcflush in state BA fails with ENOTTY and keeps the queue  (witness BAF)
+  ... and 8 more survivors, listed in report.json
+Generated 14 workflows (from 86 characterization words) kill 47/47
+Live      tcflush in state AA leaves the queue unchanged: suite passes on QNX, AAF catches it
+Live      tcflush in state AA fails with ENOTTY and keeps the queue: suite passes on QNX, AAF catches it
+Live      reopen in state AA empties the queue: suite passes on QNX, AAO catches it
+Verdict   integration suite: 36/47 bugs caught   generated suite: 47/47 with 14 workflows
 Client   SHA-256 cd04dd11fcaf2a21f91159ce5e14612a9b9f125ca26c8a93af49c822b66503f8
-Swap     retired B PID 1662998 -> table PID 1822742
-Elapsed  193.5s   Manifest  /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-Dp4nKUuo/manifest.json
+Swap     retired B PID 1646614 -> table PID 1806358
+Elapsed  194.4s   Manifest  /mnt/c/Users/HP/Downloads/codex-hackathon/qnx/understudy/evidence/judge-38DYy9nc/manifest.json
 Verdict  PASS
 Replay   python3 -m host.understudy judge --guest
 wsl$ exit

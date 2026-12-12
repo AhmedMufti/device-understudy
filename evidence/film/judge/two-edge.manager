@@ -1,5 +1,5 @@
-attached ./ref_device -r C pid=3149846 path=/dev/understudy0
-$ pidin -p 3149846
+attached ./ref_device -r C pid=3141654 path=/dev/understudy0
+$ pidin -p 3141654
      pid tid name                         prio STATE          Blocked                     
- 3149846   1 ./ref_device                  10r RECEIVE        1                           
-retired pid=3149846 path absent
+ 3141654   1 ./ref_device                  10r RECEIVE        1                           
+retired pid=3141654 path absent
