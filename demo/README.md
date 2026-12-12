@@ -1,6 +1,6 @@
 # Inside the recording
 
-The film runs 2:37. Every terminal shot is a real PTY recording made on December 12, 2026 against a QNX 8.0 x86-64 guest. One recording is the one-command judge, which passed in 197 seconds, and the other is the live release gate. [Watch the narrated MP4](device-understudy.mp4) · [Contact sheet](contact-sheet.jpg)
+The film runs 2:37. Every terminal shot is a real PTY recording made on December 12, 2026 against a QNX 8.0 x86-64 guest. One recording is the one-command judge, which passed in 194 seconds, and the other is the live release gate. [Watch the narrated MP4](device-understudy.mp4) · [Contact sheet](contact-sheet.jpg)
 
 | Time | What to look for |
 |---|---|
