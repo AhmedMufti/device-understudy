@@ -6,9 +6,12 @@ BUILD=build
 all: $(BUILD)/ref_device $(BUILD)/table_server $(BUILD)/client $(BUILD)/probe
 
 .PHONY: pty
-pty: $(addprefix $(BUILD)/,pty_pair pty_client pty_table)
+pty: $(addprefix $(BUILD)/,pty_pair pty_client pty_table fifo_pair)
 
 $(BUILD)/pty_%: pty_%.c | $(BUILD)
+	$(QCC) $(CPPFLAGS) $(CFLAGS) $< $(LDFLAGS) -o $@
+
+$(BUILD)/fifo_pair: fifo_pair.c | $(BUILD)
 	$(QCC) $(CPPFLAGS) $(CFLAGS) $< $(LDFLAGS) -o $@
 
 $(BUILD):

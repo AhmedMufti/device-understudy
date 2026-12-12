@@ -41,9 +41,10 @@ static int load(FILE *f)
                        &c->dest, &c->count, err, &c->data, &c->ready, &extra) != 5 ||
                 c->dest < 0 || c->dest >= n || (c->ready != 0 && c->ready != 1))
                 return -1;
-            c->error = !strcmp(err, "EAGAIN") ? EAGAIN : 0;
+            c->error = !strcmp(err, "EAGAIN") ? EAGAIN : !strcmp(err, "ENOTTY") ? ENOTTY : 0;
             if ((!c->error && strcmp(err, "-")) ||
-                (c->error && !(op == 'R' && c->count == -1 && c->data == '-')))
+                (c->error == EAGAIN && !(op == 'R' && c->count == -1 && c->data == '-')) ||
+                (c->error == ENOTTY && !(op == 'F' && c->count == -1 && c->data == '-')))
                 return -1;
             if (!c->error) {
                 if (op == 'R') {
@@ -117,7 +118,8 @@ static int on_devctl(resmgr_context_t *ctp, io_devctl_t *msg, iofunc_ocb_t *ocb)
         fprintf(stderr, "unsupported TCFLUSH size=%u flags=%d\n", msg->i.nbytes, flags);
         return EINVAL;
     }
-    step('F');
+    struct cell *c = step('F');
+    if (c->error) return c->error;
     memset(&msg->o, 0, sizeof(msg->o));
     return _RESMGR_PTR(ctp, &msg->o, sizeof(msg->o));
 }

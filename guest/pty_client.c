@@ -1,5 +1,6 @@
 /* The same executable opens the same reader alias on stock and replacement.
- * Descriptor 3 is the controller, inherited from the test harness. */
+ * Descriptor 3 is the controller (PTY master or FIFO write end), inherited
+ * from the test harness. */
 #include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
@@ -18,6 +19,18 @@ static int ready(int fd, int ms)
         return -1;
     }
     return n;
+}
+
+/* A refused flush is an observation, not a harness failure. */
+static const char *errname(int e)
+{
+    switch (e) {
+    case ENOTTY: return "ENOTTY";
+    case ENOSYS: return "ENOSYS";
+    case EINVAL: return "EINVAL";
+    case EBADF: return "EBADF";
+    default: return NULL;
+    }
 }
 
 int main(int argc, char **argv)
@@ -60,8 +73,10 @@ int main(int argc, char **argv)
             break;
         case 'F':
             rc = tcflush(fd, TCIFLUSH);
-            if (rc != 0) { perror("tcflush"); return 2; }
-            outstanding = 0;
+            if (rc == 0)
+                outstanding = 0;
+            else if (!(error = errname(errno)))
+                return 2;
             break;
         case 'O':
             if (close(fd) || (fd = open(argv[1], flags)) < 0)

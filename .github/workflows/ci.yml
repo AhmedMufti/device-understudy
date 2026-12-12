@@ -1,0 +1,48 @@
+# Runs on every push without QNX: host tests, the simulator release gate and
+# conformance diffs over tables learned on QNX 8.0 (evidence/). The live guest
+# judge needs the licensed SDP, so it runs on the bench: see docs/ci-example.yml.
+name: release-gate
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Host tests
+        run: python -m unittest discover -s tests -v
+      - name: Rehearsal judge (standard library only)
+        run: python -m host.understudy judge
+      - name: Release gate is green for the approved revision
+        run: |
+          python -m host.understudy check --approved evidence/phase4/A.table \
+            --pin b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125 \
+            --candidate sim:A
+      - name: Release gate goes red on firmware B and saves a replayable witness
+        run: |
+          set +e
+          python -m host.understudy check --approved evidence/phase4/A.table \
+            --pin b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125 \
+            --candidate sim:B --witness B.json
+          test $? -eq 1 || exit 1
+          python -m host.understudy replay --approved evidence/phase4/A.table \
+            --pin b929f2305aaf3f769511ddcb5581228c12b6bef5e5537b135f04fb6390258125 \
+            --candidate sim:B --witness B.json
+          test $? -eq 1
+      - name: Stock devc-pty still matches its approved pin
+        run: python -m host.conform evidence/real_target/raw.table evidence/conform/pty.table --names approved-pty,today-pty
+      - name: Hand-written FIFO stand-in diverges from devc-pty
+        run: |
+          set +e
+          python -m host.conform evidence/conform/pty.table evidence/conform/fifo/raw.table --names devc-pty,fifo --witness fifo-witness.json
+          test $? -eq 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: witnesses
+          path: "*.json"
+          if-no-files-found: ignore

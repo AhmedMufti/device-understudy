@@ -25,6 +25,7 @@ built=$(mark)
 echo "Built  ref_device  table_server  client  probe  (qcc, x86-64)"
 bash scripts/run_exhibit.sh | tee "$out/exhibit.log"
 bash scripts/stock_pty.sh "$out/real_target" | tee "$out/stock.log"
+bash scripts/stock_conform.sh "$out/real_target" | tee "$out/conform.log"
 python3 -m host.manifest "$out" "$start" "$booted" "$built"
 printf '%sVerdict  PASS%s\n' "$green" "$plain"
 echo 'Replay   python3 -m host.understudy judge --guest'
