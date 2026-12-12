@@ -31,12 +31,12 @@ These diagrams are drawn from the learned tables, with states named by the bytes
 
 ```text
 $ python3 -m host.conform ser.table fifo.table --names serial,fifo
-DIFFER  shortest witness tcflush
-           serial: rc=0 POLLIN=0
-             fifo: rc=-1 ENOTTY POLLIN=0
-        shortest witness with different bytes delivered: write A > tcflush > read
-           serial: rc=1 POLLIN=1 | rc=0 POLLIN=0 | rc=-1 EAGAIN POLLIN=0
-             fifo: rc=1 POLLIN=1 | rc=-1 ENOTTY POLLIN=1 | rc=1 byte=A POLLIN=0
+DIFFER    fifo vs serial, shortest witness: tcflush
+             serial: rc=0 POLLIN=0
+               fifo: rc=-1 ENOTTY POLLIN=0
+          shortest witness that changes the bytes read: write A > tcflush > read
+             serial: rc=1 POLLIN=1 | rc=0 POLLIN=0 | rc=-1 EAGAIN POLLIN=0
+               fifo: rc=1 POLLIN=1 | rc=-1 ENOTTY POLLIN=1 | rc=1 byte=A POLLIN=0
 ```
 
 Within this contract, a pty is a faithful stand-in for the serial driver. A FIFO is not: flushing stale input fails on it, and a client that ignores the return code reads the stale byte. The witnesses were replayed twice on the live services, and every learned prediction held.
@@ -84,18 +84,20 @@ From a Linux or WSL Ubuntu checkout with the licensed SDP and image prepared, ru
 python3 -m host.understudy judge --guest
 ```
 
-Look for `REGRESSION`, the replacement's `sample=GOLD exit=0`, `ref-mute ... waiter=TIMEOUT post-edge-POLLIN=1`, the `devc-pty` double's held-out score `Conformance  approved devc-pty: MATCH   FIFO stand-in: DIFFER` and `Serial driver  devc-pty stand-in: MATCH   FIFO stand-in: DIFFER`. The terminal prints a verdict and the path to a fresh manifest. Run `bash scripts/stop_guest.sh` when finished. For a standard-library-only rehearsal on any Python 3.10+ host, run `python -m host.understudy judge`. For the tests, run `python -m unittest discover -s tests -v`.
+Look for `REGRESSION`, the replacement's `sample=GOLD exit=0`, `ref-mute ... waiter=TIMEOUT post-edge-POLLIN=1`, and the three stock-service sections ending in `Held-out ... 8/8 workflows exact` and `Verdict   serial driver vs devc-pty: MATCH   vs FIFO: DIFFER`. The terminal prints a verdict and the path to a fresh manifest. Run `bash scripts/stop_guest.sh` when finished. For a standard-library-only rehearsal on any Python 3.10+ host, run `python -m host.understudy judge`. For the tests, run `python -m unittest discover -s tests -v`.
 
 ## What runs where
 
 ```text
-Ubuntu / WSL                            QNX 8.0 x86-64 guest (1 GiB, TCG)
-qcc -- build four ELFs ----------SSH--> ref_device, table_server, client, probe
-learner --- words / replies -----SSH--> persistent probe -- devctl/read/poll --+
-   |                                                                         |
-   +-- pinned transition table --> table_server                              v
-                                      attaches after ref exits       /dev/understudy0
-unchanged client on QNX --------------------------------------------- fresh open
+Ubuntu / WSL host                       QNX 8.0 x86-64 guest (1 GiB, TCG)
+qcc -- cross-build guest ELFs ---SSH--> ref_device, table_server, probe, pty_table, workers
+learner --- words / replies -----SSH--> probe / pty_client -- open/read/write/devctl/poll --+
+   |                                                                                      |
+   |                                     stock: devc-ser8250 (/dev/ser2), devc-pty, pipe <+
+   |   host end of COM2 --- bytes ---> devc-ser8250 receive line
+   |
+   +-- learned table --> table_server / pty_table (resmgr_attach) --> same path --> unchanged client
+   +-- conform / check --> MATCH (exit 0) or DIFFER + shortest replayable witness (exit 1)
 ```
 
 The learner starts each query with an independent power-on rewind. It observes devctl return codes, read counts, errno, payload bytes and post-call readiness. It groups access histories by their responses to suffixes, grows the table until it is closed and consistent, and runs 100 seeded challenge words. ARM distinguishes idle from armed. READ distinguishes two readable states holding different bytes. A counterexample refines the table. Contradictions and exhausted limits end learning as inconclusive. [Learner](host/learner.py) · [Example live trace](evidence/judge/B.training)
@@ -134,8 +136,9 @@ At 2,166 operations, C's fixed-order data did not support a complete table. It a
 ## QNX technologies
 
 - `mkqnximage` produces the QEMU image. `qcc -Vgcc_ntox86_64` cross-compiles both managers, the probe and the acquisition client. [Build guide](docs/BUILD.md)
-- The stock targets are QNX's own `devc-ser8250`, `devc-pty` and `pipe` managers, driven through `openpty`, `mkfifo`, raw `termios`, `FIONREAD`, nonblocking `read`, `poll` and `tcflush`, which reaches a manager as the `DCMD_CHR_TCFLUSH` devctl. The learned double for either service is a resource manager with native open, read, write, devctl and notify handlers. Each handler takes exactly one edge of the learned table. [Table server](guest/pty_table.c) · [FIFO worker](guest/fifo_pair.c)
+- The stock targets are QNX's own `devc-ser8250`, `devc-pty` and `pipe` managers, driven through `openpty`, `mkfifo`, raw `termios`, `FIONREAD`, nonblocking `read`, `poll` and `tcflush`, which reaches a manager as the `DCMD_CHR_TCFLUSH` devctl. The learned double for each of the three services is a resource manager with native open, read, write, devctl and notify handlers. Each handler takes exactly one edge of the learned table. [Table server](guest/pty_table.c) · [FIFO worker](guest/fifo_pair.c)
 - Both single-threaded resource managers use `resmgr_attach`, native read/devctl handlers and `iofunc_notify`. A transition to readable calls `iofunc_notify_trigger`. The waiter test observes positive registration and a sleeping thread with `pidin` before another process sends the edge. Muting the trigger leaves the sender's readiness snapshot at 1 while the five-second poll expires. [QNX handlers](guest/server.c) · [Muted waiter log](evidence/judge/ref-mute.manager)
+
 ## Limitations
 
 - The learner starts empty for each revision. It learns transitions, replies and readiness within a supplied ABI. The experiment supplies the two possible four-byte tokens, one slot, one reader, five inputs, deterministic rewind and QNX wakeup implementation. The fixed suite checks finite behavior. A rare, unobserved state can escape it. Training caps are eight states, 1,000 queries, 32 symbols per word and 120 seconds.

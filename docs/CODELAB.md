@@ -290,7 +290,7 @@ Read row two's last field in each column. The B table already has POLLIN=1. Both
 
 ## 12. Catch a test double that lies about a stock QNX service
 
-So far every device was one we wrote. Now point the same idea at two services that ship with QNX 8.0. `pty_client` opens a reader without blocking and runs a word of operations. A and B write one byte through descriptor 3, R reads one byte, F calls `tcflush(fd, TCIFLUSH)` and O closes the reader and opens it again. It prints the return code, errno, byte and POLLIN after each operation. `pty_pair` gives it a fresh pseudo-terminal from `devc-pty` for each word. `fifo_pair` gives it a FIFO from the stock `pipe` manager. Build both workers and copy them to the guest.
+So far every device was one we wrote. Now point the same idea at services that ship with QNX 8.0. `pty_client` opens a reader without blocking and runs a word of operations. A and B write one byte through descriptor 3, R reads one byte, F calls `tcflush(fd, TCIFLUSH)` and O closes the reader and opens it again. It prints the return code, errno, byte and POLLIN after each operation. `pty_pair` gives it a fresh pseudo-terminal from `devc-pty` for each word. `fifo_pair` gives it a FIFO from the stock `pipe` manager. Build both workers and copy them to the guest.
 
 ```bash
 make -C guest pty
