@@ -75,6 +75,14 @@ class Cast:
 
 
 def color(line):
+    t = line.strip()
+    if t.startswith(("Conformance", "MATCH", "devc-pty:", "expected ", "exit=0", "Learned FIFO double",
+                     "Witnesses replayed")) or "held-out traces" in t:
+        return MINT
+    if t.startswith(("DIFFER", "fifo:", "CONFIRMED", "actual ", "exit=1")):
+        return RED
+    if t.startswith(("INCONCLUSIVE", "exit=2")):
+        return AMBER
     if "sample=BLUE" in line or line.startswith("REGRESSION"):
         return RED
     if "TIMEOUT" in line or "No such file" in line:
@@ -115,10 +123,41 @@ def card(shot, host):
             sample = next(line.split(None, 1)[1] for line in host.text.splitlines() if line.startswith(name))
             d.text((1070, y), label, font=META, fill=MUTED)
             d.text((1068, y+42), sample, font=font("consolab.ttf", 57), fill=tint)
+    elif shot["card"] == "hook":
+        d.text((68, 150), "MEASURED ON QNX 8.0   /   TWO STOCK SERVICES", font=META, fill=TEAL)
+        d.text((58, 190), shot["title"], font=font("segoeuib.ttf", 104), fill=INK)
+        mono = font("consolab.ttf", 50)
+        panels = [(68, "STOCK devc-pty   /   the real terminal driver", MINT,
+                   [("write A", WHITE), ("tcflush", WHITE), ("  rc=0", MINT), ("read", WHITE),
+                    ("  EAGAIN   queue is empty", MINT)]),
+                  (972, "FIFO STAND-IN   /   stock pipe manager", RED,
+                   [("write A", WHITE), ("tcflush", WHITE), ("  ENOTTY", RED), ("read", WHITE),
+                    ("  A   stale byte", RED)])]
+        for x, label, tint, rows in panels:
+            d.rounded_rectangle((x, 360, x + 880, 830), 16, fill=DARK)
+            d.text((x + 40, 405), label, font=META, fill=MUTED)
+            for i, (text, colour) in enumerate(rows):
+                d.text((x + 40, 470 + i * 70), text, font=mono, fill=colour)
+    elif shot["card"] == "list":
+        d.text((68, 150), shot.get("kicker", "QNX 8.0"), font=META, fill=TEAL)
+        d.text((58, 190), shot["title"], font=font("segoeuib.ttf", 96), fill=INK)
+        y = 360
+        for head, body in shot["items"]:
+            d.rounded_rectangle((68, y, 1852, y + 140), 14, fill=DARK)
+            d.text((110, y + 36), head, font=font("segoeuib.ttf", 46), fill=MINT)
+            d.text((110, y + 92), body, font=font("segoeui.ttf", 34), fill=WHITE)
+            y += 160
+    elif shot["card"] == "diagram":
+        d.text((65, 126), shot["title"], font=HEAD, fill=INK)
+        for i, name in enumerate(shot["images"]):
+            img = Image.open(DEMO.parent / name).convert("RGB")
+            img.thumbnail((880, 620))
+            x = 68 + i * 904 + (880 - img.width) // 2
+            image.paste(img, (x, 230 + (620 - img.height) // 2))
     else:
         d.text((70, 175), "QNX 8.0   /   DEVELOPER TOOLING & HOST TOOLS", font=META, fill=TEAL)
         d.text((60, 246), shot["title"], font=font("segoeuib.ttf", 115), fill=INK)
-        d.text((72, 452), "Source, build instructions and hands-on codelab", font=SUB, fill=INK)
+        d.text((72, 452), shot.get("sub", "Source, build instructions and hands-on codelab"), font=SUB, fill=INK)
         d.rounded_rectangle((68, 563, 1852, 717), 14, fill=DARK)
         d.text((112, 633), URL, font=font("consolab.ttf", 57), fill=MINT, anchor="lm")
         d.text((70, 751), "MIT LICENSE", font=META, fill=TEAL)
@@ -133,7 +172,8 @@ def terminal_base(shot):
     d.rounded_rectangle((68, 244, 1852, 319), 16, fill=BAR)
     d.rectangle((68, 299, 1852, 319), fill=BAR)
     labels = {"demo": "WSL HOST   /   LIVE JUDGE", "guest": "QNX GUEST   /   SSH REPEAT",
-              "archive": "WSL HOST   /   EARLIER A+B CAMPAIGNS"}
+              "archive": "WSL HOST   /   EARLIER A+B CAMPAIGNS",
+              "gate": "WSL HOST   /   LIVE RELEASE GATE ON THE QNX GUEST"}
     d.text((108, 280), labels[shot["source"]], font=META, fill=MINT, anchor="lm")
     return image
 
@@ -176,7 +216,8 @@ def main():
     p.add_argument("output", type=Path)
     args = p.parse_args()
     shots = json.loads((DEMO / "edit.json").read_text(encoding="utf-8"))
-    casts = {name: Cast(name) for name in ["demo", "guest", "archive"]}
+    casts = {name: Cast(name) for name in ["demo", "guest", "archive", "gate"]
+             if (DEMO / f"{name}.cast").exists()}
     total_frames = 0
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)

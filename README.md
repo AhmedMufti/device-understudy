@@ -1,8 +1,61 @@
 # Device Understudy
 
-**The shared bench is booked. The firmware changed. Your QNX client still exits zero.** Device Understudy learns an instrument while it is available, then serves its observed behavior at the same device path so the original client can run offline.
+[![release-gate](https://github.com/AhmedMufti/device-understudy/actions/workflows/ci.yml/badge.svg)](https://github.com/AhmedMufti/device-understudy/actions/workflows/ci.yml)
 
-Send two samples, BLUE then GOLD. The new firmware keeps the latest. Here is what the unchanged QNX client actually printed on fresh opens of `/dev/understudy0`.
+**Learned test doubles and a release gate for QNX devices.** Device Understudy calls a device's public interface on QNX 8.0 (open, read, write, devctl, poll) and learns what the device actually does as a small state machine. It then does one of two things with that machine:
+
+- **Stand in for the device.** A native QNX resource manager serves the learned machine at the same path, so the unchanged client runs without the hardware.
+- **Gate a release.** It diffs the device against an approved machine. A difference fails the release and saves the shortest witness that can be replayed.
+
+Category · **Developer Tooling & Host Tools** · [Narrated demo](demo/device-understudy.mp4) · [Eight judge questions](docs/FAQ.md) · [Hands-on codelab](docs/CODELAB.md)
+
+## Your test double is lying: two stock QNX services
+
+Serial-input code is often tested against a pipe instead of the terminal driver. We pointed the same five-operation adapter at two services that ship with QNX 8.0: the pseudo-terminal manager `devc-pty`, and a FIFO served by the stock `pipe` manager. The operations are write A or B, read, `tcflush`, and reopen. These diagrams are drawn from the learned tables, with states named by the bytes each machine delivers when drained.
+
+<p align="center"><img src="docs/img/pty.svg" width="49%" alt="Learned devc-pty machine: tcflush returns every state to empty"> <img src="docs/img/fifo.svg" width="49%" alt="Learned FIFO machine: tcflush fails with ENOTTY and keeps the queue"></p>
+
+A breadth-first search over the pair of learned machines returns the shortest disagreement:
+
+```text
+$ python3 -m host.conform pty.table fifo.table --names devc-pty,fifo
+DIFFER  shortest witness tcflush
+         devc-pty: rc=0 POLLIN=0
+             fifo: rc=-1 ENOTTY POLLIN=0
+        shortest witness with different bytes delivered: write A > tcflush > read
+         devc-pty: rc=1 POLLIN=1 | rc=0 POLLIN=0 | rc=-1 EAGAIN POLLIN=0
+             fifo: rc=1 POLLIN=1 | rc=-1 ENOTTY POLLIN=1 | rc=1 byte=A POLLIN=0
+```
+
+Both witnesses were replayed twice on the live stock services, and every learned prediction held. Discarding stale input with `tcflush` is the usual fix for a stale-byte bug. It works on `devc-pty`. On the FIFO stand-in it fails, and a client that ignores the return code reads the stale byte. A hand-written double hides this difference. A learned one reproduces it.
+
+| Measured on a QNX 8.0 x86-64 guest | Result |
+|---|---|
+| Learned `devc-pty` double, same client ELF, 8 held-out workflows unseen in training | 8/8 exact |
+| Learned FIFO double against the stock `pipe` manager, 8 held-out workflows | 8/8 exact |
+| `devc-pty` learned again from scratch against its approved pin | MATCH, exit 0 |
+| FIFO stand-in against `devc-pty` | DIFFER, exit 1, both witnesses replayed live |
+| Stale-byte behavior on fresh stock pairs, no flush / flush first | stale A 20/20 / fresh B 20/20 |
+
+[Conformance capture](evidence/conform/) · [Stock contract](docs/STOCK_PTY.md) · [Stock and replacement traces](evidence/real_target/)
+
+## Gate a release
+
+`check` compares a candidate device, either live on the QNX guest or simulated, with an approved table whose hash is pinned separately. It exits **0** for a bounded match, **1** for a confirmed difference and **2** for inconclusive. On a difference it searches for the shortest failing prefix, confirms it from an independent rewind and saves a witness that `replay` re-executes.
+
+| Approved A against | Exit | Shortest confirmed witness, live on QNX |
+|---|---:|---|
+| A | 0 | Bounded match, including native notification delivery |
+| firmware B | 1 | `ARM EDGE_BLUE EDGE_GOLD READ`: expected BLUE, got GOLD |
+| firmware C | 1 | `ARM EDGE_BLUE`: expected POLLIN=1, got 0 |
+| A with its notify trigger muted | 1 | POLLIN=1, but the registered notification never arrives |
+| an absent device, or a tampered approval | 2 | Inconclusive, with the reason |
+
+All three red witnesses replayed again after a cold boot. The [CI workflow](.github/workflows/ci.yml) runs on every push. It runs the host tests, the simulator gate (green on A, red on B with a witness) and both conformance diffs over the tables learned on QNX. The live gate runs on a bench runner that holds the QNX SDK. [Commands](docs/CHECK.md) · [Bench workflow](docs/ci-example.yml) · [Guest captures](evidence/check/)
+
+## The first experiment: a bench instrument whose firmware changed
+
+The project started with a shared bench instrument. Send two samples, BLUE then GOLD. Firmware A keeps the first and firmware B keeps the latest. Here is what the unchanged QNX client printed on fresh opens of `/dev/understudy0`:
 
 ```text
 old-table      sample=BLUE exit=0
@@ -10,27 +63,17 @@ new-reference  sample=GOLD exit=0
 replacement    sample=GOLD exit=0
 ```
 
-The last read came from the learned replacement after the reference had exited. All instruments in this experiment are team-authored simulations running on QNX 8.0.
-
-**[Watch the narrated QNX terminal demo · 2:20](demo/device-understudy.mp4)** · [Host transcript](demo/terminal.txt) · [QNX SSH transcript](demo/guest-terminal.txt) · [Recording and frames](demo/README.md) · [Eight judge questions](docs/FAQ.md) · [Hands-on codelab](docs/CODELAB.md)
-
-Hackathon category · **Developer Tooling & Host Tools**
-
-## Make a release decision
-
-Compare an attached bench candidate or a simulator with a separately pinned approved table. The check returns **0** for a bounded match, **1** for a reproduced difference, and **2** for inconclusive. A red run saves the shortest confirmed failing prefix for replay. On QNX, A/A and B/B passed. B, C and muted A each failed against approved A, and all three witnesses replayed. [Commands and CI example](docs/CHECK.md) · [Guest captures](evidence/check/)
-
-The live judge also fits a bounded raw-input table from QNX's stock **devc-pty**. After the allocated stock pair closed, the same client ELF observed identical bytes, flush results and readiness on all eight held-out workflows at the lab alias. The stale-byte workflow read A after B arrived. Flushing first made it read B on both endpoints. [Contract and reproduction](docs/STOCK_PTY.md) · [Stock and replacement traces](evidence/real_target/)
+The last read came from the learned replacement after the reference had exited. These instruments are team-authored simulations running on QNX 8.0, which is why the stock-service result above matters.
 
 ## Run the exhibit
 
-From a Linux or WSL Ubuntu checkout with the licensed SDP and image prepared, run the judge as the image owner. The filmed three-revision run took 114.4 seconds from a stopped guest. [First-time SDK and image setup](docs/BUILD.md)
+From a Linux or WSL Ubuntu checkout with the licensed SDP and image prepared, run the judge as the image owner. One command boots the guest, cross-compiles everything, and runs the bench instrument experiment, the stock `devc-pty` double and the FIFO conformance diff. [First-time SDK and image setup](docs/BUILD.md)
 
 ```bash
 python3 -m host.understudy judge --guest
 ```
 
-Look for `REGRESSION`, the replacement's `sample=GOLD exit=0`, and `ref-mute ... waiter=TIMEOUT post-edge-POLLIN=1`. The terminal prints a verdict and the path to a fresh manifest. Run `bash scripts/stop_guest.sh` when finished. For a standard-library-only rehearsal on any Python 3.10+ host, run `python -m host.understudy judge`. For the tests, run `python -m unittest discover -s tests -v`.
+Look for `REGRESSION`, the replacement's `sample=GOLD exit=0`, `ref-mute ... waiter=TIMEOUT post-edge-POLLIN=1`, the `devc-pty` double's held-out score and `Conformance  approved devc-pty: MATCH   FIFO stand-in: DIFFER`. The terminal prints a verdict and the path to a fresh manifest. Run `bash scripts/stop_guest.sh` when finished. For a standard-library-only rehearsal on any Python 3.10+ host, run `python -m host.understudy judge`. For the tests, run `python -m unittest discover -s tests -v`.
 
 ## What runs where
 
@@ -80,10 +123,12 @@ At 2,166 operations, C's fixed-order data did not support a complete table. It a
 ## QNX technologies
 
 - `mkqnximage` produces the QEMU image. `qcc -Vgcc_ntox86_64` cross-compiles both managers, the probe and the acquisition client. [Build guide](docs/BUILD.md)
+- The stock targets are QNX's own `devc-pty` and `pipe` managers, driven through `openpty`, `mkfifo`, nonblocking `read`, `poll` and `tcflush`, which reaches a manager as the `DCMD_CHR_TCFLUSH` devctl. The learned double for either service is a resource manager with native open, read, write, devctl and notify handlers. Each handler takes exactly one edge of the learned table. [Table server](guest/pty_table.c) · [FIFO worker](guest/fifo_pair.c)
 - Both single-threaded resource managers use `resmgr_attach`, native read/devctl handlers and `iofunc_notify`. A transition to readable calls `iofunc_notify_trigger`. The waiter test observes positive registration and a sleeping thread with `pidin` before another process sends the edge. Muting the trigger leaves the sender's readiness snapshot at 1 while the five-second poll expires. [QNX handlers](guest/server.c) · [Muted waiter log](evidence/judge/ref-mute.manager)
 ## Limitations
 
 - The learner starts empty for each revision. It learns transitions, replies and readiness within a supplied ABI. The experiment supplies the two possible four-byte tokens, one slot, one reader, five inputs, deterministic rewind and QNX wakeup implementation. The fixed suite checks finite behavior. A rare, unobserved state can escape it. Training caps are eight states, 1,000 queries, 32 symbols per word and 120 seconds.
+- The stock-service contract covers one nonblocking reader, the bytes A and B, at most two queued bytes, fresh opens and words of up to 32 operations. Terminal output, line discipline, blocking wakeups and timing are outside it. The clients and workloads are our own. A learned machine is exact only for what its queries could reach.
 - The evidence covers bounded functional behavior and two native wake orderings on QEMU. Physical hardware, real-time deadlines, multiple readers and continuity of existing descriptors across a swap remain outside the experiment. The reset fault is deliberately injected. Its detection illustrates an offline CI use case for a shared bench.
 
 Follow the [hands-on QNX codelab](docs/CODELAB.md) to publish a device path, inspect the actual replies, and swap managers manually. Original project source is available under the [MIT License](LICENSE).

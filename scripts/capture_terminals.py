@@ -73,7 +73,7 @@ def record(path, argv, prompt, commands):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("part", choices=["host", "guest", "archive"])
+    parser.add_argument("part", choices=["host", "guest", "archive", "gate"])
     parser.add_argument("out", type=Path)
     parser.add_argument("--manifest", type=Path)
     args = parser.parse_args()
@@ -83,6 +83,11 @@ def main():
             "archive", "head -6 evidence/reliability/README.md")
         record(args.out / f"{name}.cast", ["bash", "--noprofile", "--norc", "--noediting", "-i"],
                "wsl$ ", [command])
+        return
+    if args.part == "gate":
+        # Live release decisions against the booted guest: A green, B/C/muted red, missing inconclusive.
+        record(args.out / "gate.cast", ["bash", "--noprofile", "--norc", "--noediting", "-i"],
+               "wsl$ ", ["bash scripts/check_fixtures.sh $(mktemp -d evidence/gate-XXXXXXXX) | python3 scripts/gate_view.py"])
         return
     if args.manifest is None:
         parser.error("guest requires --manifest from the recorded judge")
